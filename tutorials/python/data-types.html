@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Data Types - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html" class="active">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        Python Data Types
+    </div>
+
+    <h1>Python Data Types</h1>
+
+    <p>
+        Python data types define the kind of value a variable
+        refers to. They determine what operations can be performed
+        on that value, such as mathematical calculations,
+        text processing and collection operations.
+    </p>
+
+    <div class="js-note">
+        <strong>What is a Data Type?</strong>
+        <p>
+            A data type classifies data. Python provides built-in
+            types for numbers, strings, Boolean values, collections
+            and more.
+        </p>
+    </div>
+
+    <h2>1. Built-in Python Data Types</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Data Types</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Text</td>
+                    <td>str</td>
+                    <td>"Python"</td>
+                </tr>
+                <tr>
+                    <td>Numeric</td>
+                    <td>int, float, complex</td>
+                    <td>10, 10.5, 2j</td>
+                </tr>
+                <tr>
+                    <td>Boolean</td>
+                    <td>bool</td>
+                    <td>True, False</td>
+                </tr>
+                <tr>
+                    <td>Sequence</td>
+                    <td>list, tuple, range</td>
+                    <td>[1, 2, 3]</td>
+                </tr>
+                <tr>
+                    <td>Mapping</td>
+                    <td>dict</td>
+                    <td>{"name": "Alex"}</td>
+                </tr>
+                <tr>
+                    <td>Set</td>
+                    <td>set, frozenset</td>
+                    <td>{1, 2, 3}</td>
+                </tr>
+                <tr>
+                    <td>Binary</td>
+                    <td>bytes, bytearray, memoryview</td>
+                    <td>b"Hello"</td>
+                </tr>
+                <tr>
+                    <td>None</td>
+                    <td>NoneType</td>
+                    <td>None</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>2. String Data Type</h2>
+
+    <p>
+        The <code>str</code> type stores text. Strings can be
+        written using single quotes, double quotes or triple quotes.
+    </p>
+
+    <pre><code>name = "Python"
+city = 'Hyderabad'
+message = """Welcome to Python"""
+
+print(name)
+print(city)
+print(message)
+
+print(type(name))</code></pre>
+
+    <h2>3. Integer Data Type</h2>
+
+    <p>
+        The <code>int</code> type stores whole numbers without
+        a decimal point.
+    </p>
+
+    <pre><code>age = 25
+year = 2026
+temperature = -5
+
+print(age)
+print(year)
+print(type(age))</code></pre>
+
+    <h2>4. Float Data Type</h2>
+
+    <p>
+        The <code>float</code> type stores numbers with decimal points.
+    </p>
+
+    <pre><code>price = 99.50
+height = 5.8
+temperature = -2.5
+
+print(price)
+print(height)
+print(type(price))</code></pre>
+
+    <h2>5. Complex Data Type</h2>
+
+    <p>
+        Complex numbers contain a real part and an imaginary part.
+        Python uses <code>j</code> for the imaginary unit.
+    </p>
+
+    <pre><code>number = 3 + 5j
+
+print(number)
+print(number.real)
+print(number.imag)
+print(type(number))</code></pre>
+
+    <h2>6. Boolean Data Type</h2>
+
+    <p>
+        The <code>bool</code> type represents either True or False.
+    </p>
+
+    <pre><code>is_active = True
+is_completed = False
+
+print(is_active)
+print(is_completed)
+
+print(type(is_active))</code></pre>
+
+    <h2>7. List Data Type</h2>
+
+    <p>
+        A list stores multiple values in an ordered collection.
+        Lists are mutable, meaning their elements can be changed.
+    </p>
+
+    <pre><code>fruits = ["Apple", "Banana", "Orange"]
+
+print(fruits)
+print(fruits[0])
+
+fruits.append("Mango")
+
+print(fruits)</code></pre>
+
+    <h2>8. Tuple Data Type</h2>
+
+    <p>
+        A tuple stores multiple values in an ordered collection.
+        Tuples are immutable, so their elements cannot be changed
+        after creation.
+    </p>
+
+    <pre><code>colors = ("Red", "Green", "Blue")
+
+print(colors)
+print(colors[1])
+print(type(colors))</code></pre>
+
+    <h2>9. Set Data Type</h2>
+
+    <p>
+        A set stores unique elements. Sets do not maintain
+        a guaranteed positional order.
+    </p>
+
+    <pre><code>numbers = {10, 20, 30, 10}
+
+print(numbers)
+
+numbers.add(40)
+
+print(numbers)</code></pre>
+
+    <h2>10. Dictionary Data Type</h2>
+
+    <p>
+        A dictionary stores data as key-value pairs.
+        Keys are used to access their corresponding values.
+    </p>
+
+    <pre><code>student = {
+    "name": "Alex",
+    "age": 21,
+    "marks": 90
+}
+
+print(student)
+print(student["name"])
+print(student["age"])</code></pre>
+
+    <h2>11. Range Data Type</h2>
+
+    <p>
+        The <code>range</code> type represents an immutable
+        sequence of integers, commonly used in loops.
+    </p>
+
+    <pre><code>numbers = range(1, 6)
+
+for number in numbers:
+    print(number)</code></pre>
+
+    <h2>12. None Data Type</h2>
+
+    <p>
+        <code>None</code> represents the absence of a value.
+        Its type is <code>NoneType</code>.
+    </p>
+
+    <pre><code>result = None
+
+print(result)
+print(type(result))</code></pre>
+
+    <h2>13. Checking Data Types Using type()</h2>
+
+    <p>
+        The <code>type()</code> function returns the type
+        of an object.
+    </p>
+
+    <pre><code>name = "Python"
+age = 25
+price = 99.5
+is_active = True
+
+print(type(name))
+print(type(age))
+print(type(price))
+print(type(is_active))</code></pre>
+
+    <h2>14. Checking Types Using isinstance()</h2>
+
+    <p>
+        The <code>isinstance()</code> function checks whether
+        an object belongs to a specified type or class.
+    </p>
+
+    <pre><code>age = 25
+name = "Alex"
+
+print(isinstance(age, int))
+print(isinstance(name, str))
+print(isinstance(age, str))</code></pre>
+
+    <h2>15. Mutable and Immutable Data Types</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mutable</th>
+                    <th>Immutable</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>list</td>
+                    <td>int</td>
+                </tr>
+                <tr>
+                    <td>dict</td>
+                    <td>float</td>
+                </tr>
+                <tr>
+                    <td>set</td>
+                    <td>bool</td>
+                </tr>
+                <tr>
+                    <td>bytearray</td>
+                    <td>str</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>tuple</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>frozenset</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>16. Python Data Types Practice Editor</h2>
+
+    <p>
+        Run this program to identify different Python data types.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false"># Different Python data types
+
+name = "Incisive Programming"
+age = 25
+price = 99.50
+is_active = True
+fruits = ["Apple", "Banana"]
+colors = ("Red", "Blue")
+numbers = {10, 20, 30}
+student = {"name": "Alex", "age": 21}
+result = None
+
+print("Name:", name, type(name))
+print("Age:", age, type(age))
+print("Price:", price, type(price))
+print("Active:", is_active, type(is_active))
+print("Fruits:", fruits, type(fruits))
+print("Colors:", colors, type(colors))
+print("Numbers:", numbers, type(numbers))
+print("Student:", student, type(student))
+print("Result:", result, type(result))</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Your output will appear here.</pre>
+    </div>
+
+    <h2>17. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>What Python data types are.</li>
+        <li>String, integer and float types.</li>
+        <li>Complex and Boolean types.</li>
+        <li>Lists, tuples and sets.</li>
+        <li>Dictionary and range types.</li>
+        <li>NoneType.</li>
+        <li>Checking types with type() and isinstance().</li>
+        <li>Mutable and immutable data types.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="variables.html">← Previous: Python Variables</a>
+        <a href="numbers.html">Next: Python Numbers →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

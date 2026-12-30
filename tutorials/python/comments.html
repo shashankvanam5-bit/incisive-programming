@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Comments - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html" class="active">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        Python Comments
+    </div>
+
+    <h1>Python Comments</h1>
+
+    <p>
+        Python comments are notes written inside a program to explain
+        the code. Python ignores comments during normal execution.
+        Comments help developers understand, maintain and debug programs.
+    </p>
+
+    <div class="js-note">
+        <strong>What is a Comment?</strong>
+        <p>
+            A comment is human-readable text in source code.
+            It explains what the code does but is not executed
+            as a Python statement.
+        </p>
+    </div>
+
+    <h2>1. Single-Line Comments</h2>
+
+    <p>
+        In Python, the hash symbol (#) is used to write a
+        single-line comment.
+    </p>
+
+    <pre><code># This is a single-line comment
+
+print("Hello, Python!")</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Hello, Python!</code></pre>
+
+    <h2>2. Comments at the End of a Statement</h2>
+
+    <p>
+        A comment can also be written after a Python statement.
+    </p>
+
+    <pre><code>name = "Alex"  # Store student name
+
+print(name)  # Display student name</code></pre>
+
+    <h2>3. Multi-Line Comments</h2>
+
+    <p>
+        Python does not have a separate multi-line comment syntax.
+        You can use multiple lines starting with the # symbol.
+    </p>
+
+    <pre><code># This is a Python program.
+# It demonstrates multi-line comments.
+# Comments explain the purpose of code.
+
+print("Learning Python")</code></pre>
+
+    <h2>4. Using Multiple Single-Line Comments</h2>
+
+    <pre><code># Student information
+# Name of the student
+# Age of the student
+
+name = "John"
+age = 21
+
+print(name)
+print(age)</code></pre>
+
+    <h2>5. Docstrings in Python</h2>
+
+    <p>
+        Docstrings are string literals used to document modules,
+        functions, classes and methods. They are commonly written
+        using triple quotation marks.
+    </p>
+
+    <pre><code>def greet():
+    """This function displays a welcome message."""
+    print("Welcome to Python")
+
+greet()</code></pre>
+
+    <div class="js-note">
+        <strong>Comments vs Docstrings</strong>
+        <p>
+            Comments begin with # and are ignored by Python.
+            Docstrings are string literals placed in documentation
+            positions and can be accessed using the __doc__ attribute.
+        </p>
+    </div>
+
+    <h2>6. Function Docstring Example</h2>
+
+    <pre><code>def add(a, b):
+    """
+    This function adds two numbers.
+
+    Parameters:
+        a: First number
+        b: Second number
+
+    Returns:
+        Sum of two numbers
+    """
+    return a + b
+
+result = add(10, 20)
+
+print(result)</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>30</code></pre>
+
+    <h2>7. Temporarily Disabling Code</h2>
+
+    <p>
+        You can use comments to prevent a line of code from executing
+        temporarily.
+    </p>
+
+    <pre><code>print("First statement")
+
+# print("This statement is disabled")
+
+print("Last statement")</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>First statement
+Last statement</code></pre>
+
+    <h2>8. Good Commenting Practices</h2>
+
+    <ul class="learning-list">
+        <li>Write comments that explain why code exists.</li>
+        <li>Keep comments short and meaningful.</li>
+        <li>Update comments when code changes.</li>
+        <li>Avoid unnecessary comments.</li>
+        <li>Use docstrings to document functions and classes.</li>
+        <li>Write comments using clear and understandable language.</li>
+    </ul>
+
+    <h2>9. Python Comments Practice Editor</h2>
+
+    <p>
+        Try writing comments and Python statements in the editor.
+        Click Run Code to execute your program.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false"># Student details
+name = "Incisive Programming"
+age = 20
+
+# Display student information
+print("Name:", name)
+print("Age:", age)
+
+# Function with a docstring
+def greet():
+    """Display a welcome message."""
+    print("Welcome to Python!")
+
+greet()</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Your output will appear here.</pre>
+    </div>
+
+    <h2>10. Common Comment Mistakes</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Incorrect</th>
+                    <th>Correct</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>// This is a comment</td>
+                    <td># This is a comment</td>
+                </tr>
+                <tr>
+                    <td>/* Multi-line comment */</td>
+                    <td>Use # on each line</td>
+                </tr>
+                <tr>
+                    <td>Comment without #</td>
+                    <td># Add the hash symbol</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>11. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>What Python comments are.</li>
+        <li>How to write single-line comments.</li>
+        <li>How to write multi-line comments.</li>
+        <li>How to write comments beside statements.</li>
+        <li>What Python docstrings are.</li>
+        <li>How to temporarily disable code.</li>
+        <li>Good commenting practices.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="syntax.html">← Previous: Python Syntax</a>
+        <a href="variables.html">Next: Python Variables →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

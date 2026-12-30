@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Advanced Forms | Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <span>HTML Tutorial</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html" class="active">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">Home / HTML / Advanced Forms</div>
+
+        <h1>HTML Advanced Forms</h1>
+
+        <p>
+            HTML forms collect information from users.
+            Advanced form elements help create interactive
+            and user-friendly forms.
+        </p>
+
+        <section>
+            <h2>1. Fieldset and Legend</h2>
+
+            <p>
+                Fieldset groups related form controls.
+                Legend provides a title for that group.
+            </p>
+
+            <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Personal Details&lt;/legend&gt;
+
+    &lt;label&gt;Name:&lt;/label&gt;
+    &lt;input type="text"&gt;
+&lt;/fieldset&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>2. Select and Option</h2>
+
+            <p>Select creates a dropdown list.</p>
+
+            <pre><code>&lt;select name="course"&gt;
+    &lt;option value="html"&gt;HTML&lt;/option&gt;
+    &lt;option value="css"&gt;CSS&lt;/option&gt;
+    &lt;option value="js"&gt;JavaScript&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <select>
+                <option>HTML</option>
+                <option>CSS</option>
+                <option>JavaScript</option>
+            </select>
+        </section>
+
+        <section>
+            <h2>3. Datalist</h2>
+
+            <p>
+                Datalist provides suggestions while the user types.
+            </p>
+
+            <pre><code>&lt;input list="browsers" name="browser"&gt;
+
+&lt;datalist id="browsers"&gt;
+    &lt;option value="Chrome"&gt;
+    &lt;option value="Firefox"&gt;
+    &lt;option value="Edge"&gt;
+&lt;/datalist&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <input list="browsers" placeholder="Choose a browser">
+            <datalist id="browsers">
+                <option value="Chrome">
+                <option value="Firefox">
+                <option value="Edge">
+                <option value="Safari">
+            </datalist>
+        </section>
+
+        <section>
+            <h2>4. Radio Buttons</h2>
+
+            <p>Radio buttons allow the user to select one option from a group.</p>
+
+            <pre><code>&lt;input type="radio" name="gender" value="male"&gt; Male
+&lt;input type="radio" name="gender" value="female"&gt; Female</code></pre>
+
+            <h3>Output</h3>
+
+            <label><input type="radio" name="demo-gender"> Male</label>
+            <label><input type="radio" name="demo-gender"> Female</label>
+        </section>
+
+        <section>
+            <h2>5. Checkboxes</h2>
+
+            <p>Checkboxes allow users to select multiple options.</p>
+
+            <pre><code>&lt;input type="checkbox" name="skill" value="html"&gt; HTML
+&lt;input type="checkbox" name="skill" value="css"&gt; CSS</code></pre>
+
+            <h3>Output</h3>
+
+            <label><input type="checkbox"> HTML</label>
+            <label><input type="checkbox"> CSS</label>
+            <label><input type="checkbox"> JavaScript</label>
+        </section>
+
+        <section>
+            <h2>6. Form Validation</h2>
+
+            <p>
+                HTML provides built-in validation attributes
+                to check user input before submission.
+            </p>
+
+            <pre><code>&lt;form&gt;
+    &lt;input type="text" required minlength="3"&gt;
+    &lt;input type="email" required&gt;
+    &lt;input type="number" min="1" max="100"&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+            <p>Important validation attributes:</p>
+
+            <ul>
+                <li><code>required</code> – Field must be filled.</li>
+                <li><code>minlength</code> – Minimum text length.</li>
+                <li><code>maxlength</code> – Maximum text length.</li>
+                <li><code>min</code> – Minimum numeric value.</li>
+                <li><code>max</code> – Maximum numeric value.</li>
+                <li><code>pattern</code> – Regular expression validation.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>7. Complete Registration Form</h2>
+
+            <form id="registrationForm">
+
+                <fieldset>
+                    <legend>Personal Information</legend>
+
+                    <p>
+                        <label for="fullName">Full Name</label><br>
+                        <input type="text" id="fullName"
+                               required minlength="3"
+                               placeholder="Enter your name">
+                    </p>
+
+                    <p>
+                        <label for="email">Email</label><br>
+                        <input type="email" id="email"
+                               required placeholder="Enter email">
+                    </p>
+
+                    <p>
+                        <label for="phone">Phone Number</label><br>
+                        <input type="tel" id="phone"
+                               pattern="[0-9]{10}"
+                               required placeholder="10 digit number">
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Course Information</legend>
+
+                    <p>
+                        <label for="course">Select Course</label><br>
+                        <select id="course" required>
+                            <option value="">Choose Course</option>
+                            <option>HTML</option>
+                            <option>CSS</option>
+                            <option>JavaScript</option>
+                            <option>Python</option>
+                        </select>
+                    </p>
+
+                    <p>Learning Mode:</p>
+                    <label><input type="radio" name="mode"
+                                  value="Online" required> Online</label>
+                    <label><input type="radio" name="mode"
+                                  value="Offline"> Offline</label>
+
+                    <p>Skills Interested In:</p>
+                    <label><input type="checkbox" name="skills"
+                                  value="HTML"> HTML</label>
+                    <label><input type="checkbox" name="skills"
+                                  value="CSS"> CSS</label>
+                    <label><input type="checkbox" name="skills"
+                                  value="JavaScript"> JavaScript</label>
+                </fieldset>
+
+                <p>
+                    <label>
+                        <input type="checkbox" required>
+                        I agree to the terms and conditions.
+                    </label>
+                </p>
+
+                <button type="submit">Register</button>
+                <button type="reset">Reset</button>
+
+                <p id="formMessage" aria-live="polite"></p>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>8. Live Code Editor</h2>
+
+            <textarea id="codeEditor" class="editor" rows="20"><h2>Student Registration</h2>
+
+<form>
+    <label>Student Name:</label>
+    <input type="text" required minlength="3">
+
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" required>
+
+    <br><br>
+
+    <label>Choose Course:</label>
+    <select required>
+        <option value="">Select</option>
+        <option>HTML</option>
+        <option>CSS</option>
+        <option>JavaScript</option>
+    </select>
+
+    <br><br>
+
+    <label>
+        <input type="checkbox" required>
+        I agree to the terms
+    </label>
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form></textarea>
+
+            <button id="runBtn">Run Example</button>
+
+            <h3>Live Output</h3>
+            <iframe id="outputFrame" class="output-frame"></iframe>
+        </section>
+
+        <section>
+            <h2>9. Important Points</h2>
+
+            <ul>
+                <li>Use fieldset and legend to group related controls.</li>
+                <li>Use select and option for dropdowns.</li>
+                <li>Use datalist for suggestions.</li>
+                <li>Use radio buttons for single selections.</li>
+                <li>Use checkboxes for multiple selections.</li>
+                <li>Use validation attributes to check input.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="responsive.html" class="lesson-nav">← Previous Lesson</a>
+            <a href="input-types.html" class="lesson-nav">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    document.getElementById("formMessage").textContent =
+        "Demo registration successful! No data was sent or saved.";
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

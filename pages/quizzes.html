@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Quizzes | Incisive Programming</title>
+<meta name="description" content="Test your programming knowledge with interactive HTML, CSS, JavaScript, Python and SQL quizzes.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+:root {
+    --bg:#080d1b;
+    --surface:#101a2d;
+    --surface2:#142139;
+    --text:#f5f7ff;
+    --muted:#9ba9c2;
+    --primary:#4385ff;
+    --purple:#9b6cff;
+    --border:rgba(255,255,255,.09);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit}
+button {font:inherit}
+
+/* Common Header */
+
+.site-header {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    width:100%;
+    background:rgba(8,13,27,.96);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.site-navbar {
+    width:min(1500px,92%);
+    min-height:82px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.site-logo {
+    display:inline-flex;
+    align-items:center;
+    flex-shrink:0;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1.2px;
+    color:#fff;
+}
+
+.site-logo-dot {color:#38bdf8}
+
+.site-nav {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+}
+
+.site-nav a {
+    color:#aebbd0;
+    font-size:13px;
+    font-weight:600;
+    transition:color .25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {color:#fff}
+
+.site-nav-cta {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:12px 19px;
+    border-radius:10px;
+    background:linear-gradient(110deg,#347cff,#8558f6);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:transform .25s,box-shadow .25s;
+}
+
+.site-nav-cta:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px #347cff45;
+}
+
+.site-menu-btn {
+    display:none;
+    width:42px;
+    height:42px;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:10px;
+    background:#101a2d;
+    color:#fff;
+    cursor:pointer;
+    font-size:23px;
+}
+
+/* Hero */
+
+.hero {
+    background:linear-gradient(120deg,#101d38,#2457c9,#6447ce);
+    color:white;
+    text-align:center;
+    padding:90px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#6f8fff;
+    opacity:.16;
+    filter:blur(90px);
+    border-radius:50%;
+    top:-200px;
+    left:10%;
+    animation:float 7s infinite alternate;
+}
+
+.hero h1 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(32px,5vw,55px);
+    margin-bottom:15px;
+    position:relative;
+    line-height:1.2;
+}
+
+.hero p {
+    max-width:680px;
+    margin:auto;
+    color:#dbe6ff;
+    position:relative;
+    font-size:15px;
+}
+
+@keyframes float {
+    to {transform:translate(80px,60px)}
+}
+
+/* Main Container */
+
+.container {
+    max-width:1150px;
+    width:90%;
+    margin:55px auto;
+}
+
+.heading {margin-bottom:25px}
+
+.heading h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:27px;
+    margin-bottom:7px;
+}
+
+.heading p {color:var(--muted)}
+
+/* Categories */
+
+.category-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+    margin-bottom:45px;
+}
+
+.category-card {
+    padding:20px 10px;
+    text-align:center;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    cursor:pointer;
+    color:var(--text);
+    transition:.25s;
+}
+
+.category-card:hover,
+.category-card.active {
+    border-color:var(--primary);
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(56,103,244,.1);
+}
+
+.category-card.active {background:#172b50}
+
+.category-card strong {
+    display:block;
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.category-card span {
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* Quiz Layout */
+
+.quiz-layout {
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:25px;
+    align-items:start;
+}
+
+.quiz-panel,
+.info-panel {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:28px;
+}
+
+.quiz-top {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.tag {
+    background:#172b50;
+    color:#80aaff;
+    padding:6px 11px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:700;
+}
+
+/* Progress */
+
+.progress-track {
+    height:8px;
+    background:#26334a;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-bar {
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#3867f4,#8757ed);
+    transition:width .3s;
+}
+
+/* Question */
+
+.question {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:21px;
+    font-weight:700;
+    margin-bottom:22px;
+    line-height:1.5;
+}
+
+.options {
+    display:grid;
+    gap:12px;
+}
+
+.option {
+    width:100%;
+    text-align:left;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#142139;
+    color:var(--text);
+    cursor:pointer;
+    transition:.2s;
+}
+
+.option:hover:not(:disabled) {
+    border-color:var(--primary);
+    background:#1b2d4d;
+}
+
+.option.correct {
+    border-color:#15945e;
+    background:#123b30;
+    color:#72e6b0;
+}
+
+.option.wrong {
+    border-color:#dc4c54;
+    background:#401d2a;
+    color:#ff9ca1;
+}
+
+.option:disabled {cursor:default}
+
+/* Feedback */
+
+.feedback {
+    display:none;
+    margin-top:20px;
+    padding:13px;
+    border-radius:9px;
+    font-size:14px;
+}
+
+.feedback.show {display:block}
+
+.feedback.good {
+    background:#123b30;
+    color:#72e6b0;
+}
+
+.feedback.bad {
+    background:#401d2a;
+    color:#ff9ca1;
+}
+
+/* Buttons */
+
+.quiz-actions {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:25px;
+    align-items:center;
+}
+
+.primary-btn,
+.secondary-btn {
+    border:0;
+    border-radius:8px;
+    padding:12px 19px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.primary-btn {
+    background:var(--primary);
+    color:white;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background:#285bc9;
+}
+
+.primary-btn:disabled {
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.secondary-btn {
+    background:#263650;
+    color:#d7e3f7;
+}
+
+/* Info Panel */
+
+.info-panel h3 {
+    margin-bottom:15px;
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.info-row {
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+    gap:12px;
+}
+
+.info-row span:first-child {color:var(--muted)}
+.info-row span:last-child {font-weight:bold}
+
+.instructions {
+    margin-top:25px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.instructions li {margin:10px 0 10px 18px}
+
+/* Result */
+
+.result {
+    display:none;
+    text-align:center;
+    padding:30px 10px;
+}
+
+.result h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.result-score {
+    font-size:48px;
+    font-weight:800;
+    color:var(--primary);
+    margin:20px 0;
+}
+
+.result p {
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+/* Footer */
+
+.site-footer {
+    background:#0b1426;
+    color:#aab7cc;
+    padding:35px 5%;
+    font-size:13px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-inner {
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-links a {color:#aab7cc}
+.footer-links a:hover {color:white}
+
+/* Responsive */
+
+@media(max-width:900px) {
+
+    .site-menu-btn {display:flex}
+
+    .site-nav {
+        display:none;
+        position:absolute;
+        top:82px;
+        left:0;
+        width:100%;
+        padding:22px 5%;
+        background:#080d1b;
+        border-bottom:1px solid rgba(255,255,255,.1);
+        flex-direction:column;
+        align-items:flex-start;
+        gap:0;
+    }
+
+    .site-nav.open {display:flex}
+
+    .site-nav a {
+        width:100%;
+        padding:13px 0;
+        font-size:14px;
+    }
+
+    .site-nav-cta {display:none}
+
+    .quiz-layout {grid-template-columns:1fr}
+
+    .category-grid {grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:600px) {
+
+    .site-navbar {min-height:72px}
+    .site-logo {font-size:23px}
+    .site-nav {top:72px}
+
+    .hero {padding:65px 18px}
+    .hero h1 {font-size:34px}
+    .hero p {font-size:14px}
+
+    .container {margin:40px auto}
+
+    .category-grid {grid-template-columns:repeat(2,1fr)}
+
+    .quiz-panel,
+    .info-panel {padding:20px}
+
+    .question {font-size:18px}
+
+    .quiz-actions {flex-wrap:wrap}
+
+    .footer-inner {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Common Website Header -->
+
+<header class="site-header">
+    <div class="site-navbar">
+
+        <a href="../index.html" class="site-logo">
+            INCISIVE<span class="site-logo-dot">.</span>
+        </a>
+
+        <nav class="site-nav" id="siteNav">
+            <a href="../index.html">Home</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="exercises.html">Exercises</a>
+            <a href="quizzes.html" class="active">Quizzes</a>
+            <a href="references.html">References</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:14px">
+
+            <a href="#quizContent" class="site-nav-cta">
+                Start Learning <span>→</span>
+            </a>
+
+            <button
+                class="site-menu-btn"
+                id="siteMenuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                type="button">
+                ☰
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Test Your Programming Knowledge</h1>
+    <p>
+        Challenge yourself with interactive quizzes, improve your understanding
+        and measure your programming skills.
+    </p>
+</section>
+
+<main class="container">
+
+    <section>
+
+        <div class="heading">
+            <h2>Choose Your Quiz Category</h2>
+            <p>Select a technology to begin your quiz.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <button class="category-card active" data-category="HTML">
+                <strong>HTML</strong>
+                <span>Web Structure</span>
+            </button>
+
+            <button class="category-card" data-category="CSS">
+                <strong>CSS</strong>
+                <span>Web Styling</span>
+            </button>
+
+            <button class="category-card" data-category="JavaScript">
+                <strong>JavaScript</strong>
+                <span>Programming</span>
+            </button>
+
+            <button class="category-card" data-category="Python">
+                <strong>Python</strong>
+                <span>Development</span>
+            </button>
+
+            <button class="category-card" data-category="SQL">
+                <strong>SQL</strong>
+                <span>Databases</span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <div class="quiz-layout">
+
+        <section class="quiz-panel">
+
+            <div id="quizContent">
+
+                <div class="quiz-top">
+                    <span class="tag" id="categoryLabel">HTML Quiz</span>
+                    <span class="tag" id="questionCount">Question 1 / 5</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <h2 class="question" id="questionText"></h2>
+
+                <div class="options" id="optionsContainer"></div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="quiz-actions">
+                    <button class="secondary-btn" id="restartBtn">
+                        Restart
+                    </button>
+
+                    <button class="primary-btn" id="nextBtn" disabled>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="result" id="resultPanel">
+
+                <h2>Quiz Completed!</h2>
+
+                <p>Your final score</p>
+
+                <div class="result-score" id="finalScore">0 / 5</div>
+
+                <p id="resultMessage"></p>
+
+                <button class="primary-btn" id="tryAgainBtn">
+                    Try Again
+                </button>
+
+            </div>
+
+        </section>
+
+        <aside class="info-panel">
+
+            <h3>Quiz Overview</h3>
+
+            <div class="info-row">
+                <span>Category</span>
+                <span id="infoCategory">HTML</span>
+            </div>
+
+            <div class="info-row">
+                <span>Questions</span>
+                <span>5</span>
+            </div>
+
+            <div class="info-row">
+                <span>Difficulty</span>
+                <span>Beginner</span>
+            </div>
+
+            <div class="info-row">
+                <span>Your Score</span>
+                <span id="currentScore">0</span>
+            </div>
+
+            <div class="instructions">
+
+                <h3>Instructions</h3>
+
+                <ul>
+                    <li>Read each question carefully.</li>
+                    <li>Select one correct answer.</li>
+                    <li>Submit your answer to see feedback.</li>
+                    <li>Complete all questions to see your score.</li>
+                    <li>You can restart the quiz anytime.</li>
+                </ul>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <p>
+            © <span id="currentYear"></span>
+            Incisive Programming. All Rights Reserved.
+        </p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="exercises.html">Exercises</a>
+            <a href="references.html">References</a>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* Initialize Icons */
+
+lucide.createIcons();
+
+/* Mobile Navigation */
+
+const siteMenuBtn = document.getElementById("siteMenuBtn");
+const siteNav = document.getElementById("siteNav");
+
+siteMenuBtn.addEventListener("click", () => {
+
+    const isOpen = siteNav.classList.toggle("open");
+
+    siteMenuBtn.innerHTML = isOpen ? "×" : "☰";
+
+    siteMenuBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+siteNav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        siteNav.classList.remove("open");
+
+        siteMenuBtn.innerHTML = "☰";
+
+        siteMenuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+/* Quiz Data */
+
+const quizData = {
+
+    HTML: [
+        {
+            q: "What does HTML stand for?",
+            options: [
+                "Hyper Text Markup Language",
+                "High Text Machine Language",
+                "Hyperlinks Text Management Language",
+                "Home Tool Markup Language"
+            ],
+            answer: 0,
+            explanation: "HTML stands for HyperText Markup Language."
+        },
+        {
+            q: "Which tag creates the largest heading?",
+            options: ["<h6>", "<head>", "<h1>", "<heading>"],
+            answer: 2,
+            explanation: "The h1 element represents the highest-level heading."
+        },
+        {
+            q: "Which tag creates a hyperlink?",
+            options: ["<link>", "<a>", "<href>", "<url>"],
+            answer: 1,
+            explanation: "The anchor element <a> creates hyperlinks."
+        },
+        {
+            q: "Which attribute specifies an image location?",
+            options: ["href", "alt", "src", "link"],
+            answer: 2,
+            explanation: "The src attribute specifies the image source."
+        },
+        {
+            q: "Which element creates an unordered list?",
+            options: ["<ol>", "<li>", "<list>", "<ul>"],
+            answer: 3,
+            explanation: "The ul element creates an unordered list."
+        }
+    ],
+
+    CSS: [
+        {
+            q: "What does CSS stand for?",
+            options: [
+                "Creative Style Sheets",
+                "Cascading Style Sheets",
+                "Computer Style System",
+                "Colorful Style Sheets"
+            ],
+            answer: 1,
+            explanation: "CSS stands for Cascading Style Sheets."
+        },
+        {
+            q: "Which property changes text color?",
+            options: ["font-color", "text-color", "color", "background"],
+            answer: 2,
+            explanation: "The color property changes text color."
+        },
+        {
+            q: "Which selector targets an element by ID?",
+            options: [".", "#", "*", "&"],
+            answer: 1,
+            explanation: "The # selector targets an element by ID."
+        },
+        {
+            q: "Which property controls spacing inside an element?",
+            options: ["margin", "padding", "border", "outline"],
+            answer: 1,
+            explanation: "Padding controls the space inside an element."
+        },
+        {
+            q: "Which CSS layout system is one-dimensional?",
+            options: ["Grid", "Table", "Flexbox", "Float"],
+            answer: 2,
+            explanation: "Flexbox is a one-dimensional layout system."
+        }
+    ],
+
+    JavaScript: [
+        {
+            q: "Which keyword declares a block-scoped variable?",
+            options: ["var", "let", "define", "dim"],
+            answer: 1,
+            explanation: "let declares a block-scoped variable."
+        },
+        {
+            q: "Which symbol is used for strict equality?",
+            options: ["=", "==", "===", "!="],
+            answer: 2,
+            explanation: "=== compares both value and type."
+        },
+        {
+            q: "Which method writes a message to the console?",
+            options: ["console.log()", "print()", "write()", "echo()"],
+            answer: 0,
+            explanation: "console.log() outputs a message in the console."
+        },
+        {
+            q: "Which keyword defines a function?",
+            options: ["method", "function", "func", "define"],
+            answer: 1,
+            explanation: "The function keyword declares a function."
+        },
+        {
+            q: "Which method adds an item to the end of an array?",
+            options: ["pop()", "shift()", "push()", "join()"],
+            answer: 2,
+            explanation: "push() adds an item to the end of an array."
+        }
+    ],
+
+    Python: [
+        {
+            q: "Which function displays output in Python?",
+            options: ["echo()", "display()", "print()", "write()"],
+            answer: 2,
+            explanation: "print() displays output in Python."
+        },
+        {
+            q: "Which symbol starts a comment in Python?",
+            options: ["//", "#", "/*", "--"],
+            answer: 1,
+            explanation: "The # symbol starts a single-line comment."
+        },
+        {
+            q: "Which data type stores True or False?",
+            options: ["int", "str", "bool", "list"],
+            answer: 2,
+            explanation: "bool represents Boolean values."
+        },
+        {
+            q: "Which keyword defines a function?",
+            options: ["function", "def", "fun", "create"],
+            answer: 1,
+            explanation: "Python uses def to define functions."
+        },
+        {
+            q: "Which collection stores key-value pairs?",
+            options: ["List", "Tuple", "Set", "Dictionary"],
+            answer: 3,
+            explanation: "A dictionary stores key-value pairs."
+        }
+    ],
+
+    SQL: [
+        {
+            q: "What does SQL stand for?",
+            options: [
+                "Structured Query Language",
+                "Simple Question Language",
+                "Standard Quick Language",
+                "System Query Logic"
+            ],
+            answer: 0,
+            explanation: "SQL stands for Structured Query Language."
+        },
+        {
+            q: "Which command retrieves data?",
+            options: ["INSERT", "SELECT", "UPDATE", "DELETE"],
+            answer: 1,
+            explanation: "SELECT retrieves records from a database."
+        },
+        {
+            q: "Which clause filters records?",
+            options: ["ORDER BY", "GROUP BY", "WHERE", "JOIN"],
+            answer: 2,
+            explanation: "WHERE filters records based on a condition."
+        },
+        {
+            q: "Which command adds a new record?",
+            options: ["INSERT", "SELECT", "DROP", "ALTER"],
+            answer: 0,
+            explanation: "INSERT adds new records to a table."
+        },
+        {
+            q: "Which function counts rows?",
+            options: ["SUM()", "AVG()", "COUNT()", "MAX()"],
+            answer: 2,
+            explanation: "COUNT() returns the number of rows."
+        }
+    ]
+
+};
+
+/* Quiz Variables */
+
+let currentCategory = "HTML";
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+/* Elements */
+
+const questionText = document.getElementById("questionText");
+const optionsContainer = document.getElementById("optionsContainer");
+const feedback = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+const quizContent = document.getElementById("quizContent");
+const resultPanel = document.getElementById("resultPanel");
+
+/* Load Question */
+
+function loadQuestion() {
+
+    const questions = quizData[currentCategory];
+    const question = questions[currentQuestion];
+
+    answered = false;
+
+    quizContent.style.display = "block";
+    resultPanel.style.display = "none";
+
+    document.getElementById("categoryLabel").textContent =
+        currentCategory + " Quiz";
+
+    document.getElementById("infoCategory").textContent =
+        currentCategory;
+
+    document.getElementById("questionCount").textContent =
+        `Question ${currentQuestion + 1} / ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        ((currentQuestion) / questions.length * 100) + "%";
+
+    questionText.textContent = question.q;
+
+    optionsContainer.innerHTML = "";
+
+    feedback.className = "feedback";
+    feedback.textContent = "";
+
+    nextBtn.disabled = true;
+    nextBtn.textContent = "Next Question →";
+
+    question.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        button.addEventListener("click", () => {
+            selectAnswer(index, button);
+        });
+
+        optionsContainer.appendChild(button);
+
+    });
+
+}
+
+/* Select Answer */
+
+function selectAnswer(index, selectedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const question = quizData[currentCategory][currentQuestion];
+
+    const buttons = optionsContainer.querySelectorAll(".option");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    if (index === question.answer) {
+
+        score++;
+
+        selectedButton.classList.add("correct");
+
+        feedback.textContent =
+            "Correct! " + question.explanation;
+
+        feedback.className = "feedback show good";
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        buttons[question.answer].classList.add("correct");
+
+        feedback.textContent =
+            "Incorrect. " + question.explanation;
+
+        feedback.className = "feedback show bad";
+
+    }
+
+    document.getElementById("currentScore").textContent = score;
+
+    document.getElementById("progressBar").style.width =
+        ((currentQuestion + 1) /
+        quizData[currentCategory].length * 100) + "%";
+
+    nextBtn.disabled = false;
+
+    nextBtn.textContent =
+        currentQuestion === quizData[currentCategory].length - 1
+            ? "View Result →"
+            : "Next Question →";
+
+}
+
+/* Show Result */
+
+function showResult() {
+
+    quizContent.style.display = "none";
+    resultPanel.style.display = "block";
+
+    const total = quizData[currentCategory].length;
+
+    document.getElementById("finalScore").textContent =
+        `${score} / ${total}`;
+
+    document.getElementById("resultMessage").textContent =
+        score === total
+            ? "Excellent! You answered every question correctly."
+            : score >= 3
+                ? "Good work! Keep practicing to improve further."
+                : "Keep learning and try again. Practice makes progress!";
+
+}
+
+/* Next Question */
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < quizData[currentCategory].length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+/* Restart Quiz */
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("currentScore").textContent = "0";
+
+    loadQuestion();
+
+}
+
+/* Category Selection */
+
+document.querySelectorAll(".category-card").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".category-card").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        currentCategory = button.dataset.category;
+
+        restartQuiz();
+
+    });
+
+});
+
+/* Button Events */
+
+nextBtn.addEventListener("click", nextQuestion);
+
+document.getElementById("restartBtn").addEventListener(
+    "click",
+    restartQuiz
+);
+
+document.getElementById("tryAgainBtn").addEventListener(
+    "click",
+    restartQuiz
+);
+
+/* Current Year */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+/* Start Quiz */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Selectors | Incisive Programming</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">
+        <span class="logo-icon">IP</span>
+        <span>Incisive Programming</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="../../index.html">Home</a>
+        <a href="../tutorials.html">Tutorials</a>
+        <a href="../exercises.html">Exercises</a>
+        <a href="../quizzes.html">Quizzes</a>
+        <a href="../references.html">References</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="sidebar-heading">
+        <span>CSS COURSE</span>
+        <span class="lesson-count">30 Lessons</span>
+    </div>
+
+    <div class="course-progress">
+        <div class="progress-info">
+            <span>Your Progress</span>
+            <span>4 / 30</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width:13.33%"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS FUNDAMENTALS</p>
+        <a href="index.html"><span class="lesson-number">01</span>Introduction to CSS</a>
+        <a href="editors.html"><span class="lesson-number">02</span>CSS Editors</a>
+        <a href="syntax.html"><span class="lesson-number">03</span>CSS Syntax</a>
+        <a href="selectors.html" class="active"><span class="lesson-number">04</span>CSS Selectors</a>
+        <a href="colors.html"><span class="lesson-number">05</span>CSS Colors</a>
+        <a href="backgrounds.html"><span class="lesson-number">06</span>CSS Backgrounds</a>
+        <a href="borders.html"><span class="lesson-number">07</span>CSS Borders</a>
+        <a href="margins.html"><span class="lesson-number">08</span>CSS Margins</a>
+        <a href="padding.html"><span class="lesson-number">09</span>CSS Padding</a>
+        <a href="height-width.html"><span class="lesson-number">10</span>Height and Width</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS STYLING</p>
+        <a href="box-model.html"><span class="lesson-number">11</span>CSS Box Model</a>
+        <a href="text.html"><span class="lesson-number">12</span>CSS Text</a>
+        <a href="fonts.html"><span class="lesson-number">13</span>CSS Fonts</a>
+        <a href="icons.html"><span class="lesson-number">14</span>CSS Icons</a>
+        <a href="links.html"><span class="lesson-number">15</span>CSS Links</a>
+        <a href="lists.html"><span class="lesson-number">16</span>CSS Lists</a>
+        <a href="tables.html"><span class="lesson-number">17</span>CSS Tables</a>
+        <a href="display.html"><span class="lesson-number">18</span>Display Property</a>
+        <a href="position.html"><span class="lesson-number">19</span>CSS Position</a>
+        <a href="overflow.html"><span class="lesson-number">20</span>CSS Overflow</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">ADVANCED CSS</p>
+        <a href="flexbox.html"><span class="lesson-number">21</span>CSS Flexbox</a>
+        <a href="grid.html"><span class="lesson-number">22</span>CSS Grid</a>
+        <a href="responsive.html"><span class="lesson-number">23</span>Responsive Design</a>
+        <a href="transitions.html"><span class="lesson-number">24</span>CSS Transitions</a>
+        <a href="animations.html"><span class="lesson-number">25</span>CSS Animations</a>
+        <a href="transform.html"><span class="lesson-number">26</span>CSS Transform</a>
+        <a href="variables.html"><span class="lesson-number">27</span>CSS Variables</a>
+        <a href="pseudo-classes.html"><span class="lesson-number">28</span>Pseudo Classes</a>
+        <a href="pseudo-elements.html"><span class="lesson-number">29</span>Pseudo Elements</a>
+        <a href="best-practices.html"><span class="lesson-number">30</span>CSS Best Practices</a>
+    </div>
+
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../tutorials.html">Tutorials</a>
+        <span>/</span>
+        <span>CSS</span>
+        <span>/</span>
+        <span>Selectors</span>
+    </div>
+
+    <div class="lesson-tag">CSS FUNDAMENTALS · LESSON 04</div>
+
+    <h1>CSS Selectors</h1>
+
+    <p class="subtitle">
+        Learn how to select HTML elements and apply styles using
+        element, class, ID, attribute and advanced CSS selectors.
+    </p>
+
+    <div class="lesson-meta">
+        <span>📘 Beginner Level</span>
+        <span>⏱ 25 Minutes</span>
+        <span>💻 Practical Learning</span>
+    </div>
+
+    <section class="lesson-section">
+        <h2>What are CSS Selectors?</h2>
+
+        <p>
+            CSS selectors are patterns used to select HTML elements
+            that you want to style.
+        </p>
+
+        <p>
+            Selectors tell the browser which elements should receive
+            specific CSS properties and values.
+        </p>
+
+        <div class="info-box">
+            <strong>Remember:</strong>
+            CSS selector identifies the HTML elements to which a CSS rule applies.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>1. Universal Selector</h2>
+
+        <p>
+            The universal selector (*) selects all HTML elements
+            on a page.
+        </p>
+
+        <div class="code-block">
+<pre><code>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}</code></pre>
+        </div>
+
+        <p>
+            This example removes default margins and padding from
+            all elements.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>2. Element Selector</h2>
+
+        <p>
+            An element selector selects all HTML elements with
+            a particular tag name.
+        </p>
+
+        <div class="code-block">
+<pre><code>h1 {
+    color: blue;
+}
+
+p {
+    font-size: 18px;
+}</code></pre>
+        </div>
+
+        <div class="styled-demo">
+            <h3 style="color:#2563eb;">CSS Element Selector</h3>
+            <p>All paragraphs can receive the same styling.</p>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>3. Class Selector</h2>
+
+        <p>
+            A class selector selects elements that have a particular
+            class attribute. It starts with a dot (.).
+        </p>
+
+        <div class="code-block">
+<pre><code>.highlight {
+    background-color: yellow;
+    color: black;
+}
+
+.message {
+    font-size: 20px;
+}</code></pre>
+        </div>
+
+        <p>
+            HTML example:
+        </p>
+
+        <div class="code-block">
+<pre><code>&lt;p class="highlight"&gt;Important message&lt;/p&gt;
+
+&lt;p class="message"&gt;Hello World&lt;/p&gt;</code></pre>
+        </div>
+
+        <div class="info-box">
+            One class can be applied to multiple HTML elements.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4. ID Selector</h2>
+
+        <p>
+            An ID selector selects an element using its unique ID.
+            It starts with a hash (#).
+        </p>
+
+        <div class="code-block">
+<pre><code>#main-heading {
+    color: red;
+    text-align: center;
+}</code></pre>
+        </div>
+
+        <p>HTML example:</p>
+
+        <div class="code-block">
+<pre><code>&lt;h1 id="main-heading"&gt;
+    Welcome to CSS
+&lt;/h1&gt;</code></pre>
+        </div>
+
+        <div class="info-box">
+            An ID should be unique within an HTML document.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>5. Grouping Selector</h2>
+
+        <p>
+            Grouping selectors allow you to apply the same styles
+            to multiple selectors.
+        </p>
+
+        <div class="code-block">
+<pre><code>h1, h2, p {
+    font-family: Arial;
+    color: #334155;
+}</code></pre>
+        </div>
+
+        <p>
+            All selected h1, h2 and paragraph elements receive
+            these styles.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>6. Descendant Selector</h2>
+
+        <p>
+            A descendant selector selects elements located anywhere
+            inside another specified element.
+        </p>
+
+        <div class="code-block">
+<pre><code>div p {
+    color: blue;
+}</code></pre>
+        </div>
+
+        <p>
+            This selects every paragraph inside a div, including
+            paragraphs nested inside other elements within that div.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>7. Child Selector</h2>
+
+        <p>
+            The child selector (greater-than symbol) selects only
+            direct children of an element.
+        </p>
+
+        <div class="code-block">
+<pre><code>div > p {
+    color: green;
+}</code></pre>
+        </div>
+
+        <p>
+            This selects paragraphs that are direct children of div,
+            not deeper nested paragraphs.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>8. Adjacent Sibling Selector</h2>
+
+        <p>
+            The adjacent sibling selector (+) selects the immediately
+            following sibling element.
+        </p>
+
+        <div class="code-block">
+<pre><code>h2 + p {
+    color: purple;
+}</code></pre>
+        </div>
+
+        <p>
+            This selects a paragraph immediately following an h2
+            element with the same parent.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>9. General Sibling Selector</h2>
+
+        <p>
+            The general sibling selector (~) selects matching sibling
+            elements that appear after the specified element.
+        </p>
+
+        <div class="code-block">
+<pre><code>h2 ~ p {
+    color: brown;
+}</code></pre>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>10. Attribute Selector</h2>
+
+        <p>
+            Attribute selectors target elements based on the presence
+            or value of an HTML attribute.
+        </p>
+
+        <div class="code-block">
+<pre><code>input[type="text"] {
+    border: 2px solid blue;
+}
+
+a[target="_blank"] {
+    color: green;
+}</code></pre>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>11. Pseudo-Class Selector</h2>
+
+        <p>
+            Pseudo-classes select elements based on their state
+            or position.
+        </p>
+
+        <div class="code-block">
+<pre><code>button:hover {
+    background-color: blue;
+    color: white;
+}
+
+input:focus {
+    border-color: green;
+}
+
+li:first-child {
+    font-weight: bold;
+}</code></pre>
+        </div>
+
+        <p>
+            Examples include :hover, :focus, :first-child and :last-child.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>12. Pseudo-Element Selector</h2>
+
+        <p>
+            Pseudo-elements style a specific part of an element
+            or insert generated content.
+        </p>
+
+        <div class="code-block">
+<pre><code>p::first-letter {
+    font-size: 30px;
+    color: red;
+}
+
+p::before {
+    content: "Note: ";
+}</code></pre>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>CSS Selector Comparison</h2>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead>
+                    <tr style="background:#eff6ff;color:#1e40af;">
+                        <th style="padding:12px;text-align:left;">Selector</th>
+                        <th style="padding:12px;text-align:left;">Symbol</th>
+                        <th style="padding:12px;text-align:left;">Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Universal</td><td>*</td><td>All elements</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Element</td><td>h1</td><td>HTML tag</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Class</td><td>.name</td><td>Class attribute</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">ID</td><td>#name</td><td>ID attribute</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Grouping</td><td>,</td><td>Multiple selectors</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Descendant</td><td>Space</td><td>Nested elements</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Child</td><td>&gt;</td><td>Direct children</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Adjacent sibling</td><td>+</td><td>Next sibling</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">General sibling</td><td>~</td><td>Following siblings</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Attribute</td><td>[type]</td><td>HTML attributes</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">Pseudo-class</td><td>:hover</td><td>Element state</td></tr>
+                    <tr><td style="padding:11px;">Pseudo-element</td><td>::before</td><td>Part of an element</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>Try It Yourself – Live CSS Editor</h2>
+
+        <p>
+            Experiment with different CSS selectors in this editor.
+            Change the styles and click Run Code.
+        </p>
+
+        <div class="editor-container">
+
+            <div class="editor-header">
+                <span>HTML + CSS Editor</span>
+                <button id="runBtn">▶ Run Code</button>
+            </div>
+
+            <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+* {
+    font-family: Arial;
+}
+
+h1 {
+    color: blue;
+}
+
+.highlight {
+    background-color: yellow;
+    padding: 10px;
+}
+
+#special {
+    color: green;
+    font-size: 20px;
+}
+
+button:hover {
+    background-color: blue;
+    color: white;
+}
+
+</style>
+</head>
+<body>
+
+<h1>CSS Selectors Practice</h1>
+
+<p class="highlight">This uses a class selector.</p>
+
+<p id="special">This uses an ID selector.</p>
+
+<p>This is a normal paragraph.</p>
+
+<button>Hover Over Me</button>
+
+</body>
+</html></textarea>
+
+            <div class="output-heading">LIVE OUTPUT</div>
+
+            <iframe id="outputFrame" title="CSS Selectors Output"></iframe>
+
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>What Did You Learn?</h2>
+
+        <ul class="learning-list">
+            <li>Universal and element selectors.</li>
+            <li>Class and ID selectors.</li>
+            <li>Grouping selectors.</li>
+            <li>Descendant and child selectors.</li>
+            <li>Sibling selectors.</li>
+            <li>Attribute selectors.</li>
+            <li>Pseudo-classes and pseudo-elements.</li>
+            <li>How to practise selectors using a live editor.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <div>
+            <span>LESSON 04</span>
+            <h3>Excellent! Keep building your CSS skills.</h3>
+        </div>
+
+        <a href="syntax.html" class="next-btn">← Previous Lesson</a>
+        <a href="colors.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+    <footer class="footer">
+        © 2026 Incisive Programming. Learn today. Build tomorrow.
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

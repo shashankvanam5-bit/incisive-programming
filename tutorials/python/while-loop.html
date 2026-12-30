@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python While Loop - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html" class="active">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Python Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        While Loop
+    </div>
+
+    <h1>Python While Loop</h1>
+
+    <p>
+        Python while loop is used to execute a block of code repeatedly
+        as long as a given condition is True.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> A while loop continues running while its
+        condition is True. When the condition becomes False, the loop stops.
+    </div>
+
+    <h2>1. What is a While Loop?</h2>
+
+    <p>
+        A while loop checks a condition before every iteration.
+        If the condition is True, Python executes the loop body.
+    </p>
+
+    <h2>2. While Loop Syntax</h2>
+
+    <pre class="code-block"><code>while condition:
+    # Code to execute</code></pre>
+
+    <ul class="learning-list">
+        <li><strong>while:</strong> Starts the loop.</li>
+        <li><strong>condition:</strong> Determines whether the loop continues.</li>
+        <li><strong>Indentation:</strong> Identifies the statements inside the loop.</li>
+    </ul>
+
+    <h2>3. Basic While Loop Example</h2>
+
+    <p>Print numbers from 1 to 5 using a while loop.</p>
+
+    <pre class="code-block"><code>number = 1
+
+while number <= 5:
+    print(number)
+    number += 1</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>1
+2
+3
+4
+5</code></pre>
+
+    <h2>4. How Does a While Loop Work?</h2>
+
+    <ol class="learning-list">
+        <li>Python checks whether the condition is True.</li>
+        <li>If True, it executes the loop body.</li>
+        <li>The variable is updated.</li>
+        <li>Python checks the condition again.</li>
+        <li>When the condition becomes False, the loop ends.</li>
+    </ol>
+
+    <h2>5. While Loop with Else</h2>
+
+    <p>
+        Python allows an else block after a while loop.
+        The else block runs when the loop finishes normally because
+        its condition becomes False.
+    </p>
+
+    <pre class="code-block"><code>number = 1
+
+while number <= 3:
+    print(number)
+    number += 1
+else:
+    print("Loop completed")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2
+3
+Loop completed</code></pre>
+
+    <h2>6. Break Statement</h2>
+
+    <p>
+        The break statement immediately terminates the loop,
+        even if the condition is still True.
+    </p>
+
+    <pre class="code-block"><code>number = 1
+
+while number <= 5:
+    if number == 3:
+        break
+
+    print(number)
+    number += 1</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2</code></pre>
+
+    <h2>7. Continue Statement</h2>
+
+    <p>
+        The continue statement skips the remaining statements in the
+        current iteration and moves to the next iteration.
+    </p>
+
+    <pre class="code-block"><code>number = 0
+
+while number < 5:
+    number += 1
+
+    if number == 3:
+        continue
+
+    print(number)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2
+4
+5</code></pre>
+
+    <h2>8. Infinite While Loop</h2>
+
+    <p>
+        An infinite loop happens when the condition never becomes False.
+        Be careful when writing while loops.
+    </p>
+
+    <pre class="code-block"><code>while True:
+    print("Running")</code></pre>
+
+    <div class="js-note">
+        <strong>Warning:</strong> Do not run this infinite loop in the online
+        editor. It can keep running continuously. Always provide a stopping
+        condition or use break when appropriate.
+    </div>
+
+    <h2>9. Try It Yourself</h2>
+
+    <p>
+        Run this program and observe how the numbers are printed.
+        Change the value of limit to experiment.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">number = 1
+limit = 5
+
+while number <= limit:
+    print("Number:", number)
+    number += 1
+
+print("Loop finished!")</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>10. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>While loops execute as long as the condition is True.</li>
+        <li>Always update the loop variable when necessary.</li>
+        <li>Use break to terminate a loop immediately.</li>
+        <li>Use continue to skip the current iteration.</li>
+        <li>An else block can run after normal loop completion.</li>
+        <li>Be careful to avoid unintended infinite loops.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="match.html">← Previous: Match Statement</a>
+        <a href="for-loop.html">Next: For Loop →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Programming References | Incisive Programming</title>
+<meta name="description" content="Explore programming references, syntax guides and official documentation for HTML, CSS, JavaScript, Python, SQL and more.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#080d1b;
+    --surface:#101a2d;
+    --surface2:#142139;
+    --text:#f5f7ff;
+    --muted:#9ba9c2;
+    --primary:#4385ff;
+    --purple:#9b6cff;
+    --border:rgba(255,255,255,.09);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit}
+button,input {font:inherit}
+
+/* Common Header */
+
+.site-header {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    width:100%;
+    background:rgba(8,13,27,.96);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.site-navbar {
+    width:min(1500px,92%);
+    min-height:82px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.site-logo {
+    display:inline-flex;
+    align-items:center;
+    flex-shrink:0;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1.2px;
+    color:#fff;
+}
+
+.site-logo-dot {color:#38bdf8}
+
+.site-nav {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+}
+
+.site-nav a {
+    color:#aebbd0;
+    font-size:13px;
+    font-weight:600;
+    transition:color .25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {color:#fff}
+
+.site-nav-cta {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:12px 19px;
+    border-radius:10px;
+    background:linear-gradient(110deg,#347cff,#8558f6);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:transform .25s,box-shadow .25s;
+}
+
+.site-nav-cta:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px #347cff45;
+}
+
+.site-menu-btn {
+    display:none;
+    width:42px;
+    height:42px;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:10px;
+    background:#101a2d;
+    color:#fff;
+    cursor:pointer;
+    font-size:23px;
+}
+
+/* Hero */
+
+.hero {
+    background:linear-gradient(120deg,#101d38,#2457c9,#6447ce);
+    color:white;
+    text-align:center;
+    padding:90px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#6f8fff;
+    opacity:.16;
+    filter:blur(90px);
+    border-radius:50%;
+    top:-200px;
+    left:10%;
+    animation:float 7s infinite alternate;
+}
+
+.hero h1 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(32px,5vw,55px);
+    margin-bottom:15px;
+    position:relative;
+}
+
+.hero p {
+    max-width:700px;
+    margin:auto;
+    color:#dbe6ff;
+    position:relative;
+}
+
+@keyframes float {
+    to {transform:translate(80px,60px)}
+}
+
+/* Main Container */
+
+.container {
+    max-width:1200px;
+    width:90%;
+    margin:55px auto;
+}
+
+.heading {margin-bottom:25px}
+
+.heading h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:27px;
+    margin-bottom:7px;
+}
+
+.heading p {color:var(--muted)}
+
+/* Search */
+
+.search-box {
+    display:flex;
+    gap:10px;
+    margin-bottom:28px;
+}
+
+.search-box input {
+    flex:1;
+    min-width:0;
+    padding:14px 17px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    outline:none;
+    background:var(--surface);
+    color:var(--text);
+}
+
+.search-box input::placeholder {color:var(--muted)}
+
+.search-box input:focus {border-color:var(--primary)}
+
+.search-box button {
+    background:var(--primary);
+    color:white;
+    border:0;
+    padding:12px 20px;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* Filters */
+
+.filters {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.filter-btn {
+    padding:10px 17px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--muted);
+    border-radius:8px;
+    cursor:pointer;
+    font-size:13px;
+    transition:.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background:var(--primary);
+    color:white;
+    border-color:var(--primary);
+}
+
+/* Reference Cards */
+
+.reference-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.reference-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:23px;
+    transition:.3s;
+    animation:appear .4s ease both;
+}
+
+.reference-card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 14px 35px rgba(0,0,0,.2);
+    border-color:#4385ff;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(15px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.card-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.reference-icon {
+    width:45px;
+    height:45px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    font-size:16px;
+    font-weight:800;
+}
+
+.html {background:#3a251f;color:#ff875d}
+.css {background:#172b50;color:#5a9bff}
+.js {background:#3a3218;color:#f6d365}
+.python {background:#173249;color:#58c6ff}
+.sql {background:#173b34;color:#4ad6a0}
+.php {background:#28234b;color:#a28aff}
+.java {background:#3b2527;color:#ff8879}
+.react {background:#153947;color:#5ddcff}
+
+.category-label {
+    font-size:11px;
+    font-weight:bold;
+    color:#80aaff;
+    background:#172b50;
+    padding:6px 9px;
+    border-radius:6px;
+}
+
+.reference-card h3 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.reference-card p {
+    font-size:13px;
+    color:var(--muted);
+    min-height:62px;
+    margin-bottom:18px;
+}
+
+.reference-link {
+    display:inline-block;
+    color:#72a7ff;
+    font-size:13px;
+    font-weight:800;
+}
+
+.reference-link:hover {text-decoration:underline}
+
+.empty {
+    display:none;
+    padding:40px;
+    text-align:center;
+    color:var(--muted);
+}
+
+/* Quick Resources */
+
+.quick-section {margin-top:75px}
+
+.quick-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.quick-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:23px;
+    border-radius:12px;
+    transition:.25s;
+}
+
+.quick-card:hover {
+    border-color:#4385ff;
+    transform:translateY(-4px);
+}
+
+.quick-card h3 {
+    font-family:'Space Grotesk',sans-serif;
+    margin-bottom:9px;
+}
+
+.quick-card p {
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:13px;
+}
+
+.quick-card a {
+    color:#72a7ff;
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* CTA */
+
+.cta {
+    margin-top:70px;
+    padding:48px 20px;
+    text-align:center;
+    color:white;
+    border-radius:17px;
+    background:linear-gradient(110deg,#193c89,#6748c8);
+}
+
+.cta h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.cta p {
+    color:#dce4ff;
+    margin-bottom:20px;
+}
+
+.cta a {
+    display:inline-block;
+    background:white;
+    color:#3155bb;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* Footer */
+
+.site-footer {
+    background:#0b1426;
+    color:#aab7cc;
+    padding:35px 5%;
+    font-size:13px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-inner {
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-links a {color:#aab7cc}
+.footer-links a:hover {color:white}
+
+/* Responsive */
+
+@media(max-width:900px) {
+
+    .site-menu-btn {display:flex}
+
+    .site-nav {
+        display:none;
+        position:absolute;
+        top:82px;
+        left:0;
+        width:100%;
+        padding:22px 5%;
+        background:#080d1b;
+        border-bottom:1px solid rgba(255,255,255,.1);
+        flex-direction:column;
+        align-items:flex-start;
+        gap:0;
+    }
+
+    .site-nav.open {display:flex}
+
+    .site-nav a {
+        width:100%;
+        padding:13px 0;
+        font-size:14px;
+    }
+
+    .site-nav-cta {display:none}
+
+    .reference-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px) {
+
+    .site-navbar {min-height:72px}
+    .site-logo {font-size:23px}
+    .site-nav {top:72px}
+
+    .hero {padding:65px 18px}
+
+    .hero h1 {font-size:34px}
+
+    .container {margin:40px auto}
+
+    .reference-grid,
+    .quick-grid {grid-template-columns:1fr}
+
+    .search-box {flex-direction:column}
+
+    .search-box button {width:100%}
+
+    .footer-inner {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Common Website Header -->
+
+<header class="site-header">
+    <div class="site-navbar">
+
+        <a href="../index.html" class="site-logo">
+            INCISIVE<span class="site-logo-dot">.</span>
+        </a>
+
+        <nav class="site-nav" id="siteNav">
+            <a href="../index.html">Home</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="exercises.html">Exercises</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="references.html" class="active">References</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:14px">
+
+            <a href="#referenceGrid" class="site-nav-cta">
+                Start Learning <span>→</span>
+            </a>
+
+            <button
+                class="site-menu-btn"
+                id="siteMenuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                type="button">
+                ☰
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+
+    <h1>Programming References</h1>
+
+    <p>
+        Your quick-access library for programming syntax, concepts,
+        properties, methods and official documentation.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <section>
+
+        <div class="heading">
+            <h2>Explore Programming References</h2>
+            <p>Search and explore documentation for your favorite technologies.</p>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search HTML, CSS, JavaScript, Python..."
+                aria-label="Search references">
+
+            <button type="button" id="searchBtn">Search</button>
+
+        </div>
+
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="HTML">HTML</button>
+            <button class="filter-btn" data-filter="CSS">CSS</button>
+            <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
+            <button class="filter-btn" data-filter="Python">Python</button>
+            <button class="filter-btn" data-filter="SQL">SQL</button>
+            <button class="filter-btn" data-filter="PHP">PHP</button>
+            <button class="filter-btn" data-filter="Java">Java</button>
+            <button class="filter-btn" data-filter="React">React</button>
+
+        </div>
+
+        <div class="reference-grid" id="referenceGrid">
+
+            <!-- HTML -->
+
+            <article class="reference-card" data-category="HTML">
+                <div class="card-top">
+                    <div class="reference-icon html">HTML</div>
+                    <span class="category-label">Markup</span>
+                </div>
+                <h3>HTML Elements Reference</h3>
+                <p>Explore HTML tags, elements, attributes and semantic structures.</p>
+                <a class="reference-link" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <article class="reference-card" data-category="HTML">
+                <div class="card-top">
+                    <div class="reference-icon html">5</div>
+                    <span class="category-label">Markup</span>
+                </div>
+                <h3>HTML Global Attributes</h3>
+                <p>Understand id, class, title, hidden, data attributes and more.</p>
+                <a class="reference-link" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <!-- CSS -->
+
+            <article class="reference-card" data-category="CSS">
+                <div class="card-top">
+                    <div class="reference-icon css">CSS</div>
+                    <span class="category-label">Styling</span>
+                </div>
+                <h3>CSS Properties Reference</h3>
+                <p>Explore CSS properties for colors, fonts, spacing, layouts and more.</p>
+                <a class="reference-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <article class="reference-card" data-category="CSS">
+                <div class="card-top">
+                    <div class="reference-icon css">FX</div>
+                    <span class="category-label">Styling</span>
+                </div>
+                <h3>CSS Flexbox Guide</h3>
+                <p>Learn flex containers, alignment, direction, wrapping and spacing.</p>
+                <a class="reference-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <article class="reference-card" data-category="CSS">
+                <div class="card-top">
+                    <div class="reference-icon css">G</div>
+                    <span class="category-label">Styling</span>
+                </div>
+                <h3>CSS Grid Guide</h3>
+                <p>Understand grid containers, columns, rows and responsive layouts.</p>
+                <a class="reference-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <!-- JavaScript -->
+
+            <article class="reference-card" data-category="JavaScript">
+                <div class="card-top">
+                    <div class="reference-icon js">JS</div>
+                    <span class="category-label">Programming</span>
+                </div>
+                <h3>JavaScript Reference</h3>
+                <p>Explore JavaScript syntax, statements, operators, objects and functions.</p>
+                <a class="reference-link" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <article class="reference-card" data-category="JavaScript">
+                <div class="card-top">
+                    <div class="reference-icon js">DOM</div>
+                    <span class="category-label">Programming</span>
+                </div>
+                <h3>DOM API Reference</h3>
+                <p>Learn document objects, selectors, events and DOM manipulation.</p>
+                <a class="reference-link" href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <!-- Python -->
+
+            <article class="reference-card" data-category="Python">
+                <div class="card-top">
+                    <div class="reference-icon python">Py</div>
+                    <span class="category-label">Programming</span>
+                </div>
+                <h3>Python Standard Library</h3>
+                <p>Explore built-in modules, functions, classes and standard utilities.</p>
+                <a class="reference-link" href="https://docs.python.org/3/library/" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <article class="reference-card" data-category="Python">
+                <div class="card-top">
+                    <div class="reference-icon python">Py</div>
+                    <span class="category-label">Programming</span>
+                </div>
+                <h3>Python Language Reference</h3>
+                <p>Understand Python expressions, statements, data models and syntax.</p>
+                <a class="reference-link" href="https://docs.python.org/3/reference/" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <!-- SQL -->
+
+            <article class="reference-card" data-category="SQL">
+                <div class="card-top">
+                    <div class="reference-icon sql">SQL</div>
+                    <span class="category-label">Database</span>
+                </div>
+                <h3>MySQL Reference Manual</h3>
+                <p>Explore SQL statements, data types, functions and database operations.</p>
+                <a class="reference-link" href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <!-- PHP -->
+
+            <article class="reference-card" data-category="PHP">
+                <div class="card-top">
+                    <div class="reference-icon php">PHP</div>
+                    <span class="category-label">Backend</span>
+                </div>
+                <h3>PHP Documentation</h3>
+                <p>Explore PHP syntax, functions, classes, extensions and examples.</p>
+                <a class="reference-link" href="https://www.php.net/manual/en/" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <!-- Java -->
+
+            <article class="reference-card" data-category="Java">
+                <div class="card-top">
+                    <div class="reference-icon java">J</div>
+                    <span class="category-label">Programming</span>
+                </div>
+                <h3>Java API Documentation</h3>
+                <p>Explore Java platform packages, classes, interfaces and methods.</p>
+                <a class="reference-link" href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+            <!-- React -->
+
+            <article class="reference-card" data-category="React">
+                <div class="card-top">
+                    <div class="reference-icon react">R</div>
+                    <span class="category-label">Frontend</span>
+                </div>
+                <h3>React Documentation</h3>
+                <p>Learn components, props, state, hooks and modern React development.</p>
+                <a class="reference-link" href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">View Documentation →</a>
+            </article>
+
+        </div>
+
+        <div class="empty" id="emptyMessage">
+            <h3>No references found</h3>
+            <p>Try a different search term or category.</p>
+        </div>
+
+    </section>
+
+    <!-- Quick Resources -->
+
+    <section class="quick-section">
+
+        <div class="heading">
+            <h2>Useful Developer Resources</h2>
+            <p>Additional tools and learning resources for developers.</p>
+        </div>
+
+        <div class="quick-grid">
+
+            <div class="quick-card">
+                <h3>MDN Web Docs</h3>
+                <p>Web development documentation, guides and browser API references.</p>
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Explore MDN →</a>
+            </div>
+
+            <div class="quick-card">
+                <h3>W3C Standards</h3>
+                <p>Learn about web standards and specifications.</p>
+                <a href="https://www.w3.org/standards/" target="_blank" rel="noopener noreferrer">Explore W3C →</a>
+            </div>
+
+            <div class="quick-card">
+                <h3>Git Documentation</h3>
+                <p>Learn version control, commits, branches and Git commands.</p>
+                <a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">Explore Git →</a>
+            </div>
+
+            <div class="quick-card">
+                <h3>Visual Studio Code</h3>
+                <p>Explore editor features, keyboard shortcuts and development tools.</p>
+                <a href="https://code.visualstudio.com/docs" target="_blank" rel="noopener noreferrer">Explore VS Code →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section class="cta">
+        <h2>Ready to Improve Your Programming Skills?</h2>
+        <p>Explore tutorials, practice exercises and test your knowledge.</p>
+        <a href="tutorials.html">Explore Tutorials →</a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <p>
+            © <span id="currentYear"></span>
+            Incisive Programming. All Rights Reserved.
+        </p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="exercises.html">Exercises</a>
+            <a href="quizzes.html">Quizzes</a>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* Mobile Navigation */
+
+const siteMenuBtn = document.getElementById("siteMenuBtn");
+const siteNav = document.getElementById("siteNav");
+
+siteMenuBtn.addEventListener("click", () => {
+
+    const isOpen = siteNav.classList.toggle("open");
+
+    siteMenuBtn.innerHTML = isOpen ? "×" : "☰";
+
+    siteMenuBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+siteNav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        siteNav.classList.remove("open");
+
+        siteMenuBtn.innerHTML = "☰";
+
+        siteMenuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+/* Search and Filters */
+
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const referenceCards = document.querySelectorAll(".reference-card");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let selectedCategory = "all";
+
+function filterReferences() {
+
+    const searchTerm = searchInput.value.trim().toLowerCase();
+
+    let visibleCount = 0;
+
+    referenceCards.forEach(card => {
+
+        const category = card.dataset.category;
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category === selectedCategory;
+
+        const matchesSearch =
+            card.textContent.toLowerCase().includes(searchTerm);
+
+        const visible = matchesCategory && matchesSearch;
+
+        card.style.display = visible ? "" : "none";
+
+        if (visible) visibleCount++;
+
+    });
+
+    emptyMessage.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+/* Filter Buttons */
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.filter;
+
+        filterReferences();
+
+    });
+
+});
+
+/* Search */
+
+searchInput.addEventListener("input", filterReferences);
+
+searchBtn.addEventListener("click", filterReferences);
+
+/* Current Year */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

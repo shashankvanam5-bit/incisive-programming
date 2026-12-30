@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn SQL and MySQL from beginner to advanced with practical lessons, examples and exercises at Incisive Programming.">
+<title>SQL Tutorial | Incisive Programming</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+    --bg:#080d1c;
+    --surface:#101a30;
+    --surface2:#14213c;
+    --blue:#4f7cff;
+    --cyan:#36d9f5;
+    --purple:#9564ff;
+    --white:#f7f9ff;
+    --muted:#a6b0ca;
+    --border:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--white);
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+/* HEADER */
+.site-header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(8,13,27,.96);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+.site-navbar{
+    min-height:82px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+.site-logo{
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:-.6px;
+    white-space:nowrap;
+}
+.site-logo span{color:var(--cyan)}
+.site-nav{
+    display:flex;
+    align-items:center;
+    gap:27px;
+}
+.site-nav a{
+    color:#c6cee3;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+.site-nav a:hover,.site-nav a.active{color:var(--cyan)}
+.site-nav .site-nav-cta{
+    padding:12px 19px;
+    border-radius:9px;
+    color:white;
+    background:linear-gradient(110deg,var(--blue),var(--purple));
+}
+.site-menu-btn{
+    display:none;
+    border:0;
+    background:transparent;
+    color:white;
+    font-size:27px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    overflow:hidden;
+    padding:105px 0 90px;
+    background:
+      radial-gradient(ellipse at 80% 20%,rgba(120,75,255,.2),transparent 40%),
+      radial-gradient(ellipse at 10% 80%,rgba(30,160,255,.13),transparent 40%),
+      linear-gradient(130deg,#080d1c,#101b3d);
+}
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:50px;
+}
+.eyebrow{
+    display:inline-block;
+    padding:9px 15px;
+    border:1px solid rgba(54,217,245,.25);
+    background:rgba(54,217,245,.08);
+    color:var(--cyan);
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:24px;
+}
+.hero h1{
+    font-size:clamp(42px,5vw,65px);
+    line-height:1.12;
+    letter-spacing:-2.5px;
+    margin-bottom:22px;
+}
+.gradient-text{
+    background:linear-gradient(100deg,#50dafa,#758bff,#b47aff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+.hero-description{
+    max-width:570px;
+    color:var(--muted);
+    line-height:1.9;
+    font-size:14px;
+    margin-bottom:30px;
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 22px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:800;
+    transition:.3s;
+}
+.primary-btn{
+    background:linear-gradient(110deg,#477dff,#895cff);
+}
+.secondary-btn{
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.05);
+}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-3px)}
+.sql-visual{
+    min-height:320px;
+    display:grid;
+    place-items:center;
+}
+.sql-window{
+    width:100%;
+    max-width:440px;
+    padding:27px;
+    border:1px solid rgba(120,140,255,.3);
+    border-radius:18px;
+    background:rgba(12,20,43,.9);
+    box-shadow:0 25px 70px rgba(0,0,0,.3);
+    transform:rotate(2deg);
+}
+.window-top{display:flex;gap:7px;margin-bottom:25px}
+.window-dot{width:10px;height:10px;border-radius:50%}
+.sql-window pre{
+    white-space:pre-wrap;
+    color:#a9c5ff;
+    font:13px/2 Consolas,monospace;
+}
+.sql-keyword{color:#c49bff}
+.sql-string{color:#68e6ad}
+.sql-comment{color:#7c8ca9}
+
+/* STATS */
+.stats{
+    background:#0d1530;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:30px 0;
+}
+.stat{text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat h2{font-size:27px;margin-bottom:7px}
+.stat p{font-size:12px;color:var(--muted)}
+
+/* CONTENT */
+.section{padding:85px 0}
+.section-heading{
+    text-align:center;
+    max-width:680px;
+    margin:0 auto 42px;
+}
+.section-tag{
+    color:var(--cyan);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+.section-heading h2{
+    font-size:clamp(28px,4vw,40px);
+    margin:13px 0;
+    letter-spacing:-1px;
+}
+.section-heading p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+.learning-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.learning-card{
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:rgba(255,255,255,.045);
+    transition:.3s;
+}
+.learning-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(54,217,245,.4);
+}
+.learning-icon{font-size:27px;margin-bottom:15px}
+.learning-card h3{font-size:16px;margin-bottom:10px}
+.learning-card p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* LESSONS */
+.lessons-section{background:linear-gradient(180deg,#0b1125,#080d1c)}
+.lesson-tools{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
+.lesson-tools h2{font-size:23px}
+.search-box{
+    width:min(340px,100%);
+    padding:13px 16px;
+    color:white;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:9px;
+    outline:none;
+}
+.search-box:focus{border-color:var(--cyan)}
+.lesson-list{display:grid;gap:11px}
+.lesson-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:17px 20px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.035);
+    border-radius:11px;
+    transition:.3s;
+}
+.lesson-item:hover{
+    border-color:rgba(54,217,245,.4);
+    background:rgba(54,217,245,.045);
+    transform:translateX(4px);
+}
+.lesson-number{
+    flex-shrink:0;
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    background:rgba(79,124,255,.15);
+    color:#8eacff;
+    font-size:12px;
+    font-weight:800;
+}
+.lesson-info{flex:1}
+.lesson-info h3{font-size:13px;margin-bottom:5px}
+.lesson-info p{font-size:11px;color:var(--muted)}
+.lesson-arrow{color:var(--cyan);font-size:18px}
+.no-results{
+    display:none;
+    color:var(--muted);
+    text-align:center;
+    padding:30px;
+}
+
+/* CTA */
+.cta-section{padding:70px 0}
+.cta-box{
+    text-align:center;
+    padding:60px 25px;
+    border:1px solid rgba(130,130,255,.3);
+    border-radius:20px;
+    background:
+      radial-gradient(circle at 20% 20%,rgba(54,217,245,.13),transparent 35%),
+      radial-gradient(circle at 80% 80%,rgba(149,100,255,.2),transparent 35%),
+      #101a3a;
+}
+.cta-box h2{font-size:clamp(27px,4vw,40px);margin:15px 0}
+.cta-box p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+/* FOOTER */
+footer{
+    padding:35px 0;
+    background:#060a16;
+    border-top:1px solid var(--border);
+}
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+.footer-inner p{font-size:12px;color:var(--muted)}
+
+@media(max-width:850px){
+    .hero-grid{grid-template-columns:1fr}
+    .sql-visual{min-height:260px}
+    .learning-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+    .site-navbar{min-height:70px}
+    .site-logo{font-size:15px}
+    .site-menu-btn{display:block}
+    .site-nav{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        padding:23px 5%;
+        flex-direction:column;
+        align-items:stretch;
+        gap:20px;
+        background:#0c142b;
+        border-bottom:1px solid var(--border);
+    }
+    .site-nav.open{display:flex}
+    .site-nav a{padding:5px 0}
+    .site-nav .site-nav-cta{text-align:center}
+    .hero{padding:75px 0 55px}
+    .hero h1{font-size:43px}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:25px 0}
+    .stat:nth-child(2){border:0}
+    .learning-grid{grid-template-columns:1fr}
+    .section{padding:65px 0}
+    .lesson-item{padding:13px;gap:11px}
+    .lesson-info h3{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container site-navbar">
+        <a href="../../index.html" class="site-logo">
+            INCISIVE PROGRAMMING<span>.</span>
+        </a>
+
+        <button class="site-menu-btn" id="siteMenuBtn"
+                aria-label="Open navigation" aria-expanded="false">☰</button>
+
+        <nav class="site-nav" id="siteNav">
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+            <a href="#lessons" class="site-nav-cta">Start Learning →</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <span class="eyebrow">DATABASE DEVELOPMENT • BEGINNER TO ADVANCED</span>
+
+            <h1>
+                Learn <span class="gradient-text">SQL.</span><br>
+                Master Your Data.
+            </h1>
+
+            <p class="hero-description">
+                Learn SQL step by step with practical examples.
+                Understand databases, write queries, work with tables
+                and build a strong foundation in database development.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#lessons" class="primary-btn">Explore 30 Lessons →</a>
+                <a href="#learning" class="secondary-btn">Course Overview</a>
+            </div>
+        </div>
+
+        <div class="sql-visual">
+            <div class="sql-window">
+                <div class="window-top">
+                    <span class="window-dot" style="background:#ff6464"></span>
+                    <span class="window-dot" style="background:#ffcc55"></span>
+                    <span class="window-dot" style="background:#4edb91"></span>
+                </div>
+                <pre><span class="sql-comment">-- Your first SQL query</span>
+
+<span class="sql-keyword">SELECT</span>
+    student_name,
+    course
+<span class="sql-keyword">FROM</span>
+    students
+<span class="sql-keyword">WHERE</span>
+    status = <span class="sql-string">'Active'</span>;
+
+<span class="sql-comment">-- Learn. Query. Build.</span></pre>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat">
+            <h2>30</h2>
+            <p>Planned Lessons</p>
+        </div>
+        <div class="stat">
+            <h2>3</h2>
+            <p>Learning Levels</p>
+        </div>
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Beginner Friendly</p>
+        </div>
+        <div class="stat">
+            <h2>MySQL</h2>
+            <p>Primary Database</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="learning">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">COURSE OVERVIEW</span>
+            <h2>What You Will Learn</h2>
+            <p>
+                Build database skills through structured topics,
+                practical query examples and progressive learning.
+            </p>
+        </div>
+
+        <div class="learning-grid">
+            <article class="learning-card">
+                <div class="learning-icon">🗄️</div>
+                <h3>Database Fundamentals</h3>
+                <p>Understand databases, tables, records, data types and database creation.</p>
+            </article>
+
+            <article class="learning-card">
+                <div class="learning-icon">⌨️</div>
+                <h3>SQL Queries</h3>
+                <p>Learn SELECT, INSERT, UPDATE, DELETE and filtering operations.</p>
+            </article>
+
+            <article class="learning-card">
+                <div class="learning-icon">🔗</div>
+                <h3>Relationships & Joins</h3>
+                <p>Connect tables and retrieve related information using SQL joins.</p>
+            </article>
+
+            <article class="learning-card">
+                <div class="learning-icon">📊</div>
+                <h3>Data Analysis</h3>
+                <p>Use aggregate functions, GROUP BY and HAVING to analyze data.</p>
+            </article>
+
+            <article class="learning-card">
+                <div class="learning-icon">🧩</div>
+                <h3>Advanced SQL</h3>
+                <p>Explore subqueries, constraints, views and database concepts.</p>
+            </article>
+
+            <article class="learning-card">
+                <div class="learning-icon">🚀</div>
+                <h3>Practical Project</h3>
+                <p>Apply your learning by planning a student database project.</p>
+            </article>
+        </div>
+
+    </div>
+</section>
+
+<section class="section lessons-section" id="lessons">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">SQL LEARNING PATH</span>
+            <h2>Explore All 30 Lessons</h2>
+            <p>
+                Follow the lessons in order, from database basics
+                to advanced SQL concepts.
+            </p>
+        </div>
+
+        <div class="lesson-tools">
+            <h2>Course Lessons</h2>
+            <input type="search" class="search-box" id="lessonSearch"
+                   placeholder="Search SQL lessons..." aria-label="Search SQL lessons">
+        </div>
+
+        <div class="lesson-list" id="lessonList">
+
+            <a class="lesson-item" href="01-introduction-to-sql.html" data-title="Introduction to SQL">
+                <span class="lesson-number">01</span>
+                <span class="lesson-info"><h3>Introduction to SQL</h3><p>Understand SQL and its purpose</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="What is a Database">
+                <span class="lesson-number">02</span>
+                <span class="lesson-info"><h3>What is a Database?</h3><p>Database fundamentals and concepts</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="SQL Installation Setup">
+                <span class="lesson-number">03</span>
+                <span class="lesson-info"><h3>SQL Installation & Setup</h3><p>Prepare your MySQL learning environment</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="SQL Syntax">
+                <span class="lesson-number">04</span>
+                <span class="lesson-info"><h3>SQL Syntax</h3><p>Learn SQL statement structure</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="Creating a Database">
+                <span class="lesson-number">05</span>
+                <span class="lesson-info"><h3>Creating a Database</h3><p>Create and select databases</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="Creating Tables">
+                <span class="lesson-number">06</span>
+                <span class="lesson-info"><h3>Creating Tables</h3><p>Define columns and table structures</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="SQL Data Types">
+                <span class="lesson-number">07</span>
+                <span class="lesson-info"><h3>SQL Data Types</h3><p>Understand numbers, text and date types</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="INSERT Statement">
+                <span class="lesson-number">08</span>
+                <span class="lesson-info"><h3>INSERT Statement</h3><p>Add records to database tables</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="SELECT Statement">
+                <span class="lesson-number">09</span>
+                <span class="lesson-info"><h3>SELECT Statement</h3><p>Retrieve information from tables</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="WHERE Clause">
+                <span class="lesson-number">10</span>
+                <span class="lesson-info"><h3>WHERE Clause</h3><p>Filter records based on conditions</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="AND OR NOT">
+                <span class="lesson-number">11</span>
+                <span class="lesson-info"><h3>AND, OR, NOT</h3><p>Combine multiple conditions</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="ORDER BY">
+                <span class="lesson-number">12</span>
+                <span class="lesson-info"><h3>ORDER BY</h3><p>Sort query results</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="DISTINCT">
+                <span class="lesson-number">13</span>
+                <span class="lesson-info"><h3>DISTINCT</h3><p>Retrieve unique values</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="LIMIT">
+                <span class="lesson-number">14</span>
+                <span class="lesson-info"><h3>LIMIT</h3><p>Control the number of returned rows</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="UPDATE Statement">
+                <span class="lesson-number">15</span>
+                <span class="lesson-info"><h3>UPDATE Statement</h3><p>Modify existing records</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="DELETE Statement">
+                <span class="lesson-number">16</span>
+                <span class="lesson-info"><h3>DELETE Statement</h3><p>Remove records from tables</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="NULL Values">
+                <span class="lesson-number">17</span>
+                <span class="lesson-info"><h3>NULL Values</h3><p>Work with missing or unknown values</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="Aggregate Functions">
+                <span class="lesson-number">18</span>
+                <span class="lesson-info"><h3>Aggregate Functions</h3><p>COUNT, SUM, AVG, MIN and MAX</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="GROUP BY">
+                <span class="lesson-number">19</span>
+                <span class="lesson-info"><h3>GROUP BY</h3><p>Group records for analysis</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="HAVING Clause">
+                <span class="lesson-number">20</span>
+                <span class="lesson-info"><h3>HAVING Clause</h3><p>Filter grouped results</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="Primary Key">
+                <span class="lesson-number">21</span>
+                <span class="lesson-info"><h3>Primary Key</h3><p>Identify unique table records</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="Foreign Key">
+                <span class="lesson-number">22</span>
+                <span class="lesson-info"><h3>Foreign Key</h3><p>Establish relationships between tables</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="SQL Joins">
+                <span class="lesson-number">23</span>
+                <span class="lesson-info"><h3>SQL Joins</h3><p>Combine data from multiple tables</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="INNER JOIN">
+                <span class="lesson-number">24</span>
+                <span class="lesson-info"><h3>INNER JOIN</h3><p>Return matching records from tables</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="LEFT JOIN">
+                <span class="lesson-number">25</span>
+                <span class="lesson-info"><h3>LEFT JOIN</h3><p>Keep all records from the left table</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="RIGHT JOIN">
+                <span class="lesson-number">26</span>
+                <span class="lesson-info"><h3>RIGHT JOIN</h3><p>Keep all records from the right table</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="Subqueries">
+                <span class="lesson-number">27</span>
+                <span class="lesson-info"><h3>Subqueries</h3><p>Use queries inside other queries</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="SQL Constraints">
+                <span class="lesson-number">28</span>
+                <span class="lesson-info"><h3>SQL Constraints</h3><p>Apply rules to table data</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="SQL Views">
+                <span class="lesson-number">29</span>
+                <span class="lesson-info"><h3>SQL Views</h3><p>Create reusable virtual tables</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+            <a class="lesson-item" href="#" data-title="Student Database Mini Project">
+                <span class="lesson-number">30</span>
+                <span class="lesson-info"><h3>Mini Project – Student Database</h3><p>Apply SQL concepts in a practical project</p></span>
+                <span class="lesson-arrow">→</span>
+            </a>
+
+        </div>
+
+        <p class="no-results" id="noResults">No lessons found. Try another search.</p>
+
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <span class="section-tag">YOUR DATABASE JOURNEY STARTS HERE</span>
+            <h2>Ready to Master SQL?</h2>
+            <p>Start learning database concepts and build your SQL skills step by step.</p>
+            <a href="#lessons" class="primary-btn">Start Learning SQL →</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <a href="../../index.html" class="site-logo">INCISIVE PROGRAMMING<span>.</span></a>
+        <p>© <span id="year"></span> Incisive Programming. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("siteMenuBtn");
+const siteNav = document.getElementById("siteNav");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = siteNav.classList.toggle("open");
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+});
+
+document.querySelectorAll("#siteNav a").forEach(link => {
+    link.addEventListener("click", () => {
+        siteNav.classList.remove("open");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const searchInput = document.getElementById("lessonSearch");
+const lessonItems = document.querySelectorAll(".lesson-item");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    lessonItems.forEach(item => {
+        const title = item.dataset.title.toLowerCase();
+        const visible = title.includes(query);
+        item.style.display = visible ? "flex" : "none";
+        if (visible) visibleCount++;
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+});
+</script>
+
+<script src="js/script.js"></script>
+</body>
+</html>

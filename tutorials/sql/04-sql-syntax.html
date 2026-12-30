@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Syntax | Incisive Programming</title>
+<style>
+:root{--primary:#2563eb;--navy:#0f172a;--bg:#f8fafc;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,850px);gap:28px;align-items:start}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:10px}
+.sidebar{padding:20px;position:sticky;top:85px}
+.sidebar h3{color:var(--navy);margin-bottom:12px;font-size:15px}
+.sidebar a{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:13px;margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:bold}
+.sidebar small{display:block;color:#94a3b8}
+.content{padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin:14px 0}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info,.success,.warning{padding:16px;border-radius:7px;margin:18px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary)}
+.success{background:#f0fdf4;border-left:4px solid #16a34a}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b}
+.codebox{background:#0f172a;color:#e2e8f0;padding:20px;border-radius:9px;margin:14px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font:14px Consolas,monospace;padding-top:20px}
+.copy{position:absolute;right:10px;top:8px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.quiz label{display:block;padding:7px;cursor:pointer}
+button.submit,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:15px auto}.sidebar{position:static}.content{padding:23px}h1{font-size:27px}.top-links{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+<nav class="top-links">
+<a href="../../index.html">Home</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="index.html">SQL Course</a>
+</nav>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="02-what-is-a-database.html">02. What is a Database?</a>
+<a href="03-sql-installation-setup.html">03. SQL Installation & Setup</a>
+<a class="active" href="04-sql-syntax.html"><small>LESSON 04</small>SQL Syntax</a>
+<a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+<div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="index.html">SQL</a> / Lesson 04</div>
+<span class="badge">SQL BEGINNER COURSE · LESSON 04</span>
+<h1>SQL Syntax</h1>
+<p class="subtitle">Learn the rules and structure used to write SQL statements correctly.</p>
+
+<div class="info">
+<strong>Learning objectives</strong>
+<ul>
+<li>Understand SQL statements and their structure.</li>
+<li>Learn SQL keywords and identifiers.</li>
+<li>Understand semicolons and comments.</li>
+<li>Write simple SQL commands correctly.</li>
+</ul>
+</div>
+
+<h2 id="syntax">1. What is SQL Syntax?</h2>
+<p>SQL syntax means the set of rules used to write SQL statements. Just like every programming language has its own rules, SQL also follows a specific structure.</p>
+<p>When we write a SQL command, the database server reads and processes that command.</p>
+
+<h2 id="statement">2. What is an SQL Statement?</h2>
+<p>An SQL statement is an instruction given to a database to perform an operation.</p>
+<p>Example:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students;</pre>
+</div>
+<p>Here:</p>
+<ul>
+<li><strong>SELECT</strong> – SQL keyword used to retrieve data.</li>
+<li><strong>*</strong> – selects all columns.</li>
+<li><strong>FROM</strong> – specifies the table.</li>
+<li><strong>students</strong> – table name.</li>
+<li><strong>;</strong> – marks the end of the statement.</li>
+</ul>
+
+<h2 id="keywords">3. SQL Keywords</h2>
+<p>Keywords are reserved words that have special meanings in SQL.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Keyword</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>SELECT</td><td>Retrieve data</td><td>SELECT * FROM students;</td></tr>
+<tr><td>FROM</td><td>Specify a table</td><td>SELECT name FROM students;</td></tr>
+<tr><td>WHERE</td><td>Filter records</td><td>SELECT * FROM students WHERE id=1;</td></tr>
+<tr><td>INSERT</td><td>Add records</td><td>INSERT INTO students ...</td></tr>
+<tr><td>UPDATE</td><td>Modify records</td><td>UPDATE students SET name='Ram';</td></tr>
+<tr><td>DELETE</td><td>Delete records</td><td>DELETE FROM students WHERE id=1;</td></tr>
+</table>
+</div>
+<p>We will study each of these commands in detail in upcoming lessons.</p>
+
+<h2 id="case">4. Uppercase and Lowercase</h2>
+<p>SQL keywords are generally case-insensitive in MySQL. This means the following queries have the same meaning:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students;
+
+select * from students;
+
+SeLeCt * FrOm students;</pre>
+</div>
+<div class="success">Best practice: Write SQL keywords in uppercase to make your queries easier to read.</div>
+
+<h2 id="semicolon">5. Semicolon in SQL</h2>
+<p>A semicolon (<code>;</code>) is commonly used to mark the end of an SQL statement. It is especially important when executing multiple statements together.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students;
+SELECT * FROM teachers;
+SELECT VERSION();</pre>
+</div>
+<p>Each statement ends with a semicolon so the SQL client can separate the commands.</p>
+
+<h2 id="comments">6. SQL Comments</h2>
+<p>Comments are notes written inside SQL code. They are not executed as SQL commands.</p>
+
+<h3>Single-line comment</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>-- This query displays all students
+SELECT * FROM students;</pre>
+</div>
+
+<h3>Hash comment in MySQL</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre># This is a MySQL comment
+SELECT VERSION();</pre>
+</div>
+
+<h3>Multi-line comment</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>/*
+This is a multi-line comment.
+It can contain multiple lines.
+*/
+SELECT * FROM students;</pre>
+</div>
+
+<h2 id="identifiers">7. SQL Identifiers</h2>
+<p>Identifiers are names used for database objects such as databases, tables, and columns.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT student_name
+FROM students;</pre>
+</div>
+<p>In this query:</p>
+<ul>
+<li><code>students</code> is the table identifier.</li>
+<li><code>student_name</code> is the column identifier.</li>
+</ul>
+<p>Choose clear names such as <code>student_name</code>, <code>email_address</code>, and <code>created_at</code>. Avoid spaces and confusing names. MySQL identifier rules also depend on the object type and operating system.</p>
+
+<h2 id="strings">8. Text Values and Quotes</h2>
+<p>Text values are generally written inside single quotes in SQL.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students
+WHERE name = 'Ravi';</pre>
+</div>
+<p>Numbers are usually written without quotes:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students
+WHERE age = 20;</pre>
+</div>
+<div class="warning">Remember: Text values and column names are different. A text value such as 'Ravi' is enclosed in quotes; a column name such as name is not.</div>
+
+<h2 id="formatting">9. Writing Readable SQL</h2>
+<p>Good formatting makes SQL easier to understand and maintain.</p>
+<h3>Less readable</h3>
+<div class="codebox">
+<pre>select name,age from students where age&gt;18 order by name;</pre>
+</div>
+<h3>More readable</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT name, age
+FROM students
+WHERE age > 18
+ORDER BY name;</pre>
+</div>
+<p>Use line breaks, indentation, meaningful names, and consistent capitalization.</p>
+
+<h2 id="summary">10. Lesson Summary</h2>
+<ul>
+<li>SQL syntax defines how SQL commands should be written.</li>
+<li>An SQL statement is an instruction to the database.</li>
+<li>Keywords have special meanings.</li>
+<li>Semicolons separate SQL statements.</li>
+<li>Comments explain code and are not executed.</li>
+<li>Identifiers name database objects.</li>
+<li>Readable formatting makes queries easier to maintain.</li>
+</ul>
+
+<h2 id="practice">11. Practice Exercise</h2>
+<p>Review these SQL statements and identify their keywords, identifiers, and comments.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>-- Display the MySQL version
+SELECT VERSION();
+
+-- Display all databases
+SHOW DATABASES;</pre>
+</div>
+<p>Try writing one more SQL statement using uppercase keywords and a comment.</p>
+
+<h2 id="quiz">12. Knowledge Check</h2>
+<div class="quiz">
+<p><strong>1. Which symbol commonly marks the end of an SQL statement?</strong></p>
+<label><input type="radio" name="q1" value="a"> :</label>
+<label><input type="radio" name="q1" value="b"> ;</label>
+<label><input type="radio" name="q1" value="c"> #</label>
+</div>
+<div class="quiz">
+<p><strong>2. Which keyword is used to retrieve data?</strong></p>
+<label><input type="radio" name="q2" value="a"> SELECT</label>
+<label><input type="radio" name="q2" value="b"> UPDATE</label>
+<label><input type="radio" name="q2" value="c"> DELETE</label>
+</div>
+<div class="quiz">
+<p><strong>3. Which is a valid single-line SQL comment in MySQL?</strong></p>
+<label><input type="radio" name="q3" value="a"> ** comment</label>
+<label><input type="radio" name="q3" value="b"> // comment</label>
+<label><input type="radio" name="q3" value="c"> -- comment</label>
+</div>
+<button class="submit" onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="03-sql-installation-setup.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+</main>
+</div>
+
+<footer class="footer">© 2026 Incisive Programming. Learn. Practice. Build.</footer>
+
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText="Copy",1500);
+ }).catch(()=>{button.innerText="Copy failed";});
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c"};
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ });
+ const result=document.getElementById("quizResult");
+ if(answered!==3){
+  result.style.color="#d97706";
+  result.innerText="Please answer all 3 questions.";
+  return;
+ }
+ result.style.color=score===3?"#16a34a":"#dc2626";
+ result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+</body>
+</html>

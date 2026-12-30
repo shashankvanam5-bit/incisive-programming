@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML Responsive Design | Incisive Programming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .responsive-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .demo-card {
+            background: #eaf2ff;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .responsive-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .responsive-nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: #eaf2ff;
+        }
+
+        .responsive-nav a {
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .responsive-demo {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .responsive-demo {
+                grid-template-columns: 1fr;
+            }
+
+            .responsive-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <span>HTML Tutorial</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html" class="active">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">Home / HTML / Responsive Design</div>
+
+        <h1>HTML Responsive Design</h1>
+
+        <p>
+            Responsive web design makes websites automatically
+            adjust to different screen sizes and devices.
+        </p>
+
+        <section>
+            <h2>1. Viewport Meta Tag</h2>
+
+            <p>
+                The viewport meta tag tells the browser how to
+                control the page dimensions and scaling.
+            </p>
+
+            <pre><code>&lt;meta name="viewport"
+content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+            <p>This is an essential starting point for responsive pages.</p>
+        </section>
+
+        <section>
+            <h2>2. Responsive Images</h2>
+
+            <p>
+                Use max-width: 100% and height: auto so images
+                can shrink within their containers.
+            </p>
+
+            <pre><code>&lt;img
+    src="photo.jpg"
+    alt="Example photo"
+    style="max-width:100%; height:auto;"&gt;</code></pre>
+
+            <h3>Example</h3>
+
+            <img
+                class="responsive-image"
+                src="https://placehold.co/800x300"
+                alt="Responsive placeholder image">
+        </section>
+
+        <section>
+            <h2>3. CSS Media Queries</h2>
+
+            <p>
+                Media queries apply different CSS styles depending
+                on screen width and other device characteristics.
+            </p>
+
+            <pre><code>/* Tablet and smaller */
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>4. Responsive Grid Layout</h2>
+
+            <p>
+                Grid can automatically change the number of columns
+                depending on the screen size.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+
+            <h3>Responsive Cards Example</h3>
+
+            <div class="responsive-demo">
+                <div class="demo-card">HTML</div>
+                <div class="demo-card">CSS</div>
+                <div class="demo-card">JavaScript</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Responsive Navigation</h2>
+
+            <p>
+                Navigation links can wrap or stack vertically
+                on smaller screens.
+            </p>
+
+            <div class="responsive-nav">
+                <a href="#">Home</a>
+                <a href="#">Courses</a>
+                <a href="#">Exercises</a>
+                <a href="#">Contact</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Live Code Editor</h2>
+
+            <textarea id="codeEditor" class="editor" rows="25"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Responsive Website</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .card {
+        background: #dbeafe;
+        padding: 30px;
+        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>My Responsive Website</h1>
+
+<div class="container">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+</div>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn">Run Example</button>
+
+            <h3>Live Output</h3>
+            <iframe id="outputFrame" class="output-frame"></iframe>
+        </section>
+
+        <section>
+            <h2>7. How to Test Responsive Design?</h2>
+
+            <ol>
+                <li>Open your webpage in Chrome.</li>
+                <li>Press F12.</li>
+                <li>Click the device toolbar icon.</li>
+                <li>Select a mobile or tablet device.</li>
+                <li>Check how the layout changes.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>8. Important Points</h2>
+
+            <ul>
+                <li>Always include the viewport meta tag.</li>
+                <li>Use flexible widths instead of fixed widths where appropriate.</li>
+                <li>Use responsive images.</li>
+                <li>Use CSS media queries.</li>
+                <li>Test on mobile, tablet and desktop sizes.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="url-encoding.html" class="lesson-nav">← Previous Lesson</a>
+            <a href="forms-advanced.html" class="lesson-nav">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

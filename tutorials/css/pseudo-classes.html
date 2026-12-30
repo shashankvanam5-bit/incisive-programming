@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo Classes - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .pseudo-demo {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .demo-button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .demo-button:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .demo-button:active {
+            transform: scale(0.95);
+        }
+
+        .demo-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .demo-link:hover {
+            color: #dc2626;
+            text-decoration: underline;
+        }
+
+        .demo-link:visited {
+            color: #7c3aed;
+        }
+
+        .pseudo-list li:first-child {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .pseudo-list li:last-child {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .pseudo-list li:nth-child(even) {
+            background: #eaf1ff;
+        }
+
+        .pseudo-list li {
+            padding: 8px;
+            margin: 4px 0;
+            border-radius: 5px;
+        }
+
+        .focus-input {
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 7px;
+            width: 100%;
+            max-width: 350px;
+            outline: none;
+        }
+
+        .focus-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #bfdbfe;
+        }
+
+        .checked-demo input:checked + label {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .empty-demo:empty {
+            height: 35px;
+            background: #dbeafe;
+            border: 2px dashed #2563eb;
+        }
+
+        .empty-demo {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .pseudo-note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #1e293b;
+        }
+
+        #codeEditor {
+            width: 100%;
+            min-height: 280px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        #outputFrame {
+            width: 100%;
+            min-height: 230px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html" class="active">28. CSS Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. CSS Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / CSS / Pseudo Classes
+        </div>
+
+        <h1>Lesson 28: CSS Pseudo Classes</h1>
+
+        <p>
+            CSS Pseudo Classes are used to style HTML elements
+            based on their state, position, or user interaction.
+        </p>
+
+        <div class="pseudo-note">
+            <strong>Important:</strong>
+            A pseudo-class uses a single colon (:).
+            Example: <code>button:hover</code>
+        </div>
+
+        <section id="introduction">
+            <h2>1. What are CSS Pseudo Classes?</h2>
+
+            <p>
+                A pseudo-class defines a special state of an HTML element.
+                It allows you to apply styles when a user interacts with
+                an element or when an element has a particular position.
+            </p>
+
+            <pre><code>selector:pseudo-class {
+    property: value;
+}</code></pre>
+
+            <p>Example:</p>
+
+            <pre><code>button:hover {
+    background-color: blue;
+    color: white;
+}</code></pre>
+        </section>
+
+        <section id="hover">
+            <h2>2. :hover Pseudo Class</h2>
+
+            <p>
+                The <code>:hover</code> pseudo-class applies styles
+                when the mouse pointer moves over an element.
+            </p>
+
+            <pre><code>button:hover {
+    background-color: green;
+    color: white;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p>Move your mouse over the button.</p>
+                <button class="demo-button">Hover Me</button>
+            </div>
+        </section>
+
+        <section id="active">
+            <h2>3. :active Pseudo Class</h2>
+
+            <p>
+                The <code>:active</code> pseudo-class applies styles
+                while an element is being activated, such as while
+                a mouse button is pressed on it.
+            </p>
+
+            <pre><code>button:active {
+    transform: scale(0.95);
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p>Click and hold the button.</p>
+                <button class="demo-button">Press and Hold</button>
+            </div>
+        </section>
+
+        <section id="visited">
+            <h2>4. :visited Pseudo Class</h2>
+
+            <p>
+                The <code>:visited</code> pseudo-class styles links
+                that the browser recognizes as previously visited.
+            </p>
+
+            <pre><code>a:visited {
+    color: purple;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Example Link</h3>
+                <a class="demo-link"
+                   href="https://www.example.com"
+                   target="_blank"
+                   rel="noopener">
+                    Visit Example Website
+                </a>
+            </div>
+        </section>
+
+        <section id="focus">
+            <h2>5. :focus Pseudo Class</h2>
+
+            <p>
+                The <code>:focus</code> pseudo-class applies styles
+                when an input or other focusable element receives focus.
+            </p>
+
+            <pre><code>input:focus {
+    border-color: blue;
+    outline: none;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p>Click inside the input field.</p>
+                <input class="focus-input"
+                       type="text"
+                       placeholder="Click here to focus">
+            </div>
+        </section>
+
+        <section id="first-child">
+            <h2>6. :first-child Pseudo Class</h2>
+
+            <p>
+                The <code>:first-child</code> selector targets an
+                element that is the first child of its parent.
+            </p>
+
+            <pre><code>li:first-child {
+    color: blue;
+    font-weight: bold;
+}</code></pre>
+        </section>
+
+        <section id="last-child">
+            <h2>7. :last-child Pseudo Class</h2>
+
+            <p>
+                The <code>:last-child</code> selector targets an
+                element that is the last child of its parent.
+            </p>
+
+            <pre><code>li:last-child {
+    color: red;
+}</code></pre>
+        </section>
+
+        <section id="nth-child">
+            <h2>8. :nth-child() Pseudo Class</h2>
+
+            <p>
+                The <code>:nth-child()</code> selector targets
+                elements based on their position among their siblings.
+            </p>
+
+            <pre><code>li:nth-child(even) {
+    background: lightblue;
+}
+
+li:nth-child(odd) {
+    background: white;
+}
+
+li:nth-child(3) {
+    color: red;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p>Observe the first, last, and even list items.</p>
+
+                <ul class="pseudo-list">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                    <li>SQL</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="checked">
+            <h2>9. :checked Pseudo Class</h2>
+
+            <p>
+                The <code>:checked</code> pseudo-class selects
+                checked radio buttons and checkboxes.
+            </p>
+
+            <pre><code>input:checked {
+    accent-color: green;
+}</code></pre>
+
+            <div class="pseudo-demo checked-demo">
+                <h3>Live Example</h3>
+
+                <input type="checkbox" id="htmlCheck">
+                <label for="htmlCheck">I am learning HTML</label>
+                <br><br>
+
+                <input type="checkbox" id="cssCheck">
+                <label for="cssCheck">I am learning CSS</label>
+            </div>
+        </section>
+
+        <section id="disabled">
+            <h2>10. :disabled and :enabled</h2>
+
+            <p>
+                <code>:disabled</code> selects disabled form elements.
+                <code>:enabled</code> selects enabled form elements.
+            </p>
+
+            <pre><code>input:disabled {
+    background: #e2e8f0;
+    cursor: not-allowed;
+}
+
+input:enabled {
+    border: 2px solid green;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+
+                <input type="text"
+                       class="focus-input"
+                       placeholder="Enabled input">
+
+                <br><br>
+
+                <input type="text"
+                       class="focus-input"
+                       placeholder="Disabled input"
+                       disabled>
+            </div>
+        </section>
+
+        <section id="not">
+            <h2>11. :not() Pseudo Class</h2>
+
+            <p>
+                The <code>:not()</code> pseudo-class selects elements
+                that do not match the specified selector.
+            </p>
+
+            <pre><code>p:not(.special) {
+    color: gray;
+}</code></pre>
+        </section>
+
+        <section id="empty">
+            <h2>12. :empty Pseudo Class</h2>
+
+            <p>
+                The <code>:empty</code> pseudo-class selects elements
+                that have no children or text content.
+            </p>
+
+            <pre><code>.box:empty {
+    background: lightblue;
+    height: 40px;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+
+                <p>Empty element:</p>
+                <div class="empty-demo"></div>
+
+                <p>Element with content:</p>
+                <div class="empty-demo">This element has content.</div>
+            </div>
+        </section>
+
+        <section id="editor">
+            <h2>13. Try It Yourself – Live CSS Editor</h2>
+
+            <p>
+                Modify the CSS and click Run Code to see
+                pseudo-classes in action.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" class="editor"
+                          spellcheck="false">.demo-button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.demo-button:hover {
+    background: green;
+}
+
+.demo-button:active {
+    transform: scale(0.95);
+}
+
+.demo-list li:first-child {
+    color: blue;
+}
+
+.demo-list li:nth-child(even) {
+    background: lightblue;
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <iframe id="outputFrame"
+                        title="CSS pseudo classes output"></iframe>
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>14. Lesson Summary</h2>
+
+            <ul class="learning-list">
+                <li>:hover – Mouse pointer over an element.</li>
+                <li>:active – Element being activated.</li>
+                <li>:visited – Previously visited links.</li>
+                <li>:focus – Element receiving focus.</li>
+                <li>:first-child – First child element.</li>
+                <li>:last-child – Last child element.</li>
+                <li>:nth-child() – Element based on its position.</li>
+                <li>:checked – Checked form controls.</li>
+                <li>:disabled – Disabled form controls.</li>
+                <li>:not() – Elements that do not match a selector.</li>
+                <li>:empty – Elements with no content.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="variables.html">← Previous Lesson</a>
+            <a href="pseudo-elements.html">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

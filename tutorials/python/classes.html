@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Classes and Objects - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html" class="active">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Classes and Objects
+    </div>
+
+    <h1>Python Classes and Objects</h1>
+
+    <p>
+        Python supports Object-Oriented Programming (OOP).
+        A class is a blueprint for creating objects.
+        An object is an instance of a class that contains data and behavior.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> A class defines the structure and behavior.
+        Objects are created from that class.
+    </div>
+
+    <h2>1. What is a Class?</h2>
+
+    <p>
+        A class is a user-defined structure that groups data
+        (attributes) and functions (methods) together.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    name = "Ravi"
+    age = 22
+
+print(Student.name)
+print(Student.age)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Ravi
+22</code></pre>
+
+    <h2>2. What is an Object?</h2>
+
+    <p>
+        An object is an instance of a class.
+        You can create multiple objects from the same class.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    name = "Ravi"
+
+student1 = Student()
+
+print(student1.name)</code></pre>
+
+    <p><strong>Output:</strong> Ravi</p>
+
+    <h2>3. The __init__() Method</h2>
+
+    <p>
+        The <code>__init__()</code> method is automatically called
+        when a new object is created.
+        It is commonly used to initialize object attributes.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Ravi", 22)
+
+print(student1.name)
+print(student1.age)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Ravi
+22</code></pre>
+
+    <h2>4. Understanding self</h2>
+
+    <p>
+        The self parameter refers to the current object.
+        It allows methods to access the object's attributes and other methods.
+        Python passes the instance automatically when an instance method is called.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print("Student Name:", self.name)
+
+student1 = Student("Priya")
+student1.display()</code></pre>
+
+    <p><strong>Output:</strong> Student Name: Priya</p>
+
+    <h2>5. Creating Multiple Objects</h2>
+
+    <p>
+        You can create many objects from one class.
+        Each object can have its own attribute values.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Ravi", 22)
+student2 = Student("Priya", 21)
+
+print(student1.name, student1.age)
+print(student2.name, student2.age)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Ravi 22
+Priya 21</code></pre>
+
+    <h2>6. Class Methods</h2>
+
+    <p>
+        Methods are functions defined inside a class.
+        Instance methods can work with the current object's data.
+    </p>
+
+    <pre class="code-block"><code>class Calculator:
+    def add(self, a, b):
+        return a + b
+
+calc = Calculator()
+
+print(calc.add(10, 20))</code></pre>
+
+    <p><strong>Output:</strong> 30</p>
+
+    <h2>7. Class Attributes and Instance Attributes</h2>
+
+    <p>
+        A class attribute is shared through the class.
+        An instance attribute belongs to an individual object.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    school = "ABC School"
+
+    def __init__(self, name):
+        self.name = name
+
+student1 = Student("Ravi")
+student2 = Student("Priya")
+
+print(student1.school)
+print(student2.school)
+print(student1.name)</code></pre>
+
+    <h2>8. Modifying Object Properties</h2>
+
+    <p>You can update an object's attributes after creating it.</p>
+
+    <pre class="code-block"><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+student1 = Student("Ravi")
+
+student1.name = "Arun"
+
+print(student1.name)</code></pre>
+
+    <p><strong>Output:</strong> Arun</p>
+
+    <h2>9. Deleting Object Properties</h2>
+
+    <p>
+        Use the del keyword to delete an attribute from an object.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+student1 = Student("Ravi")
+
+del student1.name
+
+print("Attribute deleted")</code></pre>
+
+    <h2>10. The __str__() Method</h2>
+
+    <p>
+        The <code>__str__()</code> method defines a readable string
+        representation of an object.
+    </p>
+
+    <pre class="code-block"><code>class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"{self.name} is {self.age} years old"
+
+student1 = Student("Ravi", 22)
+
+print(student1)</code></pre>
+
+    <p><strong>Output:</strong> Ravi is 22 years old</p>
+
+    <h2>11. Try It Yourself</h2>
+
+    <p>
+        Create an Employee class with name, salary and a display method.
+        Create an object and display its information.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def display(self):
+        print("Employee:", self.name)
+        print("Salary:", self.salary)
+
+employee1 = Employee("Ravi", 50000)
+employee1.display()</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>12. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Use the class keyword to define a class.</li>
+        <li>An object is an instance of a class.</li>
+        <li>The __init__() method initializes new objects.</li>
+        <li>self refers to the current instance.</li>
+        <li>Attributes store object data.</li>
+        <li>Methods define behavior inside a class.</li>
+        <li>You can create multiple objects from one class.</li>
+        <li>Use __str__() to customize an object's readable representation.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="arrays.html">← Previous: Python Arrays</a>
+        <a href="inheritance.html">Next: Python Inheritance →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

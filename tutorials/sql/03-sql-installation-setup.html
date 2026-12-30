@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Installation & Setup | Incisive Programming</title>
+<style>
+:root {
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --navy:#0f172a;
+    --background:#f8fafc;
+    --white:#fff;
+    --text:#334155;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --success:#16a34a;
+    --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--background);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
+.brand{font-size:20px;font-weight:800}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{display:grid;grid-template-columns:260px minmax(0,850px);gap:28px;max-width:1200px;margin:30px auto;padding:0 20px;align-items:start}
+.sidebar{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:sticky;top:85px}
+.sidebar h3{font-size:15px;color:var(--navy);margin-bottom:15px}
+.sidebar a{display:block;padding:9px 11px;border-radius:7px;font-size:13px;color:var(--muted);margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:700}
+.sidebar .lesson-number{font-size:11px;color:#94a3b8;display:block}
+.content{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin-bottom:12px}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:20px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary);padding:16px;border-radius:7px;margin:18px 0}
+.success{background:#f0fdf4;border-left:4px solid var(--success);padding:16px;border-radius:7px;margin:18px 0}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b;padding:16px;border-radius:7px;margin:18px 0}
+.step{border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.step-number{display:inline-flex;background:var(--primary);color:white;width:29px;height:29px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;margin-right:8px}
+.codebox{background:#0f172a;color:#e2e8f0;padding:18px;border-radius:9px;margin:12px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font-family:Consolas,monospace;font-size:14px;padding-top:22px}
+.copy{position:absolute;right:10px;top:9px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);padding:20px;border-radius:9px;margin:15px 0}
+.quiz label{display:block;padding:8px;margin:5px 0;cursor:pointer}
+.quiz button,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer;font-weight:700}
+#quizResult{margin-top:12px;font-weight:700}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr;margin:15px auto}
+.sidebar{position:static}
+.content{padding:23px}
+h1{font-size:27px}
+.top-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+    <nav class="top-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="index.html">SQL Course</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>SQL Course Lessons</h3>
+    <a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+    <a href="02-what-is-a-database.html">02. What is a Database?</a>
+    <a class="active" href="03-sql-installation-setup.html"><span class="lesson-number">LESSON 03</span>SQL Installation & Setup</a>
+    <a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+
+<div class="breadcrumb">
+    <a href="../../index.html">Home</a> /
+    <a href="index.html">SQL</a> / Lesson 03
+</div>
+
+<span class="badge">SQL BEGINNER COURSE · LESSON 03</span>
+<h1>SQL Installation & Setup</h1>
+<p class="subtitle">Install MySQL, configure your database environment, and execute your first SQL query.</p>
+
+<div class="info">
+    <strong>Learning objectives:</strong>
+    <ul>
+        <li>Understand the tools required to practice SQL.</li>
+        <li>Install MySQL Community Server.</li>
+        <li>Install and open MySQL Workbench.</li>
+        <li>Create a database connection.</li>
+        <li>Execute your first SQL query.</li>
+    </ul>
+</div>
+
+<h2 id="tools">1. Tools Required for SQL</h2>
+<p>To practice SQL on your computer, you need a database server and a tool to communicate with it.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Tool</th><th>Purpose</th></tr>
+<tr><td>MySQL Server</td><td>Stores and manages databases.</td></tr>
+<tr><td>MySQL Workbench</td><td>Provides a graphical interface to write and execute SQL.</td></tr>
+<tr><td>Command Line</td><td>Allows you to execute SQL commands through a terminal.</td></tr>
+</table>
+</div>
+
+<h2 id="mysql">2. What is MySQL?</h2>
+<p><strong>MySQL</strong> is a relational database management system (RDBMS). It stores data in tables and allows users to retrieve and manage that data using SQL.</p>
+<p>For this course, we will use MySQL to practice SQL queries.</p>
+
+<h2 id="download">3. Download MySQL</h2>
+<div class="step">
+<h3><span class="step-number">1</span>Open the official MySQL website</h3>
+<p>Visit the official MySQL Community Downloads page.</p>
+<p><a href="https://dev.mysql.com/downloads/installer/" target="_blank" rel="noopener">Download MySQL Installer →</a></p>
+</div>
+
+<div class="step">
+<h3><span class="step-number">2</span>Choose the installer</h3>
+<p>Select the Windows installer that matches your system. The web installer downloads the required components during setup; the larger installer includes more components locally.</p>
+</div>
+
+<div class="step">
+<h3><span class="step-number">3</span>Start installation</h3>
+<p>Open the downloaded installer and follow the setup wizard. Choose the Developer Default option if it is available and you want both the server and development tools.</p>
+</div>
+
+<div class="warning">
+<strong>Important:</strong> Installer screens and available options can vary by MySQL version. Follow the official installer instructions and avoid changing settings you do not understand.
+</div>
+
+<h2 id="configure">4. Configure MySQL Server</h2>
+<p>During configuration, the installer asks you to configure the MySQL server.</p>
+<ol>
+<li>Choose the recommended standalone MySQL server configuration.</li>
+<li>Keep the default TCP/IP port, usually <strong>3306</strong>, unless it is already in use.</li>
+<li>Choose an authentication method supported by your installed version.</li>
+<li>Set a strong password for the MySQL root account.</li>
+<li>Complete the configuration and apply the changes.</li>
+</ol>
+
+<div class="warning">
+<strong>Security tip:</strong> Never share your root password or store it in a public GitHub repository. Use a separate database user for application development.
+</div>
+
+<h2 id="workbench">5. Open MySQL Workbench</h2>
+<p>MySQL Workbench is a graphical tool for working with MySQL databases.</p>
+<ol>
+<li>Open the Windows Start menu.</li>
+<li>Search for <strong>MySQL Workbench</strong>.</li>
+<li>Launch the application.</li>
+<li>Find the local MySQL connection created during installation.</li>
+<li>Click the connection and enter your MySQL password when prompted.</li>
+</ol>
+
+<h2 id="connection">6. Create a Database Connection</h2>
+<p>If a local connection was not created automatically, you can add one manually.</p>
+<ol>
+<li>Click the plus icon next to MySQL Connections.</li>
+<li>Enter a connection name, such as <strong>Local MySQL</strong>.</li>
+<li>Hostname: <code>127.0.0.1</code></li>
+<li>Port: <code>3306</code> (if you kept the default).</li>
+<li>Username: <code>root</code> (if using the root account).</li>
+<li>Click Test Connection and enter your password.</li>
+<li>Save the connection if the test succeeds.</li>
+</ol>
+
+<div class="success">
+<strong>Success!</strong> A successful connection means Workbench can communicate with your local MySQL server.
+</div>
+
+<h2 id="first-query">7. Execute Your First SQL Query</h2>
+<p>Open your connection and create a new SQL query tab. Enter this command:</p>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT 'Hello SQL!' AS message;</pre>
+</div>
+
+<p>Click the lightning icon to execute the query. You should see a result containing <code>Hello SQL!</code>.</p>
+
+<h3>Check the MySQL version</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT VERSION();</pre>
+</div>
+
+<h3>Check the current database</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT DATABASE();</pre>
+</div>
+
+<h2 id="command-line">8. Using MySQL from Command Line</h2>
+<p>You can also connect to MySQL from the terminal if the MySQL client is installed and available in your system PATH.</p>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>mysql -u root -p</pre>
+</div>
+
+<p>Enter your MySQL password when prompted. If the connection succeeds, you can run SQL commands directly.</p>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SHOW DATABASES;</pre>
+</div>
+
+<div class="warning">
+If Windows displays <code>'mysql' is not recognized</code>, the MySQL executable may not be in your PATH. You can use MySQL Workbench or add the MySQL Server <code>bin</code> directory to PATH.
+</div>
+
+<h2 id="troubleshooting">9. Common Installation Problems</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Problem</th><th>What to check</th></tr>
+<tr><td>Connection refused</td><td>Check whether the MySQL server service is running.</td></tr>
+<tr><td>Access denied</td><td>Verify the username and password.</td></tr>
+<tr><td>Port already in use</td><td>Check whether another service is using port 3306.</td></tr>
+<tr><td>Workbench cannot connect</td><td>Verify hostname, port, server status and authentication settings.</td></tr>
+<tr><td>mysql command not found</td><td>Check the MySQL client installation and PATH.</td></tr>
+</table>
+</div>
+
+<h2 id="summary">10. Lesson Summary</h2>
+<ul>
+<li>MySQL Server stores and manages database information.</li>
+<li>MySQL Workbench helps us write and execute SQL queries.</li>
+<li>A local connection commonly uses 127.0.0.1 and port 3306.</li>
+<li>The root account should have a strong password.</li>
+<li>We successfully learned how to run our first SQL query.</li>
+</ul>
+
+<h2 id="practice">11. Practice Exercise</h2>
+<p>After installing MySQL, try these commands yourself:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT 'My First SQL Practice' AS title;
+
+SELECT VERSION();
+
+SHOW DATABASES;</pre>
+</div>
+
+<h2 id="quiz">12. Knowledge Check</h2>
+
+<div class="quiz">
+<p><strong>1. Which tool stores and manages database information?</strong></p>
+<label><input type="radio" name="q1" value="a"> MySQL Workbench</label>
+<label><input type="radio" name="q1" value="b"> MySQL Server</label>
+<label><input type="radio" name="q1" value="c"> HTML</label>
+</div>
+
+<div class="quiz">
+<p><strong>2. What is the commonly used default MySQL port?</strong></p>
+<label><input type="radio" name="q2" value="a"> 8080</label>
+<label><input type="radio" name="q2" value="b"> 443</label>
+<label><input type="radio" name="q2" value="c"> 3306</label>
+</div>
+
+<div class="quiz">
+<p><strong>3. Which command displays the MySQL version?</strong></p>
+<label><input type="radio" name="q3" value="a"> SELECT VERSION();</label>
+<label><input type="radio" name="q3" value="b"> SHOW TABLES;</label>
+<label><input type="radio" name="q3" value="c"> CREATE DATABASE;</label>
+</div>
+
+<button onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="02-what-is-a-database.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+
+</main>
+</div>
+
+<footer class="footer">
+© 2026 Incisive Programming. Learn. Practice. Build.
+</footer>
+
+<script>
+function copyCode(button){
+    const code=button.parentElement.querySelector("pre").innerText;
+    navigator.clipboard.writeText(code).then(()=>{
+        button.innerText="Copied!";
+        setTimeout(()=>button.innerText="Copy",1500);
+    }).catch(()=>{
+        button.innerText="Copy failed";
+        setTimeout(()=>button.innerText="Copy",1500);
+    });
+}
+
+function checkQuiz(){
+    const answers={q1:"b",q2:"c",q3:"a"};
+    let score=0;
+    let answered=0;
+
+    Object.keys(answers).forEach(q=>{
+        const selected=document.querySelector('input[name="'+q+'"]:checked');
+        if(selected){
+            answered++;
+            if(selected.value===answers[q]) score++;
+        }
+    });
+
+    const result=document.getElementById("quizResult");
+    if(answered<3){
+        result.style.color="#d97706";
+        result.innerText="Please answer all 3 questions.";
+        return;
+    }
+
+    result.style.color=score===3?"#16a34a":"#dc2626";
+    result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+
+</body>
+</html>

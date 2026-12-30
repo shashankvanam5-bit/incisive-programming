@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn database fundamentals, tables, rows, columns and database examples in SQL Lesson 02.">
+<title>What is a Database? - Lesson 02 | Incisive Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary:#2563eb;
+    --navy:#0f172a;
+    --background:#f8fafc;
+    --white:#fff;
+    --text:#334155;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --success:#16a34a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Inter,sans-serif;background:var(--background);color:var(--navy);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1200px,92%);margin:auto}
+
+.header{position:sticky;top:0;z-index:1000;background:var(--navy);border-bottom:1px solid #1e293b}
+.navbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:17px;font-weight:900;color:#fff}
+.logo span{color:#60a5fa}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{color:#e2e8f0;font-size:13px;font-weight:600}
+.nav-links a:hover{color:#60a5fa}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:26px}
+
+.breadcrumb{padding:18px 0;color:var(--muted);font-size:12px}
+.breadcrumb a{color:var(--primary)}
+.breadcrumb span{margin:0 8px}
+
+.lesson-hero{background:white;padding:42px 0;border-bottom:1px solid var(--border)}
+.lesson-label{display:inline-block;background:#eff6ff;color:var(--primary);padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:14px}
+.lesson-hero h1{font-size:clamp(32px,5vw,48px);line-height:1.2;margin-bottom:14px}
+.lesson-hero p{max-width:750px;color:var(--muted);font-size:14px}
+.lesson-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:12px}
+
+.lesson-layout{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:start;padding:35px 0 80px}
+.sidebar{position:sticky;top:95px;background:white;border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(15,23,42,.05);max-height:calc(100vh - 115px);overflow-y:auto}
+.sidebar h3{font-size:14px;margin-bottom:14px}
+.sidebar a{display:block;padding:9px 11px;border-radius:7px;color:var(--muted);font-size:12px;margin-bottom:4px}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary)}
+.sidebar .divider{height:1px;background:var(--border);margin:14px 0}
+.sidebar .current{font-weight:700}
+
+.lesson-content{min-width:0}
+.content-section{margin-bottom:40px;scroll-margin-top:100px}
+.content-section h2{font-size:24px;margin-bottom:15px}
+.content-section h3{font-size:17px;margin:23px 0 10px}
+.content-section p,.content-section li{font-size:14px;color:var(--text);line-height:1.9}
+.content-section p{margin-bottom:13px}
+.content-section ul,.content-section ol{padding-left:22px;margin:12px 0}
+.content-section li{margin-bottom:7px}
+.content-section strong{color:var(--navy)}
+
+.info-box{padding:18px 20px;margin:20px 0;border:1px solid #bfdbfe;background:#eff6ff;border-radius:9px}
+.info-box h4{color:var(--primary);margin-bottom:5px;font-size:14px}
+.info-box p{margin:0;font-size:13px}
+.success-box{background:#f0fdf4;border-color:#bbf7d0}
+.success-box h4{color:var(--success)}
+
+.code-box{margin:20px 0;border-radius:10px;overflow:hidden;background:#0f172a}
+.code-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1e293b;color:white;font-size:12px}
+.copy-btn{background:var(--primary);border:0;border-radius:5px;color:white;padding:7px 12px;font-size:11px}
+.code-box pre{padding:20px;color:#bfdbfe;font:13px/1.9 Consolas,monospace;overflow-x:auto;white-space:pre}
+.keyword{color:#c4b5fd}
+.string{color:#86efac}
+.comment{color:#94a3b8}
+
+.table-wrapper{overflow-x:auto;margin:20px 0;border:1px solid var(--border);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:13px 15px;text-align:left;font-size:13px;border-bottom:1px solid var(--border)}
+th{background:var(--navy);color:white}
+td{background:white;color:var(--text)}
+tr:last-child td{border-bottom:0}
+
+.practice-box,.quiz-box{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-top:18px;box-shadow:0 4px 15px rgba(15,23,42,.04)}
+.practice-box pre{background:var(--navy);color:#bfdbfe;padding:15px;border-radius:7px;overflow-x:auto}
+.quiz-option{display:block;width:100%;text-align:left;padding:12px 14px;margin:9px 0;background:#f8fafc;border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:13px}
+.quiz-option:hover{border-color:var(--primary);background:#eff6ff}
+.quiz-option.correct{background:#f0fdf4;border-color:#16a34a;color:#166534}
+.quiz-option.wrong{background:#fef2f2;border-color:#dc2626;color:#991b1b}
+.quiz-option:disabled{cursor:default}
+.quiz-feedback{display:none;margin-top:14px;padding:12px;border-radius:7px;font-size:13px}
+
+.lesson-navigation{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--border);padding-top:24px;margin-top:40px}
+.lesson-nav-btn{padding:12px 17px;border:1px solid #bfdbfe;border-radius:7px;color:var(--primary);font-size:12px;font-weight:700}
+.next-btn{background:var(--primary);color:white;border-color:var(--primary)}
+footer{background:var(--navy);padding:27px 0;color:#cbd5e1}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.footer-inner p{font-size:12px}
+
+@media(max-width:800px){
+.lesson-layout{grid-template-columns:220px 1fr;gap:18px}
+}
+@media(max-width:650px){
+.navbar{min-height:65px}
+.logo{font-size:14px}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:65px;left:0;width:100%;padding:20px 5%;background:var(--navy);flex-direction:column;align-items:stretch}
+.nav-links.open{display:flex}
+.lesson-layout{grid-template-columns:1fr;padding-top:22px}
+.sidebar{position:static;max-height:320px}
+.lesson-navigation{flex-direction:column}
+.lesson-nav-btn{text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="container navbar">
+<a href="../../index.html" class="logo">INCISIVE PROGRAMMING<span>.</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+<nav class="nav-links" id="navLinks">
+<a href="../../index.html">Home</a>
+<a href="index.html">SQL Course</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="../../pages/exercises.html">Exercises</a>
+<a href="../../pages/quizzes.html">Quizzes</a>
+</nav>
+</div>
+</header>
+
+<div class="container breadcrumb">
+<a href="../../index.html">Home</a><span>›</span>
+<a href="index.html">SQL</a><span>›</span>
+Lesson 02
+</div>
+
+<section class="lesson-hero">
+<div class="container">
+<span class="lesson-label">SQL COURSE • LESSON 02</span>
+<h1>What is a <span style="color:#2563eb">Database?</span></h1>
+<p>Understand what databases are, how information is organized, and how tables, rows and columns work together to store data.</p>
+<div class="lesson-meta">
+<span>📘 Beginner Level</span>
+<span>⏱ 15–20 Minutes</span>
+<span>🎯 Database Fundamentals</span>
+</div>
+</div>
+</section>
+
+<main class="container">
+<div class="lesson-layout">
+
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="#database" class="active current">02. What is a Database?</a>
+<a href="#types">03. Database Types (Preview)</a>
+<div class="divider"></div>
+<a href="index.html">← All 30 SQL Lessons</a>
+</aside>
+
+<article class="lesson-content">
+
+<section class="content-section" id="database">
+<h2>02. What is a Database?</h2>
+<p>A <strong>database</strong> is an organized collection of information that can be stored, accessed, managed and updated electronically.</p>
+<p>Think about a college. It needs to maintain information about students, courses, teachers, attendance and examination results. Instead of keeping all this information in separate paper files, it can store the information in a database.</p>
+
+<div class="info-box">
+<h4>Remember</h4>
+<p>A database helps us store information in an organized way so that we can find, manage and update it whenever needed.</p>
+</div>
+
+<h3>Real-world Examples</h3>
+<ul>
+<li><strong>Bank:</strong> Customer accounts and transaction information.</li>
+<li><strong>College:</strong> Student details, marks and attendance.</li>
+<li><strong>Hospital:</strong> Appointments and authorized patient records.</li>
+<li><strong>Shopping website:</strong> Products, customers and orders.</li>
+<li><strong>Library:</strong> Books, members and issue records.</li>
+</ul>
+</section>
+
+<section class="content-section" id="why">
+<h2>03. Why Do We Need a Database?</h2>
+<p>Applications and organizations work with large amounts of information. A database makes it easier to organize and work with that information.</p>
+<ul>
+<li>Store large amounts of information.</li>
+<li>Search and retrieve required records.</li>
+<li>Add new information.</li>
+<li>Update existing information.</li>
+<li>Remove information when appropriate.</li>
+<li>Control access to information.</li>
+<li>Maintain relationships between different sets of data.</li>
+</ul>
+<div class="info-box success-box">
+<h4>Example</h4>
+<p>When you check your bank account balance through a banking application, the application retrieves the relevant account information from its database.</p>
+</div>
+</section>
+
+<section class="content-section" id="tables">
+<h2>04. What is a Database Table?</h2>
+<p>In a relational database, information is commonly organized into tables. A table stores related information using rows and columns.</p>
+<h3>Example: Students Table</h3>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>student_id</th><th>student_name</th><th>age</th><th>course</th></tr></thead>
+<tbody>
+<tr><td>101</td><td>Rahul</td><td>21</td><td>Python</td></tr>
+<tr><td>102</td><td>Priya</td><td>22</td><td>SQL</td></tr>
+<tr><td>103</td><td>Arjun</td><td>20</td><td>HTML</td></tr>
+<tr><td>104</td><td>Sneha</td><td>21</td><td>JavaScript</td></tr>
+</tbody>
+</table>
+</div>
+<p>This table contains student information. Each row represents one student, and each column represents a particular type of information.</p>
+</section>
+
+<section class="content-section" id="rows">
+<h2>05. What are Rows and Columns?</h2>
+<h3>Row</h3>
+<p>A <strong>row</strong> represents one complete record in a table. For example, the row containing student ID 101 has the information for one student.</p>
+<h3>Column</h3>
+<p>A <strong>column</strong> represents one attribute or field. For example, student_name stores the names of students.</p>
+<div class="info-box">
+<h4>Easy way to remember</h4>
+<p>Row = One record. Column = One type of information. Table = Collection of related records.</p>
+</div>
+</section>
+
+<section class="content-section" id="database-terms">
+<h2>06. Important Database Terminology</h2>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Database</td><td>Organized collection of data</td><td>College database</td></tr>
+<tr><td>Table</td><td>Collection of related records</td><td>Students</td></tr>
+<tr><td>Row</td><td>One record</td><td>Rahul's details</td></tr>
+<tr><td>Column</td><td>One field or attribute</td><td>student_name</td></tr>
+<tr><td>Record</td><td>Related values in a row</td><td>One student's details</td></tr>
+<tr><td>Query</td><td>Instruction to work with data</td><td>SELECT statement</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="content-section" id="relational">
+<h2>07. What is a Relational Database?</h2>
+<p>A relational database stores information in tables and allows relationships to be established between those tables.</p>
+<p>For example, a college database may have a Students table and a Courses table. A student record can be associated with a course record.</p>
+<div class="code-box">
+<div class="code-header"><span>EXAMPLE TABLES</span></div>
+<pre>Students
+-------------------------
+student_id | student_name
+101        | Rahul
+102        | Priya
+
+Courses
+-------------------------
+course_id | course_name
+1         | SQL
+2         | Python</pre>
+</div>
+<p>We will learn how tables are connected using keys and joins in later lessons.</p>
+</section>
+
+<section class="content-section" id="dbms">
+<h2>08. What is a DBMS?</h2>
+<p><strong>DBMS</strong> stands for Database Management System. It is software that helps users and applications create, store, retrieve, update and manage databases.</p>
+<h3>Examples of DBMS software</h3>
+<ul>
+<li>MySQL</li>
+<li>PostgreSQL</li>
+<li>Microsoft SQL Server</li>
+<li>Oracle Database</li>
+<li>SQLite</li>
+</ul>
+<div class="info-box">
+<h4>SQL vs DBMS</h4>
+<p>SQL is a language used to communicate with databases. A DBMS is software that manages databases and processes database operations.</p>
+</div>
+</section>
+
+<section class="content-section" id="how">
+<h2>09. How Does a Database Work?</h2>
+<ol>
+<li>A user or application requests information.</li>
+<li>The application sends a database query.</li>
+<li>The DBMS processes the query.</li>
+<li>The database reads or changes the required data.</li>
+<li>The DBMS returns the result to the application.</li>
+</ol>
+<h3>Simple SQL Example</h3>
+<div class="code-box">
+<div class="code-header"><span>SQL QUERY</span><button class="copy-btn">Copy Code</button></div>
+<pre><span class="keyword">SELECT</span> *
+<span class="keyword">FROM</span> students;</pre>
+</div>
+<p>This query requests all columns from the students table. We will study SELECT in detail in Lesson 09.</p>
+</section>
+
+<section class="content-section" id="summary">
+<h2>10. Lesson Summary</h2>
+<ul>
+<li>A database is an organized collection of information.</li>
+<li>Relational databases organize information in tables.</li>
+<li>Tables contain rows and columns.</li>
+<li>A row represents a record.</li>
+<li>A column represents a field or attribute.</li>
+<li>A DBMS is software used to manage databases.</li>
+<li>SQL is used to communicate with relational databases.</li>
+</ul>
+<div class="info-box success-box">
+<h4>Lesson Completed!</h4>
+<p>You now understand the basic structure and purpose of a database.</p>
+</div>
+</section>
+
+<section class="content-section" id="practice">
+<h2>11. Practice Exercise</h2>
+<div class="practice-box">
+<h3>Build a Student Table on Paper</h3>
+<p>Imagine that you are creating a database for a college.</p>
+<p><strong>Task:</strong> Design a Students table with these columns:</p>
+<ul>
+<li>student_id</li>
+<li>student_name</li>
+<li>age</li>
+<li>course</li>
+</ul>
+<p>Add at least three sample student records. Identify how many rows and columns your table contains.</p>
+</div>
+</section>
+
+<section class="content-section" id="quiz">
+<h2>12. Knowledge Check</h2>
+<p>Select the correct answer for each question.</p>
+<div class="quiz-box" data-question="1">
+<h3>Question 1: What is a database?</h3>
+<button class="quiz-option" data-correct="false">A. A programming language</button>
+<button class="quiz-option" data-correct="true">B. An organized collection of information</button>
+<button class="quiz-option" data-correct="false">C. A web browser</button>
+<button class="quiz-option" data-correct="false">D. An operating system</button>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-question="2">
+<h3>Question 2: What does a row represent in a table?</h3>
+<button class="quiz-option" data-correct="false">A. A database server</button>
+<button class="quiz-option" data-correct="true">B. One record</button>
+<button class="quiz-option" data-correct="false">C. A database language</button>
+<button class="quiz-option" data-correct="false">D. A table name</button>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-box" data-question="3">
+<h3>Question 3: What does DBMS stand for?</h3>
+<button class="quiz-option" data-correct="false">A. Data Backup Management Service</button>
+<button class="quiz-option" data-correct="true">B. Database Management System</button>
+<button class="quiz-option" data-correct="false">C. Database Making Software</button>
+<button class="quiz-option" data-correct="false">D. Data Model Storage</button>
+<div class="quiz-feedback"></div>
+</div>
+</section>
+
+<div class="lesson-navigation">
+<a href="01-introduction-to-sql.html" class="lesson-nav-btn">← Previous: Lesson 01</a>
+<a href="index.html" class="lesson-nav-btn next-btn">All SQL Lessons →</a>
+</div>
+
+</article>
+</div>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<a href="../../index.html" class="logo">INCISIVE PROGRAMMING<span>.</span></a>
+<p>© <span id="year"></span> Incisive Programming. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+    const open=navLinks.classList.toggle("open");
+    menuBtn.textContent=open?"✕":"☰";
+    menuBtn.setAttribute("aria-expanded",String(open));
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.querySelectorAll(".copy-btn").forEach(button=>{
+    button.addEventListener("click",async()=>{
+        const code=button.closest(".code-box").querySelector("pre").innerText;
+        try{
+            await navigator.clipboard.writeText(code);
+            button.textContent="Copied!";
+        }catch(error){
+            button.textContent="Copy failed";
+        }
+        setTimeout(()=>button.textContent="Copy Code",1600);
+    });
+});
+
+document.querySelectorAll(".quiz-box").forEach(box=>{
+    const options=box.querySelectorAll(".quiz-option");
+    const feedback=box.querySelector(".quiz-feedback");
+
+    options.forEach(option=>{
+        option.addEventListener("click",()=>{
+            if(box.dataset.answered==="true") return;
+            box.dataset.answered="true";
+
+            const correct=option.dataset.correct==="true";
+
+            options.forEach(item=>{
+                item.disabled=true;
+                if(item.dataset.correct==="true") item.classList.add("correct");
+            });
+
+            if(!correct) option.classList.add("wrong");
+
+            feedback.style.display="block";
+            feedback.style.background=correct?"#f0fdf4":"#fef2f2";
+            feedback.style.color=correct?"#166534":"#991b1b";
+            feedback.textContent=correct
+                ?"Correct! Well done."
+                :"Not quite. The correct answer is highlighted above.";
+        });
+    });
+});
+</script>
+</body>
+</html>

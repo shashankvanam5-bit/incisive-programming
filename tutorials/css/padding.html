@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Padding - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html" class="active">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Padding
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Padding</h1>
+            <p>
+                CSS Padding creates space inside an element, between its content
+                and its border. It helps make webpages clean and readable.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:30%"></div>
+            </div>
+            <p>Lesson 09 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is CSS Padding?</h2>
+            <p>
+                Padding is the inner space around an element's content.
+                Unlike margin, padding is inside the border.
+            </p>
+
+            <div style="background:#dbeafe;padding:10px;border:2px dashed #2563eb;">
+                <div style="background:#2563eb;color:white;padding:30px;text-align:center;">
+                    This box has 30px padding.
+                </div>
+            </div>
+
+            <pre><code>.box {
+    padding: 30px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Individual Padding Properties</h2>
+            <p>You can control padding on each side separately.</p>
+
+            <ul class="learning-list">
+                <li><strong>padding-top:</strong> Space inside the top.</li>
+                <li><strong>padding-right:</strong> Space inside the right.</li>
+                <li><strong>padding-bottom:</strong> Space inside the bottom.</li>
+                <li><strong>padding-left:</strong> Space inside the left.</li>
+            </ul>
+
+            <pre><code>.box {
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 30px;
+    padding-left: 40px;
+}</code></pre>
+
+            <div style="background:#dbeafe;border:2px dashed #2563eb;">
+                <div style="background:#2563eb;color:white;
+                            padding-top:10px;
+                            padding-right:20px;
+                            padding-bottom:30px;
+                            padding-left:40px;">
+                    Different padding on each side.
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Padding Shorthand</h2>
+            <p>
+                The padding shorthand property allows you to set all four
+                sides using one declaration.
+            </p>
+
+            <h3>One Value</h3>
+            <pre><code>padding: 20px;</code></pre>
+            <p>All four sides receive 20px.</p>
+
+            <h3>Two Values</h3>
+            <pre><code>padding: 10px 20px;</code></pre>
+            <p>Top and bottom are 10px; left and right are 20px.</p>
+
+            <h3>Three Values</h3>
+            <pre><code>padding: 10px 20px 30px;</code></pre>
+            <p>Top is 10px, left and right are 20px, bottom is 30px.</p>
+
+            <h3>Four Values</h3>
+            <pre><code>padding: 10px 20px 30px 40px;</code></pre>
+            <p>Order: top, right, bottom, left (clockwise).</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Padding with Background Color</h2>
+            <p>
+                Background colors extend into the padding area.
+                This makes padding useful for creating buttons and cards.
+            </p>
+
+            <div style="background:#2563eb;color:white;padding:30px;border-radius:8px;">
+                This element has blue background and 30px padding.
+            </div>
+
+            <pre><code>.box {
+    background-color: blue;
+    color: white;
+    padding: 30px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Padding and Width</h2>
+            <p>
+                By default, padding adds to an element's declared width
+                when using <code>box-sizing: content-box</code>.
+            </p>
+
+            <pre><code>.box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid blue;
+    box-sizing: content-box;
+}</code></pre>
+
+            <p>
+                The total rendered width is 250px:
+                200px content + 40px padding + 10px border.
+            </p>
+
+            <p>
+                With <code>box-sizing: border-box</code>, the declared width
+                includes the content, padding and border.
+            </p>
+
+            <pre><code>.box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid blue;
+    box-sizing: border-box;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Padding Units</h2>
+
+            <table>
+                <tr>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>px</td>
+                    <td>Pixels</td>
+                    <td>padding: 20px;</td>
+                </tr>
+                <tr>
+                    <td>%</td>
+                    <td>Percentage of containing block width</td>
+                    <td>padding: 5%;</td>
+                </tr>
+                <tr>
+                    <td>em</td>
+                    <td>Relative to element font size</td>
+                    <td>padding: 2em;</td>
+                </tr>
+                <tr>
+                    <td>rem</td>
+                    <td>Relative to root font size</td>
+                    <td>padding: 2rem;</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Margin vs Padding</h2>
+
+            <table>
+                <tr>
+                    <th>Margin</th>
+                    <th>Padding</th>
+                </tr>
+                <tr>
+                    <td>Space outside the border.</td>
+                    <td>Space inside the border.</td>
+                </tr>
+                <tr>
+                    <td>Separates elements.</td>
+                    <td>Separates content from the border.</td>
+                </tr>
+                <tr>
+                    <td>Background does not extend into margin.</td>
+                    <td>Background extends into padding.</td>
+                </tr>
+                <tr>
+                    <td>Can use auto and negative values.</td>
+                    <td>Cannot use negative values or auto.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Practical Example - Card Design</h2>
+            <p>
+                Padding is commonly used to create comfortable spacing
+                inside cards.
+            </p>
+
+            <div style="max-width:320px;border:1px solid #cbd5e1;
+                        border-radius:12px;padding:25px;background:#f8fafc;">
+                <h3 style="margin-top:0;color:#1e3a8a;">CSS Learning Card</h3>
+                <p style="color:#475569;">
+                    Learn CSS padding to create better layouts and
+                    professional user interfaces.
+                </p>
+                <button style="padding:10px 20px;background:#2563eb;
+                               color:white;border:0;border-radius:6px;">
+                    Learn More
+                </button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change the padding values and click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+.container {
+    background: #dbeafe;
+    border: 2px dashed #2563eb;
+    padding: 10px;
+}
+
+.box {
+    background: #2563eb;
+    color: white;
+    padding: 30px;
+    margin: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="box">
+        CSS Padding Example
+    </div>
+</div>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Padding Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>What CSS padding is.</li>
+                <li>Individual padding properties.</li>
+                <li>Padding shorthand with one to four values.</li>
+                <li>Padding and background colors.</li>
+                <li>Padding with width and box-sizing.</li>
+                <li>Difference between margin and padding.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="margins.html">← Previous: Margins</a>
+            <a href="height-width.html">Next: Height and Width →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

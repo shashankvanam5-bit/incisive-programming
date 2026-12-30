@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Variables - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .variable-demo {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            color: var(--text-color);
+        }
+
+        .variable-demo button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--button-radius);
+            cursor: pointer;
+        }
+
+        .variable-demo button:hover {
+            background: var(--secondary-color);
+        }
+
+        .variable-box {
+            background: var(--primary-color);
+            color: white;
+            padding: var(--box-padding);
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .variable-note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #1e293b;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 75px;
+            height: 45px;
+            border-radius: 6px;
+            margin: 8px 8px 8px 0;
+            vertical-align: middle;
+        }
+
+        .editor-container {
+            margin-top: 20px;
+        }
+
+        #codeEditor {
+            width: 100%;
+            min-height: 280px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        #outputFrame {
+            width: 100%;
+            min-height: 220px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html" class="active">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / CSS / Variables
+        </div>
+
+        <h1>Lesson 27: CSS Variables</h1>
+
+        <p>
+            CSS Variables allow you to store reusable values such as
+            colors, font sizes, spacing, and other CSS properties.
+            You can reuse these values throughout your stylesheet.
+        </p>
+
+        <div class="variable-note">
+            <strong>Important:</strong>
+            CSS Variables are also called Custom Properties.
+            They begin with two hyphens (--).
+        </div>
+
+        <section id="introduction">
+            <h2>1. What are CSS Variables?</h2>
+
+            <p>
+                Normally, if you use the same color in multiple places,
+                you need to write that color repeatedly.
+                CSS Variables let you define it once and reuse it.
+            </p>
+
+            <pre><code>:root {
+    --primary-color: #2563eb;
+}
+
+button {
+    background: var(--primary-color);
+}
+
+h1 {
+    color: var(--primary-color);
+}</code></pre>
+
+            <p>
+                Here, <code>--primary-color</code> stores the color value.
+                The <code>var()</code> function retrieves that value.
+            </p>
+        </section>
+
+        <section id="declaration">
+            <h2>2. Declaring CSS Variables</h2>
+
+            <p>
+                You can declare CSS Variables inside any CSS selector.
+                The <code>:root</code> selector is commonly used for
+                global variables.
+            </p>
+
+            <pre><code>:root {
+    --main-color: #2563eb;
+    --text-color: #1e293b;
+    --font-size: 18px;
+    --spacing: 20px;
+}</code></pre>
+
+            <p>
+                Variables declared inside <code>:root</code> can
+                generally be accessed throughout the HTML document.
+            </p>
+        </section>
+
+        <section id="using">
+            <h2>3. Using CSS Variables</h2>
+
+            <p>
+                Use the <code>var()</code> function to access a variable.
+            </p>
+
+            <pre><code>:root {
+    --primary-color: #2563eb;
+}
+
+.card {
+    background-color: var(--primary-color);
+}</code></pre>
+
+            <h3>Live Example</h3>
+
+            <div class="variable-demo"
+                 style="--primary-color:#2563eb;
+                        --secondary-color:#1d4ed8;
+                        --card-bg:#eff6ff;
+                        --text-color:#1e293b;
+                        --button-radius:8px;
+                        --box-padding:15px;">
+                <h3>CSS Variables Demo</h3>
+                <p>This card uses reusable CSS variables.</p>
+                <button type="button">Sample Button</button>
+                <div class="variable-box">
+                    This box uses the primary color variable.
+                </div>
+            </div>
+        </section>
+
+        <section id="root">
+            <h2>4. The :root Selector</h2>
+
+            <p>
+                The <code>:root</code> selector represents the root
+                element of the document. It is commonly used to define
+                global CSS Variables.
+            </p>
+
+            <pre><code>:root {
+    --primary: #2563eb;
+    --secondary: #0f172a;
+    --background: #f8fafc;
+}
+
+body {
+    background: var(--background);
+}
+
+h1 {
+    color: var(--primary);
+}</code></pre>
+
+            <div class="variable-note">
+                <strong>Tip:</strong>
+                Define your website's common colors and spacing inside
+                <code>:root</code> to maintain a consistent design.
+            </div>
+        </section>
+
+        <section id="fallback">
+            <h2>5. CSS Variable Fallback Values</h2>
+
+            <p>
+                You can provide a fallback value inside
+                <code>var()</code>. The fallback is used when the
+                requested variable is unavailable or invalid.
+            </p>
+
+            <pre><code>.button {
+    background: var(--button-color, blue);
+}</code></pre>
+
+            <p>
+                If <code>--button-color</code> is not defined,
+                the button uses blue.
+            </p>
+        </section>
+
+        <section id="local">
+            <h2>6. Local CSS Variables</h2>
+
+            <p>
+                You can also define variables inside a particular
+                selector. These variables are available to that
+                element and its descendants through inheritance.
+            </p>
+
+            <pre><code>.card {
+    --card-color: orange;
+    background: var(--card-color);
+}
+
+.card p {
+    color: var(--card-color);
+}</code></pre>
+        </section>
+
+        <section id="change">
+            <h2>7. Changing CSS Variables</h2>
+
+            <p>
+                You can change CSS Variables using JavaScript.
+                This is useful for theme switching and dynamic designs.
+            </p>
+
+            <pre><code>document.documentElement.style
+    .setProperty("--primary-color", "green");</code></pre>
+
+            <p>Example: Change the color using a button.</p>
+
+            <div class="variable-demo" id="changeDemo"
+                 style="--primary-color:#2563eb;
+                        --secondary-color:#1d4ed8;
+                        --card-bg:#eff6ff;
+                        --text-color:#1e293b;
+                        --button-radius:8px;
+                        --box-padding:15px;">
+                <h3>Dynamic Color Demo</h3>
+                <p>Click the buttons to change this box color.</p>
+
+                <button type="button" onclick="changeColor('#2563eb')">
+                    Blue
+                </button>
+
+                <button type="button" onclick="changeColor('#16a34a')">
+                    Green
+                </button>
+
+                <button type="button" onclick="changeColor('#dc2626')">
+                    Red
+                </button>
+
+                <div class="variable-box" id="colorBox">
+                    My color changes dynamically!
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits">
+            <h2>8. Benefits of CSS Variables</h2>
+
+            <ul class="learning-list">
+                <li>Reuse values throughout your stylesheet.</li>
+                <li>Change common colors from one place.</li>
+                <li>Maintain consistent website designs.</li>
+                <li>Make theme switching easier.</li>
+                <li>Reduce repeated CSS values.</li>
+                <li>Update designs more efficiently.</li>
+            </ul>
+        </section>
+
+        <section id="editor">
+            <h2>9. Try It Yourself – Live CSS Editor</h2>
+
+            <p>
+                Change the variable values and click Run Code to
+                see the result.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" class="editor" spellcheck="false">:root {
+    --primary-color: #2563eb;
+    --box-padding: 20px;
+    --box-radius: 12px;
+}
+
+.box {
+    background: var(--primary-color);
+    color: white;
+    padding: var(--box-padding);
+    border-radius: var(--box-radius);
+    text-align: center;
+    font-family: Arial, sans-serif;
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <iframe id="outputFrame"
+                        title="CSS variables output"></iframe>
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>10. Lesson Summary</h2>
+
+            <ul class="learning-list">
+                <li>CSS Variables store reusable CSS values.</li>
+                <li>Custom properties start with two hyphens.</li>
+                <li>:root is commonly used for global variables.</li>
+                <li>var() accesses the variable value.</li>
+                <li>Fallback values can be provided using var().</li>
+                <li>JavaScript can dynamically change CSS Variables.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="transform.html">← Previous Lesson</a>
+            <a href="pseudo-classes.html">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function changeColor(color) {
+        const demo = document.getElementById("changeDemo");
+        const box = document.getElementById("colorBox");
+
+        demo.style.setProperty("--primary-color", color);
+        box.style.backgroundColor = color;
+    }
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

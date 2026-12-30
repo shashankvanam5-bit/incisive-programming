@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Array Methods - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html" class="active">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Array Methods
+        </div>
+
+        <h1>JavaScript Array Methods</h1>
+
+        <p>
+            JavaScript provides built-in array methods to add, remove,
+            search, transform, filter and process array elements.
+            These methods make working with collections of data easier.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>push(), pop(), shift() and unshift()</li>
+                <li>splice() and slice()</li>
+                <li>indexOf() and includes()</li>
+                <li>find() and findIndex()</li>
+                <li>forEach(), map() and filter()</li>
+                <li>reduce(), some() and every()</li>
+                <li>sort(), reverse(), join() and concat()</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What are Array Methods?</h2>
+
+            <p>
+                Array methods are built-in functions that help us perform
+                operations on arrays without writing everything manually.
+            </p>
+
+            <pre><code>const numbers = [10, 20, 30];
+
+numbers.push(40);
+
+console.log(numbers);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[10, 20, 30, 40]</div>
+        </section>
+
+        <section>
+            <h2>2. push() Method</h2>
+
+            <p>
+                The push() method adds one or more elements to the end
+                of an array and returns the new length.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana"];
+
+let result = fruits.push("Mango");
+
+console.log(fruits);
+console.log("New length:", result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                ["Apple", "Banana", "Mango"]<br>
+                New length: 3
+            </div>
+        </section>
+
+        <section>
+            <h2>3. pop() Method</h2>
+
+            <p>
+                The pop() method removes the last element and returns
+                the removed value.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+let removed = fruits.pop();
+
+console.log("Removed:", removed);
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Removed: Mango<br>
+                ["Apple", "Banana"]
+            </div>
+        </section>
+
+        <section>
+            <h2>4. unshift() Method</h2>
+
+            <p>
+                The unshift() method adds elements to the beginning
+                of an array.
+            </p>
+
+            <pre><code>const fruits = ["Banana", "Mango"];
+
+fruits.unshift("Apple");
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Banana", "Mango"]</div>
+        </section>
+
+        <section>
+            <h2>5. shift() Method</h2>
+
+            <p>
+                The shift() method removes the first element from an array
+                and returns the removed value.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+let removed = fruits.shift();
+
+console.log("Removed:", removed);
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Removed: Apple<br>
+                ["Banana", "Mango"]
+            </div>
+        </section>
+
+        <section>
+            <h2>6. splice() Method</h2>
+
+            <p>
+                The splice() method changes an array by adding, removing
+                or replacing elements.
+            </p>
+
+            <h3>Remove Elements</h3>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango", "Orange"];
+
+fruits.splice(1, 2);
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Orange"]</div>
+
+            <h3>Add Elements</h3>
+
+            <pre><code>const fruits = ["Apple", "Orange"];
+
+fruits.splice(1, 0, "Banana", "Mango");
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Banana", "Mango", "Orange"]</div>
+
+            <p>
+                Syntax: <code>array.splice(start, deleteCount, item1, item2)</code>
+            </p>
+        </section>
+
+        <section>
+            <h2>7. slice() Method</h2>
+
+            <p>
+                The slice() method returns a selected portion of an array
+                without changing the original array.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango", "Orange"];
+
+const selected = fruits.slice(1, 3);
+
+console.log(selected);
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                ["Banana", "Mango"]<br>
+                ["Apple", "Banana", "Mango", "Orange"]
+            </div>
+        </section>
+
+        <section>
+            <h2>8. indexOf() Method</h2>
+
+            <p>
+                The indexOf() method returns the first index of a matching
+                value. It returns -1 when the value is not found.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.indexOf("Banana"));
+console.log(fruits.indexOf("Orange"));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                1<br>
+                -1
+            </div>
+        </section>
+
+        <section>
+            <h2>9. includes() Method</h2>
+
+            <p>
+                The includes() method checks whether an array contains
+                a specified value.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.includes("Mango"));
+console.log(fruits.includes("Orange"));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                true<br>
+                false
+            </div>
+        </section>
+
+        <section>
+            <h2>10. forEach() Method</h2>
+
+            <p>
+                The forEach() method executes a callback function once
+                for each array element.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+fruits.forEach(function(fruit) {
+    console.log(fruit);
+});</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Apple<br>
+                Banana<br>
+                Mango
+            </div>
+        </section>
+
+        <section>
+            <h2>11. map() Method</h2>
+
+            <p>
+                The map() method creates a new array by transforming
+                every element of the original array.
+            </p>
+
+            <pre><code>const numbers = [1, 2, 3, 4];
+
+const doubled = numbers.map(function(number) {
+    return number * 2;
+});
+
+console.log(doubled);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[2, 4, 6, 8]</div>
+        </section>
+
+        <section>
+            <h2>12. filter() Method</h2>
+
+            <p>
+                The filter() method creates a new array containing
+                only elements that satisfy a condition.
+            </p>
+
+            <pre><code>const numbers = [10, 15, 20, 25, 30];
+
+const result = numbers.filter(function(number) {
+    return number >= 20;
+});
+
+console.log(result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[20, 25, 30]</div>
+        </section>
+
+        <section>
+            <h2>13. find() Method</h2>
+
+            <p>
+                The find() method returns the first element that satisfies
+                the given condition. If no match exists, it returns undefined.
+            </p>
+
+            <pre><code>const numbers = [5, 12, 18, 25];
+
+const result = numbers.find(function(number) {
+    return number > 15;
+});
+
+console.log(result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">18</div>
+        </section>
+
+        <section>
+            <h2>14. findIndex() Method</h2>
+
+            <p>
+                The findIndex() method returns the index of the first
+                element that satisfies a condition. If no match exists,
+                it returns -1.
+            </p>
+
+            <pre><code>const numbers = [5, 12, 18, 25];
+
+const result = numbers.findIndex(function(number) {
+    return number > 15;
+});
+
+console.log(result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">2</div>
+        </section>
+
+        <section>
+            <h2>15. reduce() Method</h2>
+
+            <p>
+                The reduce() method processes array elements and combines
+                them into a single accumulated value.
+            </p>
+
+            <pre><code>const numbers = [10, 20, 30, 40];
+
+const total = numbers.reduce(function(sum, number) {
+    return sum + number;
+}, 0);
+
+console.log(total);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">100</div>
+        </section>
+
+        <section>
+            <h2>16. some() Method</h2>
+
+            <p>
+                The some() method checks whether at least one element
+                satisfies a condition.
+            </p>
+
+            <pre><code>const numbers = [10, 15, 20, 25];
+
+const result = numbers.some(function(number) {
+    return number > 20;
+});
+
+console.log(result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">true</div>
+        </section>
+
+        <section>
+            <h2>17. every() Method</h2>
+
+            <p>
+                The every() method checks whether all elements satisfy
+                a condition.
+            </p>
+
+            <pre><code>const numbers = [10, 20, 30, 40];
+
+const result = numbers.every(function(number) {
+    return number > 5;
+});
+
+console.log(result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">true</div>
+        </section>
+
+        <section>
+            <h2>18. sort() Method</h2>
+
+            <p>
+                The sort() method sorts array elements. By default,
+                values are converted to strings and sorted by UTF-16
+                code unit order.
+            </p>
+
+            <h3>Sort Strings</h3>
+
+            <pre><code>const fruits = ["Mango", "Apple", "Banana"];
+
+fruits.sort();
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Banana", "Mango"]</div>
+
+            <h3>Sort Numbers in Ascending Order</h3>
+
+            <pre><code>const numbers = [40, 5, 100, 25];
+
+numbers.sort(function(a, b) {
+    return a - b;
+});
+
+console.log(numbers);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[5, 25, 40, 100]</div>
+
+            <h3>Sort Numbers in Descending Order</h3>
+
+            <pre><code>const numbers = [40, 5, 100, 25];
+
+numbers.sort(function(a, b) {
+    return b - a;
+});
+
+console.log(numbers);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[100, 40, 25, 5]</div>
+        </section>
+
+        <section>
+            <h2>19. reverse() Method</h2>
+
+            <p>
+                The reverse() method reverses the order of elements
+                in an array and modifies the original array.
+            </p>
+
+            <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+numbers.reverse();
+
+console.log(numbers);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[5, 4, 3, 2, 1]</div>
+        </section>
+
+        <section>
+            <h2>20. join() Method</h2>
+
+            <p>
+                The join() method combines array elements into a string
+                using a specified separator.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.join(", "));
+console.log(fruits.join(" - "));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Apple, Banana, Mango<br>
+                Apple - Banana - Mango
+            </div>
+        </section>
+
+        <section>
+            <h2>21. concat() Method</h2>
+
+            <p>
+                The concat() method combines two or more arrays and
+                returns a new array.
+            </p>
+
+            <pre><code>const first = [1, 2, 3];
+const second = [4, 5, 6];
+
+const combined = first.concat(second);
+
+console.log(combined);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[1, 2, 3, 4, 5, 6]</div>
+        </section>
+
+        <section>
+            <h2>22. flat() Method</h2>
+
+            <p>
+                The flat() method creates a new array by flattening
+                nested arrays to the specified depth.
+            </p>
+
+            <pre><code>const numbers = [1, 2, [3, 4], [5, 6]];
+
+const result = numbers.flat();
+
+console.log(result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[1, 2, 3, 4, 5, 6]</div>
+        </section>
+
+        <section>
+            <h2>23. at() Method</h2>
+
+            <p>
+                The at() method returns an element at a specified index.
+                Negative indexes count from the end.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.at(0));
+console.log(fruits.at(-1));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Apple<br>
+                Mango
+            </div>
+        </section>
+
+        <section>
+            <h2>24. Live JavaScript Editor</h2>
+
+            <p>
+                Try map(), filter(), reduce() and other methods.
+                Click Run Code to see the output.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">const numbers = [10, 20, 30, 40, 50];
+
+const doubled = numbers.map(number => number * 2);
+console.log("Doubled:", doubled);
+
+const filtered = numbers.filter(number => number >= 30);
+console.log("Filtered:", filtered);
+
+const total = numbers.reduce((sum, number) => sum + number, 0);
+console.log("Total:", total);
+
+console.log("Contains 20:", numbers.includes(20));</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>25. Important Array Methods Summary</h2>
+
+            <ul class="learning-list">
+                <li><strong>push():</strong> Adds elements at the end.</li>
+                <li><strong>pop():</strong> Removes the last element.</li>
+                <li><strong>shift():</strong> Removes the first element.</li>
+                <li><strong>unshift():</strong> Adds elements at the beginning.</li>
+                <li><strong>splice():</strong> Adds, removes or replaces elements.</li>
+                <li><strong>slice():</strong> Returns a selected portion.</li>
+                <li><strong>forEach():</strong> Executes a callback for each element.</li>
+                <li><strong>map():</strong> Creates a transformed array.</li>
+                <li><strong>filter():</strong> Creates an array of matching elements.</li>
+                <li><strong>find():</strong> Returns the first matching element.</li>
+                <li><strong>reduce():</strong> Combines values into one result.</li>
+                <li><strong>sort():</strong> Sorts array elements.</li>
+                <li><strong>reverse():</strong> Reverses the array.</li>
+                <li><strong>includes():</strong> Checks whether a value exists.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>26. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Add three fruits using push().</li>
+                <li>Remove the last element using pop().</li>
+                <li>Use map() to multiply every number by 5.</li>
+                <li>Use filter() to find numbers greater than 50.</li>
+                <li>Use reduce() to calculate the total of an array.</li>
+                <li>Use find() to locate the first number greater than 100.</li>
+                <li>Sort an array of numbers in ascending order.</li>
+                <li>Use some() to check whether an array has an even number.</li>
+                <li>Use every() to check whether all numbers are positive.</li>
+                <li>Combine two arrays using concat().</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>27. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Array methods simplify array operations.</li>
+                <li>Some methods modify the original array; others return new values.</li>
+                <li>map() transforms elements.</li>
+                <li>filter() selects matching elements.</li>
+                <li>reduce() calculates a single accumulated result.</li>
+                <li>find() returns the first matching element.</li>
+                <li>some() checks whether at least one element matches.</li>
+                <li>every() checks whether all elements match.</li>
+                <li>sort() uses string ordering by default; provide a comparator for numeric sorting.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="arrays.html" class="prev-btn">← Previous Lesson</a>
+            <a href="events.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

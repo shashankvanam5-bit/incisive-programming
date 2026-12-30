@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSS Best Practices - Incisive Programming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .practice-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .practice-note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 18px 0;
+            color: #1e293b;
+        }
+
+        .good-code {
+            border-left: 4px solid #16a34a;
+            background: #f0fdf4;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .bad-code {
+            border-left: 4px solid #dc2626;
+            background: #fef2f2;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .practice-demo {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .practice-demo .sample-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .practice-demo .sample-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .practice-list li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: #16a34a;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        #codeEditor {
+            width: 100%;
+            min-height: 300px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        #outputFrame {
+            width: 100%;
+            min-height: 230px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. CSS Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. CSS Pseudo Elements</a>
+        <a href="best-practices.html" class="active">
+            30. CSS Best Practices
+        </a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / CSS / Best Practices
+        </div>
+
+        <h1>Lesson 30: CSS Best Practices</h1>
+
+        <p>
+            CSS Best Practices are guidelines that help developers
+            write clean, readable, reusable, maintainable, and
+            responsive stylesheets.
+        </p>
+
+        <div class="practice-note">
+            <strong>Learning Goal:</strong>
+            Learn how to organize CSS code, avoid unnecessary
+            duplication, improve performance, and build responsive
+            websites.
+        </div>
+
+        <section id="introduction">
+            <h2>1. Write Clean and Readable CSS</h2>
+
+            <p>
+                Always format your CSS code properly. Use meaningful
+                indentation, line breaks, and spacing.
+            </p>
+
+            <div class="bad-code">
+                <strong>Bad Practice</strong>
+
+                <pre><code>.card{background:white;color:black;padding:20px;border-radius:8px;}</code></pre>
+            </div>
+
+            <div class="good-code">
+                <strong>Good Practice</strong>
+
+                <pre><code>.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 8px;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="naming">
+            <h2>2. Use Meaningful Class Names</h2>
+
+            <p>
+                Choose class names that describe the purpose
+                of the HTML element.
+            </p>
+
+            <div class="bad-code">
+                <strong>Bad Practice</strong>
+
+                <pre><code>.box1 {
+    color: blue;
+}
+
+.red {
+    background: white;
+}</code></pre>
+            </div>
+
+            <div class="good-code">
+                <strong>Good Practice</strong>
+
+                <pre><code>.product-card {
+    color: blue;
+}
+
+.navigation-menu {
+    background: white;
+}</code></pre>
+            </div>
+
+            <p>
+                Meaningful names make code easier to understand
+                and maintain.
+            </p>
+        </section>
+
+        <section id="external">
+            <h2>3. Use External CSS Files</h2>
+
+            <p>
+                For larger projects, keep CSS in separate
+                stylesheet files instead of writing all styles
+                inside HTML.
+            </p>
+
+            <pre><code>&lt;head&gt;
+    &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;</code></pre>
+
+            <p>Recommended project structure:</p>
+
+            <pre><code>my-website/
+│
+├── index.html
+├── about.html
+│
+├── css/
+│   ├── style.css
+│   ├── responsive.css
+│   └── components.css
+│
+└── images/</code></pre>
+        </section>
+
+        <section id="variables">
+            <h2>4. Use CSS Variables</h2>
+
+            <p>
+                Store commonly used colors, spacing, and sizes
+                in CSS variables.
+            </p>
+
+            <pre><code>:root {
+    --primary-color: #2563eb;
+    --text-color: #1e293b;
+    --spacing: 20px;
+}
+
+.button {
+    background: var(--primary-color);
+    padding: var(--spacing);
+}</code></pre>
+
+            <p>
+                When you need to change a common value,
+                update it in one place.
+            </p>
+        </section>
+
+        <section id="responsive">
+            <h2>5. Make Websites Responsive</h2>
+
+            <p>
+                A website should work properly on mobile phones,
+                tablets, laptops, and desktops.
+            </p>
+
+            <pre><code>/* Mobile devices */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+}</code></pre>
+
+            <div class="practice-note">
+                Use flexible layouts, relative units, responsive
+                images, and media queries to support different
+                screen sizes.
+            </div>
+        </section>
+
+        <section id="specificity">
+            <h2>6. Avoid Unnecessary Specificity</h2>
+
+            <p>
+                Avoid writing selectors that are unnecessarily
+                complex. Prefer simple and reusable class selectors.
+            </p>
+
+            <div class="bad-code">
+                <strong>Bad Practice</strong>
+
+                <pre><code>body div section main p {
+    color: blue;
+}</code></pre>
+            </div>
+
+            <div class="good-code">
+                <strong>Good Practice</strong>
+
+                <pre><code>.article-description {
+    color: blue;
+}</code></pre>
+            </div>
+
+            <p>
+                Simple selectors make styles easier to override
+                and maintain.
+            </p>
+        </section>
+
+        <section id="important">
+            <h2>7. Avoid Excessive Use of !important</h2>
+
+            <p>
+                The <code>!important</code> rule overrides normal
+                declarations and can make styles difficult to manage.
+            </p>
+
+            <div class="bad-code">
+                <strong>Bad Practice</strong>
+
+                <pre><code>.heading {
+    color: red !important;
+}</code></pre>
+            </div>
+
+            <div class="good-code">
+                <strong>Good Practice</strong>
+
+                <pre><code>.page-heading {
+    color: #2563eb;
+}</code></pre>
+            </div>
+
+            <p>
+                Use appropriate selectors and organize your CSS
+                instead of depending on !important.
+            </p>
+        </section>
+
+        <section id="reset">
+            <h2>8. Use a CSS Reset or Consistent Base Styles</h2>
+
+            <p>
+                Browsers have default styles for HTML elements.
+                You can use a small reset to make layouts more
+                consistent.
+            </p>
+
+            <pre><code>* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}</code></pre>
+        </section>
+
+        <section id="reuse">
+            <h2>9. Reuse CSS Classes</h2>
+
+            <p>
+                Avoid repeating the same CSS properties in multiple
+                selectors. Create reusable classes.
+            </p>
+
+            <pre><code>.button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.primary-button {
+    background: blue;
+    color: white;
+}
+
+.secondary-button {
+    background: gray;
+    color: white;
+}</code></pre>
+
+            <p>
+                Both buttons can share the common
+                <code>.button</code> class.
+            </p>
+
+            <div class="practice-demo">
+                <h3>Live Example</h3>
+
+                <button class="sample-button">
+                    Primary Button
+                </button>
+            </div>
+        </section>
+
+        <section id="performance">
+            <h2>10. Improve CSS Performance</h2>
+
+            <ul class="practice-list">
+                <li>Remove unused CSS rules.</li>
+                <li>Avoid unnecessary duplicate styles.</li>
+                <li>Use reusable classes.</li>
+                <li>Minify CSS files for production.</li>
+                <li>Use optimized images.</li>
+                <li>Load only the styles needed by a page.</li>
+                <li>Use browser caching where appropriate.</li>
+            </ul>
+        </section>
+
+        <section id="accessibility">
+            <h2>11. Follow Accessibility Practices</h2>
+
+            <p>
+                Make sure your website is usable by people with
+                different abilities and devices.
+            </p>
+
+            <ul class="practice-list">
+                <li>Use sufficient text and background contrast.</li>
+                <li>Do not remove keyboard focus indicators.</li>
+                <li>Use readable font sizes.</li>
+                <li>Do not communicate information using color alone.</li>
+                <li>Use semantic HTML elements.</li>
+                <li>Make interactive controls keyboard accessible.</li>
+            </ul>
+        </section>
+
+        <section id="comments">
+            <h2>12. Write Useful CSS Comments</h2>
+
+            <p>
+                Comments help explain important sections of
+                your stylesheet.
+            </p>
+
+            <pre><code>/* Header styles */
+.header {
+    background: #0f172a;
+    padding: 20px;
+}
+
+/* Main content */
+.content {
+    max-width: 1200px;
+    margin: auto;
+}</code></pre>
+        </section>
+
+        <section id="editor">
+            <h2>13. Try It Yourself – Live CSS Editor</h2>
+
+            <p>
+                Write your own clean CSS code and click Run Code
+                to preview the result.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor"
+                          class="editor"
+                          spellcheck="false">* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --spacing: 20px;
+}
+
+.card {
+    background: var(--primary-color);
+    color: white;
+    padding: var(--spacing);
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <iframe id="outputFrame"
+                        title="CSS best practices output"></iframe>
+            </div>
+        </section>
+
+        <section id="checklist">
+            <h2>14. CSS Developer Checklist</h2>
+
+            <p>Before publishing your website, check these points:</p>
+
+            <ul class="checklist">
+                <li>CSS code is clean and readable.</li>
+                <li>Class names are meaningful.</li>
+                <li>Styles are organized into files.</li>
+                <li>CSS variables are used where helpful.</li>
+                <li>Website works on mobile devices.</li>
+                <li>There are no unnecessary !important rules.</li>
+                <li>Unused CSS has been removed.</li>
+                <li>Text contrast and keyboard navigation are checked.</li>
+                <li>Images are responsive.</li>
+                <li>Website has been tested in different browsers.</li>
+            </ul>
+        </section>
+
+        <section id="summary">
+            <h2>15. CSS Course Summary</h2>
+
+            <p>
+                Congratulations! You have completed all 30 lessons
+                in the CSS beginner course.
+            </p>
+
+            <div class="practice-note">
+                <h3>What You Learned</h3>
+
+                <ul class="practice-list">
+                    <li>CSS Fundamentals and Syntax</li>
+                    <li>Selectors and Colors</li>
+                    <li>Backgrounds and Borders</li>
+                    <li>Margins, Padding, and Box Model</li>
+                    <li>Text, Fonts, and Icons</li>
+                    <li>Display, Position, and Overflow</li>
+                    <li>Flexbox and Grid</li>
+                    <li>Responsive Web Design</li>
+                    <li>Transitions, Animations, and Transform</li>
+                    <li>CSS Variables and Pseudo Selectors</li>
+                    <li>CSS Best Practices</li>
+                </ul>
+            </div>
+
+            <h3>Next Step</h3>
+
+            <p>
+                Practice these concepts by building real-world
+                projects such as a portfolio website, landing page,
+                responsive dashboard, and blog layout.
+            </p>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="pseudo-elements.html">← Previous Lesson</a>
+            <a href="../../pages/tutorials.html">Back to Tutorials →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

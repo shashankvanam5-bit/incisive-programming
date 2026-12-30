@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python For Loop - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html" class="active">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Python Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        For Loop
+    </div>
+
+    <h1>Python For Loop</h1>
+
+    <p>
+        A Python for loop is used to iterate over a sequence such as
+        a list, tuple, string, dictionary or range.
+        It executes the loop body once for each item.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> A for loop is useful when you want to
+        process each item in a sequence.
+    </div>
+
+    <h2>1. What is a For Loop?</h2>
+
+    <p>
+        A for loop takes items from a sequence one by one and executes
+        the code inside the loop for each item.
+    </p>
+
+    <h2>2. For Loop Syntax</h2>
+
+    <pre class="code-block"><code>for variable in sequence:
+    # Code to execute</code></pre>
+
+    <ul class="learning-list">
+        <li><strong>for:</strong> Starts the loop.</li>
+        <li><strong>variable:</strong> Stores the current item.</li>
+        <li><strong>in:</strong> Connects the variable with the sequence.</li>
+        <li><strong>sequence:</strong> The collection or iterable to process.</li>
+    </ul>
+
+    <h2>3. Basic For Loop Example</h2>
+
+    <p>Print each fruit from a list.</p>
+
+    <pre class="code-block"><code>fruits = ["Apple", "Banana", "Mango"]
+
+for fruit in fruits:
+    print(fruit)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Apple
+Banana
+Mango</code></pre>
+
+    <h2>4. Using range() with For Loop</h2>
+
+    <p>
+        The range() function generates a sequence of numbers.
+        It is commonly used when you want to repeat an operation
+        a specific number of times.
+    </p>
+
+    <pre class="code-block"><code>for number in range(1, 6):
+    print(number)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2
+3
+4
+5</code></pre>
+
+    <p>
+        <code>range(1, 6)</code> starts at 1 and stops before 6.
+        The ending number is not included.
+    </p>
+
+    <h2>5. Using range() with Step</h2>
+
+    <p>
+        You can provide a third argument to range() to control
+        the step size.
+    </p>
+
+    <pre class="code-block"><code>for number in range(2, 11, 2):
+    print(number)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>2
+4
+6
+8
+10</code></pre>
+
+    <h2>6. Loop Through a String</h2>
+
+    <p>
+        A string is iterable, so you can use a for loop to
+        access each character.
+    </p>
+
+    <pre class="code-block"><code>name = "Python"
+
+for letter in name:
+    print(letter)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>P
+y
+t
+h
+o
+n</code></pre>
+
+    <h2>7. Break Statement</h2>
+
+    <p>
+        The break statement stops the loop immediately.
+    </p>
+
+    <pre class="code-block"><code>for number in range(1, 6):
+    if number == 4:
+        break
+
+    print(number)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2
+3</code></pre>
+
+    <h2>8. Continue Statement</h2>
+
+    <p>
+        The continue statement skips the current iteration
+        and moves to the next item.
+    </p>
+
+    <pre class="code-block"><code>for number in range(1, 6):
+    if number == 3:
+        continue
+
+    print(number)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2
+4
+5</code></pre>
+
+    <h2>9. For Loop with Else</h2>
+
+    <p>
+        Python allows an else block after a for loop.
+        It executes when the loop finishes normally, without
+        being terminated by break.
+    </p>
+
+    <pre class="code-block"><code>for number in range(1, 4):
+    print(number)
+else:
+    print("Loop completed")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2
+3
+Loop completed</code></pre>
+
+    <h2>10. Nested For Loop</h2>
+
+    <p>
+        A nested for loop is a for loop inside another for loop.
+    </p>
+
+    <pre class="code-block"><code>for row in range(1, 4):
+    for column in range(1, 3):
+        print("Row:", row, "Column:", column)</code></pre>
+
+    <h2>11. Try It Yourself</h2>
+
+    <p>
+        Run this program to print the multiplication table of 5.
+        Change the number to practice.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">number = 5
+
+for i in range(1, 11):
+    result = number * i
+    print(number, "x", i, "=", result)</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>12. For Loop vs While Loop</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>For Loop</th>
+                <th>While Loop</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Iterates over a sequence or iterable.</td>
+                <td>Repeats while a condition is True.</td>
+            </tr>
+            <tr>
+                <td>Useful for processing collections.</td>
+                <td>Useful when repetition depends on a condition.</td>
+            </tr>
+            <tr>
+                <td>Often used with range().</td>
+                <td>Requires a condition to control repetition.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>13. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>For loops iterate over sequences and other iterables.</li>
+        <li>Use range() to generate a sequence of numbers.</li>
+        <li>The stop value in range() is excluded.</li>
+        <li>Use break to stop a loop.</li>
+        <li>Use continue to skip an iteration.</li>
+        <li>A for loop can have an else block.</li>
+        <li>Nested loops contain one loop inside another.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="while-loop.html">← Previous: While Loop</a>
+        <a href="functions.html">Next: Python Functions →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

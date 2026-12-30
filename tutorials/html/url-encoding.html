@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML URL Encoding | Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <span>HTML Tutorial</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html" class="active">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">Home / HTML / URL Encoding</div>
+
+        <h1>HTML URL Encoding</h1>
+
+        <p>
+            URL encoding converts characters into a format that
+            can safely be used inside URLs.
+        </p>
+
+        <section>
+            <h2>1. Why URL Encoding?</h2>
+
+            <p>
+                URLs have certain reserved characters. Spaces and
+                special characters may need encoding before being
+                included in a URL.
+            </p>
+
+            <p>Example:</p>
+
+            <pre><code>Original:  hello world
+Encoded:   hello%20world</code></pre>
+        </section>
+
+        <section>
+            <h2>2. Common URL Encoded Characters</h2>
+
+            <table>
+                <tr>
+                    <th>Character</th>
+                    <th>Encoded Value</th>
+                </tr>
+                <tr><td>Space</td><td>%20</td></tr>
+                <tr><td>!</td><td>%21</td></tr>
+                <tr><td>#</td><td>%23</td></tr>
+                <tr><td>$</td><td>%24</td></tr>
+                <tr><td>&amp;</td><td>%26</td></tr>
+                <tr><td>'</td><td>%27</td></tr>
+                <tr><td>(</td><td>%28</td></tr>
+                <tr><td>)</td><td>%29</td></tr>
+                <tr><td>+</td><td>%2B</td></tr>
+                <tr><td>/</td><td>%2F</td></tr>
+                <tr><td>?</td><td>%3F</td></tr>
+                <tr><td>=</td><td>%3D</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>3. URL Encoding in JavaScript</h2>
+
+            <p>
+                JavaScript provides built-in functions for URL encoding.
+            </p>
+
+            <pre><code>let text = "hello world";
+
+let encoded = encodeURIComponent(text);
+
+console.log(encoded);</code></pre>
+
+            <p>Output:</p>
+            <pre><code>hello%20world</code></pre>
+
+            <h3>Decode URL</h3>
+
+            <pre><code>let encoded = "hello%20world";
+
+let decoded = decodeURIComponent(encoded);
+
+console.log(decoded);</code></pre>
+
+            <p>Output: hello world</p>
+        </section>
+
+        <section>
+            <h2>4. encodeURI vs encodeURIComponent</h2>
+
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>encodeURI()</td>
+                    <td>Encodes a complete URI while preserving URL structure characters.</td>
+                </tr>
+                <tr>
+                    <td>encodeURIComponent()</td>
+                    <td>Encodes an individual URL component, such as a query parameter value.</td>
+                </tr>
+            </table>
+
+            <pre><code>let url = "https://example.com/search?q=hello world";
+
+console.log(encodeURI(url));
+
+console.log(encodeURIComponent("hello world & HTML"));</code></pre>
+        </section>
+
+        <section>
+            <h2>5. Live URL Encoder</h2>
+
+            <label for="urlInput">Enter text to encode:</label>
+
+            <textarea id="urlInput" rows="3" placeholder="Example: hello world & HTML"></textarea>
+
+            <button id="encodeBtn" type="button">Encode URL</button>
+
+            <h3>Encoded Result</h3>
+            <pre id="encodedResult">Your encoded result appears here.</pre>
+
+            <button id="decodeBtn" type="button">Decode URL</button>
+
+            <h3>Decoded Result</h3>
+            <pre id="decodedResult">Your decoded result appears here.</pre>
+        </section>
+
+        <section>
+            <h2>6. Live Code Editor</h2>
+
+            <textarea id="codeEditor" class="editor" rows="14">let text = "Hello World & HTML";
+
+let encoded = encodeURIComponent(text);
+
+let decoded = decodeURIComponent(encoded);
+
+document.write("<h2>Original Text</h2>");
+document.write(text);
+
+document.write("<h2>Encoded Text</h2>");
+document.write(encoded);
+
+document.write("<h2>Decoded Text</h2>");
+document.write(decoded);</textarea>
+
+            <button id="runBtn">Run Example</button>
+
+            <h3>Live Output</h3>
+            <iframe id="outputFrame" class="output-frame"></iframe>
+        </section>
+
+        <section>
+            <h2>7. Important Points</h2>
+
+            <ul>
+                <li>URL encoding represents characters safely in URLs.</li>
+                <li><code>%20</code> represents a space.</li>
+                <li><code>encodeURI()</code> encodes a complete URI.</li>
+                <li><code>encodeURIComponent()</code> encodes a URL component.</li>
+                <li><code>decodeURIComponent()</code> decodes an encoded component.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="charset.html" class="lesson-nav">← Previous Lesson</a>
+            <a href="responsive.html" class="lesson-nav">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+const urlInput = document.getElementById("urlInput");
+const encodedResult = document.getElementById("encodedResult");
+const decodedResult = document.getElementById("decodedResult");
+
+document.getElementById("encodeBtn").addEventListener("click", () => {
+    encodedResult.textContent = encodeURIComponent(urlInput.value);
+    decodedResult.textContent = "Click Decode to see the result.";
+});
+
+document.getElementById("decodeBtn").addEventListener("click", () => {
+    try {
+        decodedResult.textContent = decodeURIComponent(encodedResult.textContent);
+    } catch {
+        decodedResult.textContent = "Invalid encoded URL.";
+    }
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

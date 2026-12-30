@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Overflow - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html" class="active">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / CSS Overflow
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 20: CSS Overflow</h1>
+
+            <p>
+                CSS Overflow controls what happens when content is too large
+                to fit inside an element's specified dimensions.
+                It helps manage content that extends beyond its container.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand the CSS overflow property.</li>
+                    <li>Learn visible, hidden, scroll and auto.</li>
+                    <li>Understand overflow-x and overflow-y.</li>
+                    <li>Learn text-overflow.</li>
+                    <li>Understand clipping and scrolling.</li>
+                    <li>Practice overflow with a live editor.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is CSS Overflow?</h2>
+
+            <p>
+                When content is bigger than its container, it may extend
+                outside the container. The overflow property controls
+                how that extra content is displayed.
+            </p>
+
+            <pre><code>selector {
+    overflow: value;
+}</code></pre>
+
+            <h3>Main Overflow Values</h3>
+            <ul>
+                <li>visible</li>
+                <li>hidden</li>
+                <li>scroll</li>
+                <li>auto</li>
+                <li>clip</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Overflow: Visible</h2>
+
+            <p>
+                Visible is the default value. Extra content is allowed
+                to appear outside the element's box.
+            </p>
+
+            <pre><code>.box {
+    width: 200px;
+    height: 80px;
+    overflow: visible;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="width:200px;height:80px;overflow:visible;background:#bfdbfe;border:2px solid #2563eb;padding:10px;">
+                    This is extra content. It can extend outside the container
+                    because overflow is set to visible.
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Overflow: Hidden</h2>
+
+            <p>
+                Hidden clips content that extends beyond the container.
+                The extra content is not visible and no scrollbar is shown.
+            </p>
+
+            <pre><code>.box {
+    width: 200px;
+    height: 80px;
+    overflow: hidden;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="width:200px;height:80px;overflow:hidden;background:#bbf7d0;border:2px solid #16a34a;padding:10px;">
+                    This content is longer than the container. The extra
+                    text is clipped and cannot be seen outside the box.
+                    More text to demonstrate hidden overflow.
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Overflow: Scroll</h2>
+
+            <p>
+                Scroll adds scrollbars so users can view content that
+                does not fit inside the container. Depending on the
+                browser, scrollbars may appear even when they are not needed.
+            </p>
+
+            <pre><code>.box {
+    width: 200px;
+    height: 100px;
+    overflow: scroll;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="width:220px;height:100px;overflow:scroll;background:#fef3c7;border:2px solid #d97706;padding:10px;">
+                    This container has scroll enabled.
+                    Scroll down to read more content.
+                    <p>Extra content line 1.</p>
+                    <p>Extra content line 2.</p>
+                    <p>Extra content line 3.</p>
+                    <p>Extra content line 4.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Overflow: Auto</h2>
+
+            <p>
+                Auto adds scrollbars only when the content actually
+                overflows the container.
+            </p>
+
+            <pre><code>.box {
+    width: 220px;
+    height: 100px;
+    overflow: auto;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="width:220px;height:100px;overflow:auto;background:#ede9fe;border:2px solid #7c3aed;padding:10px;">
+                    Auto overflow example.
+                    <p>Extra content line 1.</p>
+                    <p>Extra content line 2.</p>
+                    <p>Extra content line 3.</p>
+                    <p>Extra content line 4.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Overflow: Clip</h2>
+
+            <p>
+                Clip prevents content from being displayed outside the
+                element's overflow clip edge. Unlike hidden, it does
+                not create a scroll container.
+            </p>
+
+            <pre><code>.box {
+    width: 200px;
+    height: 80px;
+    overflow: clip;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="width:200px;height:80px;overflow:clip;background:#fce7f3;border:2px solid #db2777;padding:10px;">
+                    This content is clipped at the box boundary.
+                    Extra content will not be visible.
+                    More text for demonstration.
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Overflow-X and Overflow-Y</h2>
+
+            <p>
+                We can control horizontal and vertical overflow separately.
+            </p>
+
+            <h3>Overflow-X</h3>
+            <p>Controls content that extends horizontally.</p>
+
+            <pre><code>.box {
+    overflow-x: auto;
+}</code></pre>
+
+            <h3>Overflow-Y</h3>
+            <p>Controls content that extends vertically.</p>
+
+            <pre><code>.box {
+    overflow-y: scroll;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Horizontal Scroll Example</h3>
+                <div style="width:100%;overflow-x:auto;border:1px solid #cbd5e1;padding:10px;">
+                    <div style="width:650px;background:#bfdbfe;padding:20px;">
+                        This content is 650px wide. Scroll horizontally to
+                        view the complete content on a smaller screen.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Text Overflow</h2>
+
+            <p>
+                The text-overflow property controls how text is displayed
+                when it overflows its container, typically when combined
+                with white-space and overflow.
+            </p>
+
+            <h3>Text Overflow: Ellipsis</h3>
+
+            <pre><code>.text {
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+
+                <div style="width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#e0e7ff;padding:12px;border:1px solid #6366f1;">
+                    This is a long sentence that will be shortened with dots.
+                </div>
+            </div>
+
+            <p>
+                The ellipsis value displays three dots when text is clipped.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Overflow Comparison</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Value</th>
+                        <th>Behavior</th>
+                    </tr>
+                    <tr>
+                        <td>visible</td>
+                        <td>Content can extend outside the box.</td>
+                    </tr>
+                    <tr>
+                        <td>hidden</td>
+                        <td>Extra content is clipped; no scrollbar.</td>
+                    </tr>
+                    <tr>
+                        <td>scroll</td>
+                        <td>Scrollbars are provided for scrolling.</td>
+                    </tr>
+                    <tr>
+                        <td>auto</td>
+                        <td>Scrollbars appear when needed.</td>
+                    </tr>
+                    <tr>
+                        <td>clip</td>
+                        <td>Content is clipped without a scroll container.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Practical Example: Responsive Table</h2>
+
+            <p>
+                Horizontal overflow is useful for displaying wide tables
+                on mobile screens without breaking the page layout.
+            </p>
+
+            <pre><code>.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Responsive Table Example</h3>
+
+                <div style="overflow-x:auto;">
+                    <table class="demo-table" style="min-width:550px;">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td>101</td>
+                            <td>Ravi</td>
+                            <td>HTML</td>
+                            <td>2 Weeks</td>
+                            <td>Completed</td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Sita</td>
+                            <td>CSS</td>
+                            <td>3 Weeks</td>
+                            <td>Learning</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Live CSS Overflow Editor</h2>
+
+            <p>
+                Change the overflow value and click Run Code to see
+                how the content behaves.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.box {
+    width: 250px;
+    height: 120px;
+    overflow: auto;
+    border: 2px solid #2563eb;
+    background: #eff6ff;
+    padding: 12px;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Overflow Example</h2>
+
+<div class="box">
+    This is an example of CSS overflow.
+    The content is longer than the container.
+    Scroll inside this box to view the remaining content.
+
+    <p>Extra content line 1.</p>
+    <p>Extra content line 2.</p>
+    <p>Extra content line 3.</p>
+    <p>Extra content line 4.</p>
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS overflow live preview"></iframe>
+
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. What You Learned</h2>
+
+            <ul>
+                <li>CSS overflow property.</li>
+                <li>Visible, hidden, scroll and auto values.</li>
+                <li>Overflow clip.</li>
+                <li>Horizontal and vertical overflow.</li>
+                <li>Text overflow and ellipsis.</li>
+                <li>Responsive overflow handling.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="position.html" class="prev-btn">← Previous Lesson</a>
+            <a href="flexbox.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Numbers - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Python Tutorial</h2>
+        <a href="index.html">01. Introduction to Python</a>
+        <a href="installation.html">02. Python Installation</a>
+        <a href="syntax.html">03. Python Syntax</a>
+        <a href="comments.html">04. Python Comments</a>
+        <a href="variables.html">05. Python Variables</a>
+        <a href="data-types.html">06. Python Data Types</a>
+        <a href="numbers.html" class="active">07. Python Numbers</a>
+        <a href="casting.html">08. Python Casting</a>
+        <a href="strings.html">09. Python Strings</a>
+        <a href="booleans.html">10. Python Booleans</a>
+        <a href="operators.html">11. Python Operators</a>
+        <a href="lists.html">12. Python Lists</a>
+        <a href="tuples.html">13. Python Tuples</a>
+        <a href="sets.html">14. Python Sets</a>
+        <a href="dictionaries.html">15. Python Dictionaries</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="match.html">17. Match Statement</a>
+        <a href="while-loop.html">18. While Loop</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="functions.html">20. Python Functions</a>
+        <a href="arguments.html">21. Function Arguments</a>
+        <a href="lambda.html">22. Lambda Functions</a>
+        <a href="arrays.html">23. Python Arrays</a>
+        <a href="classes.html">24. Classes and Objects</a>
+        <a href="inheritance.html">25. Python Inheritance</a>
+        <a href="iterators.html">26. Python Iterators</a>
+        <a href="modules.html">27. Python Modules</a>
+        <a href="dates.html">28. Python Dates</a>
+        <a href="file-handling.html">29. Python File Handling</a>
+        <a href="exceptions.html">30. Python Exceptions</a>
+    </aside>
+
+    <main class="content">
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">Python</a> /
+            Python Numbers
+        </div>
+
+        <h1>Python Numbers</h1>
+        <p>
+            Python Numbers lesson lo numerical values, number types,
+            integer values, floating-point values, complex numbers
+            mariyu basic numeric functions nerchukundam.
+        </p>
+
+        <section>
+            <h2>1. What are Numbers in Python?</h2>
+            <p>
+                Numbers are used to represent numerical values.
+                Python lo numbers ni variables lo store chesi calculations
+                cheyochu.
+            </p>
+
+            <pre><code>age = 25
+price = 99.50
+temperature = -5
+
+print(age)
+print(price)
+print(temperature)</code></pre>
+
+            <div class="js-note">
+                <strong>Note:</strong> Python lo numbers ni quotes lekunda
+                write chestham. Quotes use chesthe avi strings avuthayi.
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Types of Numbers</h2>
+            <p>Python mainly three numeric types support chestundi:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>int</td>
+                        <td>Whole numbers</td>
+                        <td>10, -25, 100</td>
+                    </tr>
+                    <tr>
+                        <td>float</td>
+                        <td>Decimal numbers</td>
+                        <td>10.5, 3.14</td>
+                    </tr>
+                    <tr>
+                        <td>complex</td>
+                        <td>Complex numbers</td>
+                        <td>2 + 3j</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>3. Integer (int)</h2>
+            <p>
+                Integer ante decimal point lekunda unde whole numbers.
+                Positive, negative and zero values integers.
+            </p>
+
+            <pre><code>students = 30
+temperature = -10
+score = 0
+
+print(students)
+print(temperature)
+print(score)
+
+print(type(students))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>30
+-10
+0
+&lt;class 'int'&gt;</pre>
+            </div>
+
+            <p>Python integers ki fixed small integer limit undadu;
+            available memory batti large integers ni handle cheyagaladu.</p>
+        </section>
+
+        <section>
+            <h2>4. Float</h2>
+            <p>
+                Float ante decimal point unna numbers.
+                Measurements, prices and percentages lo floats use chestham.
+            </p>
+
+            <pre><code>price = 99.99
+height = 5.8
+percentage = 85.5
+
+print(price)
+print(height)
+print(percentage)
+
+print(type(price))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>99.99
+5.8
+85.5
+&lt;class 'float'&gt;</pre>
+            </div>
+
+            <div class="js-note">
+                <strong>Important:</strong> Floating-point values are
+                approximate in many cases. Financial calculations lo
+                exact decimal precision important ayithe Decimal module
+                useful.
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Complex Numbers</h2>
+            <p>
+                Complex number lo real part and imaginary part untayi.
+                Python lo imaginary part ni represent cheyadaniki
+                <code>j</code> use chestham.
+            </p>
+
+            <pre><code>number = 2 + 3j
+
+print(number)
+print(number.real)
+print(number.imag)
+print(type(number))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>(2+3j)
+2.0
+3.0
+&lt;class 'complex'&gt;</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Checking Number Types</h2>
+            <p>
+                <code>type()</code> function use chesi variable ye type
+                number ani check cheyochu.
+            </p>
+
+            <pre><code>a = 100
+b = 25.75
+c = 4 + 5j
+
+print(type(a))
+print(type(b))
+print(type(c))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'complex'&gt;</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Basic Numeric Functions</h2>
+            <p>Python provides useful built-in functions for numbers.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>abs()</td>
+                        <td>Returns absolute value</td>
+                    </tr>
+                    <tr>
+                        <td>round()</td>
+                        <td>Rounds a number</td>
+                    </tr>
+                    <tr>
+                        <td>pow()</td>
+                        <td>Calculates power</td>
+                    </tr>
+                    <tr>
+                        <td>min()</td>
+                        <td>Returns smallest value</td>
+                    </tr>
+                    <tr>
+                        <td>max()</td>
+                        <td>Returns largest value</td>
+                    </tr>
+                    <tr>
+                        <td>sum()</td>
+                        <td>Returns total of values</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code>print(abs(-25))
+print(round(12.567, 2))
+print(pow(2, 3))
+print(min(10, 20, 5))
+print(max(10, 20, 5))
+print(sum([10, 20, 30]))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>25
+12.57
+8
+5
+20
+60</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Using the Math Module</h2>
+            <p>
+                Python lo mathematical calculations kosam
+                <code>math</code> module use cheyochu.
+            </p>
+
+            <pre><code>import math
+
+print(math.sqrt(64))
+print(math.ceil(4.2))
+print(math.floor(4.8))
+print(math.pi)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>8.0
+5
+4
+3.141592653589793</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Random Numbers</h2>
+            <p>
+                Random values generate cheyadaniki Python lo
+                <code>random</code> module use chestham.
+            </p>
+
+            <pre><code>import random
+
+number = random.randint(1, 10)
+
+print("Random number:", number)</code></pre>
+
+            <div class="js-note">
+                <strong>Note:</strong> Random number output every execution
+                lo change avuthundi. Pyodide editor lo random module
+                available ga undali.
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Practice: Python Numbers</h2>
+            <p>
+                Ippudu kindha editor lo code run chesi different numeric
+                types and functions practice cheyyi.
+            </p>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span>Python Code Editor</span>
+                    <button id="runBtn">Run Code</button>
+                </div>
+
+                <textarea id="codeEditor" spellcheck="false"># Python Numbers Practice
+
+age = 25
+price = 149.99
+complex_number = 2 + 3j
+
+print("Integer:", age)
+print("Float:", price)
+print("Complex:", complex_number)
+
+print("Age type:", type(age))
+print("Price type:", type(price))
+
+print("Absolute value:", abs(-50))
+print("Rounded value:", round(12.567, 2))
+print("Power:", pow(2, 4))
+
+import math
+print("Square root:", math.sqrt(81))</textarea>
+
+                <h3>Output</h3>
+                <pre id="pythonOutput">Python output will appear here...</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>What are numbers in Python?</li>
+                <li>Integer, Float and Complex types</li>
+                <li>Checking number types using type()</li>
+                <li>Built-in numeric functions</li>
+                <li>Using the math module</li>
+                <li>Generating random numbers</li>
+            </ul>
+        </section>
+
+        <div class="lesson-nav">
+            <a href="data-types.html">← Previous: Data Types</a>
+            <a href="casting.html">Next: Python Casting →</a>
+        </div>
+
+        <footer class="lesson-footer">
+            <p>© 2026 Incisive Programming. All Rights Reserved.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

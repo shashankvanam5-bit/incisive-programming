@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Booleans - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html" class="active">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Booleans
+    </div>
+
+    <h1>JavaScript Booleans</h1>
+
+    <p>
+        A Boolean is a JavaScript data type that represents one of
+        two values: <strong>true</strong> or <strong>false</strong>.
+        Booleans are commonly used in comparisons, conditions,
+        authentication and decision-making programs.
+    </p>
+
+    <section>
+        <h2>1. What is a Boolean?</h2>
+
+        <p>A Boolean variable stores either true or false.</p>
+
+        <pre><code>let isLoggedIn = true;
+let isAdmin = false;
+
+console.log(isLoggedIn);
+console.log(isAdmin);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>true
+false</code></pre>
+    </section>
+
+    <section>
+        <h2>2. Boolean Values from Comparisons</h2>
+
+        <p>
+            Comparison operators return Boolean values.
+        </p>
+
+        <pre><code>let a = 20;
+let b = 10;
+
+console.log(a > b);
+console.log(a < b);
+console.log(a === b);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>true
+false
+false</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Boolean() Function</h2>
+
+        <p>
+            Boolean() converts a value into true or false
+            based on its truthiness.
+        </p>
+
+        <pre><code>console.log(Boolean(1));
+console.log(Boolean(0));
+console.log(Boolean("Hello"));
+console.log(Boolean(""));
+console.log(Boolean(null));</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>true
+false
+true
+false
+false</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Truthy Values</h2>
+
+        <p>
+            Truthy values are values that behave like true
+            when used in a Boolean context.
+        </p>
+
+        <pre><code>console.log(Boolean("JavaScript"));
+console.log(Boolean(100));
+console.log(Boolean(-5));
+console.log(Boolean([]));
+console.log(Boolean({}));</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>true
+true
+true
+true
+true</code></pre>
+
+        <div class="js-note">
+            <strong>Remember:</strong> Empty arrays [] and empty objects {}
+            are truthy in JavaScript.
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Falsy Values</h2>
+
+        <p>
+            Falsy values behave like false when converted to Boolean.
+        </p>
+
+        <pre><code>console.log(Boolean(false));
+console.log(Boolean(0));
+console.log(Boolean(-0));
+console.log(Boolean(""));
+console.log(Boolean(null));
+console.log(Boolean(undefined));
+console.log(Boolean(NaN));</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>false
+false
+false
+false
+false
+false
+false</code></pre>
+
+        <p>
+            These are the main falsy values in JavaScript.
+        </p>
+    </section>
+
+    <section>
+        <h2>6. Boolean in If Statements</h2>
+
+        <p>
+            Boolean conditions help a program make decisions.
+        </p>
+
+        <pre><code>let isLoggedIn = true;
+
+if (isLoggedIn) {
+    console.log("Welcome User!");
+} else {
+    console.log("Please Login");
+}</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Welcome User!</code></pre>
+    </section>
+
+    <section>
+        <h2>7. Boolean with Logical Operators</h2>
+
+        <p>
+            We can combine Boolean values using AND, OR and NOT.
+        </p>
+
+        <pre><code>let hasEmail = true;
+let hasPassword = true;
+
+console.log(hasEmail && hasPassword);
+console.log(hasEmail || hasPassword);
+console.log(!hasEmail);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>true
+true
+false</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Boolean Object vs Primitive Boolean</h2>
+
+        <p>
+            Boolean values should generally be created using
+            primitive true and false values.
+        </p>
+
+        <pre><code>let first = false;
+let second = new Boolean(false);
+
+console.log(typeof first);
+console.log(typeof second);
+
+console.log(Boolean(first));
+console.log(Boolean(second));</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>boolean
+object
+false
+true</code></pre>
+
+        <div class="js-note">
+            <strong>Important:</strong> Avoid new Boolean().
+            Boolean objects are truthy even when they contain false.
+        </div>
+    </section>
+
+    <section>
+        <h2>9. Real-World Example – Login System</h2>
+
+        <p>
+            A simple login check using Boolean values.
+        </p>
+
+        <pre><code>let username = "admin";
+let passwordCorrect = true;
+
+let isLoggedIn = username === "admin" && passwordCorrect;
+
+if (isLoggedIn) {
+    console.log("Login Successful");
+} else {
+    console.log("Invalid Login");
+}</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Login Successful</code></pre>
+    </section>
+
+    <section>
+        <h2>10. Boolean Methods and Checks</h2>
+
+        <p>
+            JavaScript does not have many special Boolean methods.
+            Boolean() and logical operators are commonly used
+            to work with Boolean values.
+        </p>
+
+        <pre><code>let value = 25;
+
+console.log(typeof (value > 10));
+console.log(Boolean(value));
+console.log(value > 10 && value < 50);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>boolean
+true
+true</code></pre>
+    </section>
+
+    <section>
+        <h2>11. Try It Yourself</h2>
+
+        <p>Change the values and click Run Code.</p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let age = 22;
+let hasID = true;
+let isMember = false;
+
+console.log("Adult:", age >= 18);
+console.log("Has ID:", hasID);
+console.log("Member:", isMember);
+
+let canEnter = age >= 18 && hasID;
+
+console.log("Can Enter:", canEnter);
+
+if (canEnter) {
+    console.log("Access Granted");
+} else {
+    console.log("Access Denied");
+}
+
+console.log("Empty String:", Boolean(""));
+console.log("Empty Array:", Boolean([]));</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>12. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>Boolean has only two primitive values: true and false.</li>
+            <li>Comparison operators produce Boolean results.</li>
+            <li>Boolean() converts values into Boolean values.</li>
+            <li>Truthy values behave like true in conditions.</li>
+            <li>Falsy values behave like false in conditions.</li>
+            <li>Empty arrays and objects are truthy.</li>
+            <li>A Boolean object created with new Boolean() is truthy.</li>
+            <li>Booleans are useful for decision-making.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="numbers.html" class="prev-btn">← Previous Lesson</a>
+        <a href="conditions.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Dictionaries - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Python Tutorial</h2>
+        <a href="index.html">01. Introduction to Python</a>
+        <a href="installation.html">02. Python Installation</a>
+        <a href="syntax.html">03. Python Syntax</a>
+        <a href="comments.html">04. Python Comments</a>
+        <a href="variables.html">05. Python Variables</a>
+        <a href="data-types.html">06. Python Data Types</a>
+        <a href="numbers.html">07. Python Numbers</a>
+        <a href="casting.html">08. Python Casting</a>
+        <a href="strings.html">09. Python Strings</a>
+        <a href="booleans.html">10. Python Booleans</a>
+        <a href="operators.html">11. Python Operators</a>
+        <a href="lists.html">12. Python Lists</a>
+        <a href="tuples.html">13. Python Tuples</a>
+        <a href="sets.html">14. Python Sets</a>
+        <a href="dictionaries.html" class="active">15. Python Dictionaries</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="match.html">17. Match Statement</a>
+        <a href="while-loop.html">18. While Loop</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="functions.html">20. Python Functions</a>
+        <a href="arguments.html">21. Function Arguments</a>
+        <a href="lambda.html">22. Lambda Functions</a>
+        <a href="arrays.html">23. Python Arrays</a>
+        <a href="classes.html">24. Classes and Objects</a>
+        <a href="inheritance.html">25. Python Inheritance</a>
+        <a href="iterators.html">26. Python Iterators</a>
+        <a href="modules.html">27. Python Modules</a>
+        <a href="dates.html">28. Python Dates</a>
+        <a href="file-handling.html">29. Python File Handling</a>
+        <a href="exceptions.html">30. Python Exceptions</a>
+    </aside>
+
+    <main class="content">
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">Python</a> /
+            Python Dictionaries
+        </div>
+
+        <h1>Python Dictionaries</h1>
+        <p>
+            Python Dictionary is a collection used to store data in
+            key-value pairs. Each key is used to access its associated value.
+            Dictionaries are ordered and mutable.
+        </p>
+
+        <section>
+            <h2>1. What is a Dictionary?</h2>
+            <p>
+                Dictionary create cheyadaniki curly brackets
+                <code>{}</code> and key-value pairs use chestham.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python"
+}
+
+print(student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>{'name': 'Sai', 'age': 25, 'course': 'Python'}</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Dictionary Properties</h2>
+            <ul>
+                <li>Ordered – Insertion order is maintained.</li>
+                <li>Mutable – Items can be added, updated and removed.</li>
+                <li>Keys must be unique.</li>
+                <li>Values can contain duplicate data.</li>
+                <li>Keys must be hashable, commonly strings, numbers or tuples of hashable values.</li>
+            </ul>
+
+            <pre><code>student = {
+    "name": "Ravi",
+    "age": 22,
+    "city": "Hyderabad",
+    "age": 23
+}
+
+print(student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>{'name': 'Ravi', 'age': 23, 'city': 'Hyderabad'}</pre>
+            </div>
+
+            <div class="js-note">
+                <strong>Note:</strong> Duplicate keys allow cheyyaru.
+                Same key malli use chesthe last assigned value retain avuthundi.
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Access Dictionary Values</h2>
+            <p>
+                Key use chesi dictionary value access cheyochu.
+                <code>[]</code> or <code>get()</code> method use cheyyachu.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python"
+}
+
+print(student["name"])
+print(student.get("age"))
+print(student.get("city", "Not available"))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Sai
+25
+Not available</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Add New Items</h2>
+            <p>
+                New key-value pair assign cheyadam dwara dictionary lo
+                new item add cheyochu.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25
+}
+
+student["city"] = "Hyderabad"
+student["course"] = "Python"
+
+print(student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>{'name': 'Sai', 'age': 25, 'city': 'Hyderabad', 'course': 'Python'}</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Update Dictionary Items</h2>
+            <p>
+                Existing key value ni direct ga update cheyochu.
+                Multiple values update cheyadaniki <code>update()</code>
+                method use chestham.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25
+}
+
+student["age"] = 26
+student.update({"name": "Sai Teja", "city": "Hyderabad"})
+
+print(student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>{'name': 'Sai Teja', 'age': 26, 'city': 'Hyderabad'}</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Remove Dictionary Items</h2>
+
+            <table>
+                <thead>
+                    <tr><th>Method</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>pop()</td><td>Removes a specified key and returns its value.</td></tr>
+                    <tr><td>popitem()</td><td>Removes and returns the last inserted key-value pair.</td></tr>
+                    <tr><td>del</td><td>Deletes a specified key or dictionary.</td></tr>
+                    <tr><td>clear()</td><td>Removes all dictionary items.</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "city": "Hyderabad"
+}
+
+student.pop("age")
+print(student)
+
+removed = student.popitem()
+print("Removed:", removed)
+
+del student["name"]
+print(student)
+
+student.clear()
+print(student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>{'name': 'Sai', 'city': 'Hyderabad'}
+Removed: ('city', 'Hyderabad')
+{}
+{}</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Get All Keys</h2>
+            <p>
+                <code>keys()</code> method dictionary lo unna all keys
+                return chestundi.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python"
+}
+
+print(student.keys())</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>dict_keys(['name', 'age', 'course'])</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Get All Values</h2>
+            <p>
+                <code>values()</code> method dictionary lo unna values
+                return chestundi.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python"
+}
+
+print(student.values())</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>dict_values(['Sai', 25, 'Python'])</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Get All Key-Value Pairs</h2>
+            <p>
+                <code>items()</code> method key-value pairs ni return chestundi.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python"
+}
+
+print(student.items())</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>dict_items([('name', 'Sai'), ('age', 25), ('course', 'Python')])</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Loop Through a Dictionary</h2>
+            <p>
+                For loop use chesi dictionary keys, values or key-value
+                pairs iterate cheyochu.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python"
+}
+
+# Keys
+for key in student:
+    print(key)
+
+# Values
+for value in student.values():
+    print(value)
+
+# Key-value pairs
+for key, value in student.items():
+    print(key, ":", value)</code></pre>
+        </section>
+
+        <section>
+            <h2>11. Check if a Key Exists</h2>
+            <p>
+                <code>in</code> operator use chesi dictionary lo key
+                undho ledho check cheyochu.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25
+}
+
+print("name" in student)
+print("city" in student)
+print("city" not in student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>True
+False
+True</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>12. Dictionary Length</h2>
+            <p>
+                <code>len()</code> function dictionary lo total key-value
+                pairs count chestundi.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python"
+}
+
+print(len(student))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>3</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Copy a Dictionary</h2>
+            <p>
+                <code>copy()</code> method dictionary yokka shallow copy
+                create chestundi.
+            </p>
+
+            <pre><code>original = {
+    "name": "Sai",
+    "age": 25
+}
+
+new_student = original.copy()
+new_student["age"] = 26
+
+print("Original:", original)
+print("Copy:", new_student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Original: {'name': 'Sai', 'age': 25}
+Copy: {'name': 'Sai', 'age': 26}</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>14. Nested Dictionaries</h2>
+            <p>
+                Oka dictionary lopala another dictionaries unte
+                nested dictionaries antaru.
+            </p>
+
+            <pre><code>students = {
+    "student1": {
+        "name": "Sai",
+        "age": 25
+    },
+    "student2": {
+        "name": "Ravi",
+        "age": 22
+    }
+}
+
+print(students["student1"]["name"])
+print(students["student2"]["age"])</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Sai
+22</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>15. Dictionary Comprehension</h2>
+            <p>
+                Dictionary comprehension use chesi short syntax lo
+                new dictionary create cheyochu.
+            </p>
+
+            <pre><code>numbers = [1, 2, 3, 4, 5]
+
+squares = {
+    number: number * number
+    for number in numbers
+}
+
+print(squares)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>16. Useful Dictionary Methods</h2>
+
+            <table>
+                <thead>
+                    <tr><th>Method</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>get()</td><td>Returns value for a key safely.</td></tr>
+                    <tr><td>keys()</td><td>Returns all keys.</td></tr>
+                    <tr><td>values()</td><td>Returns all values.</td></tr>
+                    <tr><td>items()</td><td>Returns key-value pairs.</td></tr>
+                    <tr><td>update()</td><td>Adds or updates items.</td></tr>
+                    <tr><td>pop()</td><td>Removes a specified key.</td></tr>
+                    <tr><td>popitem()</td><td>Removes the last inserted pair.</td></tr>
+                    <tr><td>clear()</td><td>Removes all items.</td></tr>
+                    <tr><td>copy()</td><td>Creates a shallow copy.</td></tr>
+                    <tr><td>setdefault()</td><td>Returns a value; inserts default if key is missing.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>17. setdefault() Method</h2>
+            <p>
+                <code>setdefault()</code> key already unte existing value
+                return chestundi. Key lekapothe new key with default value
+                add chestundi.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai"
+}
+
+student.setdefault("course", "Python")
+student.setdefault("name", "Ravi")
+
+print(student)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>{'name': 'Sai', 'course': 'Python'}</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>18. Practical Example: Student Details</h2>
+            <p>
+                Dictionary use chesi student information store chesi
+                access cheddam.
+            </p>
+
+            <pre><code>student = {
+    "name": "Sai",
+    "roll_number": 101,
+    "course": "Python",
+    "marks": 85
+}
+
+print("Student:", student["name"])
+print("Roll Number:", student["roll_number"])
+print("Course:", student["course"])
+print("Marks:", student["marks"])
+
+if student["marks"] >= 40:
+    print("Result: Pass")
+else:
+    print("Result: Fail")</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Student: Sai
+Roll Number: 101
+Course: Python
+Marks: 85
+Result: Pass</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>19. Practice: Python Dictionaries</h2>
+            <p>
+                Ippudu editor lo dictionary create chesi values access,
+                update, add and remove practice cheyyi.
+            </p>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span>Python Code Editor</span>
+                    <button id="runBtn">Run Code</button>
+                </div>
+
+                <textarea id="codeEditor" spellcheck="false"># Python Dictionaries Practice
+
+student = {
+    "name": "Sai",
+    "age": 25,
+    "course": "Python",
+    "marks": 85
+}
+
+print("Student name:", student["name"])
+print("Student age:", student.get("age"))
+
+# Add new item
+student["city"] = "Hyderabad"
+
+# Update value
+student["marks"] = 95
+
+print("Updated dictionary:", student)
+
+# Get all keys and values
+print("Keys:", list(student.keys()))
+print("Values:", list(student.values()))
+
+# Loop through dictionary
+for key, value in student.items():
+    print(key, ":", value)
+
+# Check key
+print("Course available:", "course" in student)
+
+# Remove item
+student.pop("age")
+print("After removal:", student)
+
+# Dictionary comprehension
+numbers = [1, 2, 3, 4]
+squares = {n: n * n for n in numbers}
+
+print("Squares:", squares)</textarea>
+
+                <h3>Output</h3>
+                <pre id="pythonOutput">Python output will appear here...</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>Creating Python Dictionaries</li>
+                <li>Key-value pairs and dictionary properties</li>
+                <li>Accessing dictionary values</li>
+                <li>Adding and updating items</li>
+                <li>Removing dictionary items</li>
+                <li>keys(), values() and items()</li>
+                <li>Looping through dictionaries</li>
+                <li>Nested dictionaries</li>
+                <li>Dictionary comprehension</li>
+                <li>Useful dictionary methods</li>
+            </ul>
+        </section>
+
+        <div class="lesson-nav">
+            <a href="sets.html">← Previous: Python Sets</a>
+            <a href="conditions.html">Next: If Else Conditions →</a>
+        </div>
+
+        <footer class="lesson-footer">
+            <p>© 2026 Incisive Programming. All Rights Reserved.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

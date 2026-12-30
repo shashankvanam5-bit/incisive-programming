@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Events - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html" class="active">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Events
+        </div>
+
+        <h1>JavaScript Events</h1>
+
+        <p>
+            JavaScript events are actions or occurrences that happen in
+            the browser. JavaScript can respond to these events and
+            execute code when users interact with a webpage.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What are JavaScript events?</li>
+                <li>Mouse events and keyboard events</li>
+                <li>Click and double-click events</li>
+                <li>Input and change events</li>
+                <li>Form submission events</li>
+                <li>Event listeners</li>
+                <li>Event object and event bubbling</li>
+                <li>Preventing default browser behavior</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What are JavaScript Events?</h2>
+
+            <p>
+                An event is something that happens in a webpage.
+                For example:
+            </p>
+
+            <ul class="learning-list">
+                <li>A user clicks a button.</li>
+                <li>A user types into an input field.</li>
+                <li>A user moves the mouse over an element.</li>
+                <li>A webpage finishes loading.</li>
+                <li>A user submits a form.</li>
+            </ul>
+
+            <p>
+                JavaScript event handling allows us to respond to these actions.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. Click Event</h2>
+
+            <p>
+                The click event occurs when a user clicks an element.
+            </p>
+
+            <pre><code>function showMessage() {
+    console.log("Button clicked!");
+}</code></pre>
+
+            <h3>Live Example</h3>
+
+            <div class="js-demo">
+                <button id="clickDemoBtn" type="button">Click Me</button>
+                <p id="clickDemoOutput">Click the button to see the message.</p>
+            </div>
+
+            <p>JavaScript:</p>
+
+            <pre><code>const button = document.getElementById("clickDemoBtn");
+
+button.addEventListener("click", function() {
+    document.getElementById("clickDemoOutput").textContent =
+        "You clicked the button!";
+});</code></pre>
+        </section>
+
+        <section>
+            <h2>3. Double Click Event</h2>
+
+            <p>
+                The dblclick event occurs when a user double-clicks an element.
+            </p>
+
+            <div class="js-demo">
+                <button id="doubleClickBtn" type="button">Double Click Me</button>
+                <p id="doubleClickOutput">Double-click the button.</p>
+            </div>
+
+            <pre><code>const button = document.getElementById("doubleClickBtn");
+
+button.addEventListener("dblclick", function() {
+    document.getElementById("doubleClickOutput").textContent =
+        "Double click detected!";
+});</code></pre>
+        </section>
+
+        <section>
+            <h2>4. Mouse Events</h2>
+
+            <p>
+                Mouse events occur when a user interacts with an element
+                using a mouse.
+            </p>
+
+            <ul class="learning-list">
+                <li><code>click</code> – Element is clicked.</li>
+                <li><code>dblclick</code> – Element is double-clicked.</li>
+                <li><code>mouseover</code> – Pointer enters an element.</li>
+                <li><code>mouseout</code> – Pointer leaves an element.</li>
+                <li><code>mousedown</code> – Mouse button is pressed.</li>
+                <li><code>mouseup</code> – Mouse button is released.</li>
+                <li><code>mousemove</code> – Pointer moves over an element.</li>
+            </ul>
+
+            <div class="js-demo">
+                <div id="mouseDemoBox"
+                     style="padding:35px;text-align:center;background:#dbeafe;border-radius:10px;cursor:pointer;">
+                    Move your mouse here
+                </div>
+                <p id="mouseDemoOutput">Waiting for mouse movement...</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Keyboard Events</h2>
+
+            <p>
+                Keyboard events occur when a user presses or releases
+                keys on the keyboard.
+            </p>
+
+            <ul class="learning-list">
+                <li><code>keydown</code> – A key is pressed.</li>
+                <li><code>keyup</code> – A key is released.</li>
+            </ul>
+
+            <div class="js-demo">
+                <label for="keyboardInput">Type something:</label>
+                <input type="text" id="keyboardInput" placeholder="Type here...">
+                <p id="keyboardOutput">Your keyboard activity will appear here.</p>
+            </div>
+
+            <pre><code>const input = document.getElementById("keyboardInput");
+
+input.addEventListener("keydown", function(event) {
+    console.log("Key pressed:", event.key);
+});</code></pre>
+        </section>
+
+        <section>
+            <h2>6. Input Event</h2>
+
+            <p>
+                The input event occurs whenever the value of an input
+                field changes due to user interaction.
+            </p>
+
+            <div class="js-demo">
+                <label for="liveInput">Enter your name:</label>
+                <input type="text" id="liveInput" placeholder="Your name">
+                <p id="liveInputOutput">Your name will appear here.</p>
+            </div>
+
+            <pre><code>const input = document.getElementById("liveInput");
+
+input.addEventListener("input", function() {
+    document.getElementById("liveInputOutput").textContent =
+        "Hello " + input.value;
+});</code></pre>
+        </section>
+
+        <section>
+            <h2>7. Change Event</h2>
+
+            <p>
+                The change event occurs when a form control's value is
+                committed by the user.
+            </p>
+
+            <div class="js-demo">
+                <label for="courseSelect">Select a course:</label>
+                <select id="courseSelect">
+                    <option value="">Choose a course</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Python">Python</option>
+                </select>
+                <p id="courseOutput">No course selected.</p>
+            </div>
+
+            <pre><code>const select = document.getElementById("courseSelect");
+
+select.addEventListener("change", function() {
+    console.log("Selected:", select.value);
+});</code></pre>
+        </section>
+
+        <section>
+            <h2>8. Submit Event</h2>
+
+            <p>
+                The submit event occurs when a user submits a form.
+            </p>
+
+            <div class="js-demo">
+                <form id="eventDemoForm">
+                    <label for="eventName">Name:</label>
+                    <input type="text" id="eventName" required
+                           placeholder="Enter your name">
+                    <button type="submit">Submit Form</button>
+                </form>
+                <p id="formEventOutput">Submit the form to see the result.</p>
+            </div>
+
+            <pre><code>form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    console.log("Form submitted!");
+});</code></pre>
+
+            <div class="js-note">
+                <strong>Important:</strong>
+                event.preventDefault() prevents the browser's default
+                form submission behavior. This example only demonstrates
+                frontend handling; it does not save data to a server.
+            </div>
+        </section>
+
+        <section>
+            <h2>9. addEventListener()</h2>
+
+            <p>
+                addEventListener() attaches an event handler to an element.
+                It is the recommended way to register event handlers in
+                most JavaScript applications.
+            </p>
+
+            <pre><code>element.addEventListener("event", function() {
+    // Code to execute
+});</code></pre>
+
+            <h3>Example</h3>
+
+            <pre><code>const button = document.getElementById("myButton");
+
+button.addEventListener("click", function() {
+    console.log("Event listener executed!");
+});</code></pre>
+
+            <p>Advantages:</p>
+
+            <ul class="learning-list">
+                <li>Can attach multiple listeners to one element.</li>
+                <li>Keeps JavaScript separate from HTML.</li>
+                <li>Supports event options such as once and capture.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>10. Event Object</h2>
+
+            <p>
+                When an event happens, JavaScript provides an event object
+                containing information about that event.
+            </p>
+
+            <pre><code>document.addEventListener("click", function(event) {
+    console.log("Event type:", event.type);
+    console.log("Target:", event.target);
+});</code></pre>
+
+            <p>Common event object properties:</p>
+
+            <ul class="learning-list">
+                <li><code>event.type</code> – Type of event.</li>
+                <li><code>event.target</code> – Element where the event originated.</li>
+                <li><code>event.currentTarget</code> – Element whose handler is running.</li>
+                <li><code>event.key</code> – Keyboard key involved in a keyboard event.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>11. Event Bubbling</h2>
+
+            <p>
+                Event bubbling means an event starts at the target element
+                and then travels up through its parent elements.
+            </p>
+
+            <pre><code>parent.addEventListener("click", function() {
+    console.log("Parent clicked");
+});
+
+child.addEventListener("click", function() {
+    console.log("Child clicked");
+});</code></pre>
+
+            <p>
+                If the child is clicked, the child handler runs first,
+                followed by the parent handler during bubbling.
+            </p>
+        </section>
+
+        <section>
+            <h2>12. Event Delegation</h2>
+
+            <p>
+                Event delegation uses one event listener on a parent element
+                to handle events from its child elements.
+            </p>
+
+            <pre><code>const list = document.getElementById("courseList");
+
+list.addEventListener("click", function(event) {
+    if (event.target.matches("li")) {
+        console.log("Selected:", event.target.textContent);
+    }
+});</code></pre>
+
+            <div class="js-demo">
+                <p>Click any course:</p>
+                <ul id="courseList">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+                <p id="delegationOutput">No course selected.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Prevent Default Behavior</h2>
+
+            <p>
+                preventDefault() stops the browser's default action
+                associated with an event.
+            </p>
+
+            <pre><code>const link = document.getElementById("demoLink");
+
+link.addEventListener("click", function(event) {
+    event.preventDefault();
+    console.log("Default navigation prevented.");
+});</code></pre>
+
+            <div class="js-demo">
+                <a href="https://example.com" id="demoLink">
+                    Click this demo link
+                </a>
+                <p id="preventOutput">The link navigation will be prevented.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>14. Removing an Event Listener</h2>
+
+            <p>
+                removeEventListener() removes a previously registered
+                event handler. You must use the same function reference
+                that was used to register it.
+            </p>
+
+            <pre><code>function showMessage() {
+    console.log("Button clicked");
+}
+
+button.addEventListener("click", showMessage);
+
+// Later, remove the listener:
+button.removeEventListener("click", showMessage);</code></pre>
+        </section>
+
+        <section>
+            <h2>15. Live JavaScript Editor</h2>
+
+            <p>
+                Try this example. Click the button in the preview to
+                trigger a JavaScript event.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">const button = document.getElementById("demoButton");
+const output = document.getElementById("demoOutput");
+
+button.addEventListener("click", function() {
+    output.textContent = "Great! You triggered a click event.";
+    console.log("Button clicked successfully!");
+});</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript event demo output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>16. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Create a button that displays a message when clicked.</li>
+                <li>Display a message when a user double-clicks an element.</li>
+                <li>Change a box's background when the mouse enters it.</li>
+                <li>Display the key pressed by the user.</li>
+                <li>Show live text while the user types in an input.</li>
+                <li>Create a dropdown and display the selected course.</li>
+                <li>Handle form submission using an event listener.</li>
+                <li>Create a list using event delegation.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>17. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Events represent actions or occurrences in a webpage.</li>
+                <li>Mouse and keyboard interactions generate events.</li>
+                <li>addEventListener() registers event handlers.</li>
+                <li>The event object provides event information.</li>
+                <li>Event bubbling moves from target to ancestors.</li>
+                <li>Event delegation handles child events through a parent.</li>
+                <li>preventDefault() stops default browser behavior.</li>
+                <li>removeEventListener() removes a registered handler.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="array-methods.html" class="prev-btn">← Previous Lesson</a>
+            <a href="dom.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const clickBtn = document.getElementById("clickDemoBtn");
+    clickBtn.addEventListener("click", function() {
+        document.getElementById("clickDemoOutput").textContent =
+            "You clicked the button!";
+    });
+
+    document.getElementById("doubleClickBtn")
+        .addEventListener("dblclick", function() {
+            document.getElementById("doubleClickOutput").textContent =
+                "Double click detected!";
+        });
+
+    const mouseBox = document.getElementById("mouseDemoBox");
+    const mouseOutput = document.getElementById("mouseDemoOutput");
+
+    mouseBox.addEventListener("mouseover", function() {
+        mouseOutput.textContent = "Mouse entered the box!";
+        mouseBox.style.background = "#bfdbfe";
+    });
+
+    mouseBox.addEventListener("mouseout", function() {
+        mouseOutput.textContent = "Mouse left the box!";
+        mouseBox.style.background = "#dbeafe";
+    });
+
+    const keyboardInput = document.getElementById("keyboardInput");
+
+    keyboardInput.addEventListener("keydown", function(event) {
+        document.getElementById("keyboardOutput").textContent =
+            "Key pressed: " + event.key;
+    });
+
+    const liveInput = document.getElementById("liveInput");
+
+    liveInput.addEventListener("input", function() {
+        document.getElementById("liveInputOutput").textContent =
+            liveInput.value ? "Hello " + liveInput.value : "Your name will appear here.";
+    });
+
+    document.getElementById("courseSelect")
+        .addEventListener("change", function(event) {
+            document.getElementById("courseOutput").textContent =
+                event.target.value
+                    ? "Selected course: " + event.target.value
+                    : "No course selected.";
+        });
+
+    document.getElementById("eventDemoForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+            const name = document.getElementById("eventName").value;
+            document.getElementById("formEventOutput").textContent =
+                "Form submitted successfully. Welcome " + name + "!";
+        });
+
+    document.getElementById("courseList")
+        .addEventListener("click", function(event) {
+            if (event.target.matches("li")) {
+                document.getElementById("delegationOutput").textContent =
+                    "Selected course: " + event.target.textContent;
+            }
+        });
+
+    document.getElementById("demoLink")
+        .addEventListener("click", function(event) {
+            event.preventDefault();
+            document.getElementById("preventOutput").textContent =
+                "Default navigation was prevented!";
+        });
+
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

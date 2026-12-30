@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Function Parameters - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html" class="active">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Function Parameters
+        </div>
+
+        <h1>JavaScript Function Parameters</h1>
+
+        <p>
+            Function parameters allow us to pass data into functions.
+            They make functions reusable with different input values.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>Parameters and arguments</li>
+                <li>Single and multiple parameters</li>
+                <li>Default parameters</li>
+                <li>Rest parameters</li>
+                <li>Arguments object</li>
+                <li>Passing arrays and objects</li>
+                <li>Callback parameters</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What are Parameters?</h2>
+
+            <p>
+                Parameters are variables listed inside the parentheses
+                of a function definition. They receive values when the
+                function is called.
+            </p>
+
+            <pre><code>function greet(name) {
+    console.log("Hello " + name);
+}
+
+greet("Ravi");</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Hello Ravi</div>
+
+            <div class="js-note">
+                <strong>Remember:</strong>
+                <ul>
+                    <li><strong>Parameter:</strong> Variable in the function definition.</li>
+                    <li><strong>Argument:</strong> Actual value passed during the function call.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Function with One Parameter</h2>
+
+            <pre><code>function welcome(name) {
+    console.log("Welcome to Incisive Programming, " + name);
+}
+
+welcome("Ravi");
+welcome("Priya");
+welcome("Arun");</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Welcome to Incisive Programming, Ravi<br>
+                Welcome to Incisive Programming, Priya<br>
+                Welcome to Incisive Programming, Arun
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Function with Multiple Parameters</h2>
+
+            <p>
+                A function can accept more than one parameter.
+                Arguments are assigned to parameters according to their order.
+            </p>
+
+            <pre><code>function add(a, b) {
+    console.log(a + b);
+}
+
+add(10, 20);
+add(50, 30);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                30<br>
+                80
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Parameters with Return Value</h2>
+
+            <p>
+                A function can receive parameters, perform a calculation,
+                and return the result.
+            </p>
+
+            <pre><code>function calculateTotal(price, quantity) {
+    let total = price * quantity;
+    return total;
+}
+
+let result = calculateTotal(500, 3);
+
+console.log("Total:", result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Total: 1500</div>
+        </section>
+
+        <section>
+            <h2>5. Default Parameters</h2>
+
+            <p>
+                Default parameters provide a value when an argument is
+                missing or undefined.
+            </p>
+
+            <pre><code>function greet(name = "Guest") {
+    console.log("Hello " + name);
+}
+
+greet("Ravi");
+greet();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Hello Ravi<br>
+                Hello Guest
+            </div>
+
+            <p>
+                If you pass a value, JavaScript uses that value.
+                If you omit the argument, it uses the default value.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. Rest Parameters</h2>
+
+            <p>
+                Rest parameters allow a function to accept any number
+                of arguments. They collect the remaining arguments
+                into an array.
+            </p>
+
+            <pre><code>function addNumbers(...numbers) {
+    let total = 0;
+
+    for (let number of numbers) {
+        total += number;
+    }
+
+    return total;
+}
+
+console.log(addNumbers(10, 20));
+console.log(addNumbers(10, 20, 30, 40));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                30<br>
+                100
+            </div>
+
+            <div class="js-note">
+                <strong>Important:</strong>
+                The rest parameter must be the last parameter in a
+                function definition.
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Arguments Object</h2>
+
+            <p>
+                In regular functions, the arguments object contains
+                the arguments passed to the function. It is not a
+                real array.
+            </p>
+
+            <pre><code>function showArguments() {
+    console.log(arguments[0]);
+    console.log(arguments[1]);
+    console.log(arguments.length);
+}
+
+showArguments("HTML", "CSS", "JavaScript");</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                HTML<br>
+                CSS<br>
+                3
+            </div>
+
+            <p>
+                Note: Arrow functions do not have their own arguments object.
+                Use rest parameters when working with variable arguments
+                in arrow functions.
+            </p>
+        </section>
+
+        <section>
+            <h2>8. Passing an Array as a Parameter</h2>
+
+            <p>
+                You can pass an array to a function and process its values.
+            </p>
+
+            <pre><code>function displaySubjects(subjects) {
+    for (let subject of subjects) {
+        console.log(subject);
+    }
+}
+
+let courses = ["HTML", "CSS", "JavaScript"];
+
+displaySubjects(courses);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                HTML<br>
+                CSS<br>
+                JavaScript
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Passing an Object as a Parameter</h2>
+
+            <p>
+                You can pass an object to a function and access its properties.
+            </p>
+
+            <pre><code>function displayStudent(student) {
+    console.log("Name:", student.name);
+    console.log("Age:", student.age);
+    console.log("Course:", student.course);
+}
+
+let student = {
+    name: "Ravi",
+    age: 22,
+    course: "JavaScript"
+};
+
+displayStudent(student);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Name: Ravi<br>
+                Age: 22<br>
+                Course: JavaScript
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Callback Function as a Parameter</h2>
+
+            <p>
+                A callback function is passed as an argument to another
+                function and can be executed inside it.
+            </p>
+
+            <pre><code>function processData(name, callback) {
+    console.log("Processing:", name);
+    callback();
+}
+
+function completed() {
+    console.log("Task completed!");
+}
+
+processData("JavaScript", completed);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Processing: JavaScript<br>
+                Task completed!
+            </div>
+        </section>
+
+        <section>
+            <h2>11. Arrow Function Parameters</h2>
+
+            <p>
+                Arrow functions support parameters just like regular functions.
+            </p>
+
+            <pre><code>const multiply = (a, b) => {
+    return a * b;
+};
+
+console.log(multiply(5, 4));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">20</div>
+
+            <h3>Single Parameter</h3>
+
+            <pre><code>const square = number => number * number;
+
+console.log(square(6));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">36</div>
+        </section>
+
+        <section>
+            <h2>12. Live JavaScript Editor</h2>
+
+            <p>
+                Change the function arguments and click Run Code to
+                test the examples.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+let total = calculateTotal(500, 3);
+
+console.log("Product Total:", total);
+
+function greet(name = "Guest") {
+    console.log("Welcome", name);
+}
+
+greet("Ravi");
+greet();</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Create a function that accepts your name and displays a greeting.</li>
+                <li>Create a function that accepts two numbers and returns their sum.</li>
+                <li>Create a function that calculates the total price and quantity.</li>
+                <li>Create a function with a default country parameter.</li>
+                <li>Use rest parameters to calculate the sum of multiple numbers.</li>
+                <li>Pass an array to a function and display every item.</li>
+                <li>Pass a student object to a function and display its properties.</li>
+                <li>Create a function that accepts and executes a callback.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>14. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Parameters are variables in a function definition.</li>
+                <li>Arguments are values passed during a function call.</li>
+                <li>A function can accept one or multiple parameters.</li>
+                <li>Default parameters provide fallback values.</li>
+                <li>Rest parameters collect remaining arguments into an array.</li>
+                <li>The arguments object is available in regular functions.</li>
+                <li>Functions can receive arrays, objects and callbacks.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="functions.html" class="prev-btn">← Previous Lesson</a>
+            <a href="objects.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

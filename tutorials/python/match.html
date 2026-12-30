@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Match Statement - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html" class="active">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Python Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Match Statement
+    </div>
+
+    <h1>Python Match Statement</h1>
+    <p>
+        Python match statement is used to compare a value against different
+        patterns and execute the matching block of code.
+    </p>
+
+    <div class="js-note">
+        <strong>Note:</strong> The match statement was introduced in Python 3.10.
+        It is similar to switch statements in other programming languages.
+    </div>
+
+    <h2>1. What is a Match Statement?</h2>
+    <p>
+        A match statement checks a value against multiple case patterns.
+        When a matching case is found, its corresponding code executes.
+    </p>
+
+    <h2>2. Match Statement Syntax</h2>
+
+    <pre class="code-block"><code>match expression:
+    case value1:
+        # Code to execute
+    case value2:
+        # Code to execute
+    case _:
+        # Default code</code></pre>
+
+    <ul class="learning-list">
+        <li><strong>match:</strong> Starts the matching operation.</li>
+        <li><strong>case:</strong> Defines a pattern to compare.</li>
+        <li><strong>_:</strong> Wildcard pattern used as a default case.</li>
+    </ul>
+
+    <h2>3. Basic Match Example</h2>
+    <p>Let's check a day number and display the corresponding day.</p>
+
+    <div class="js-demo">
+        <pre><code>day = 2
+
+match day:
+    case 1:
+        print("Monday")
+    case 2:
+        print("Tuesday")
+    case 3:
+        print("Wednesday")
+    case _:
+        print("Invalid day")</code></pre>
+        <strong>Output:</strong>
+        <p>Tuesday</p>
+    </div>
+
+    <h2>4. Default Case</h2>
+    <p>
+        The underscore (<code>_</code>) is a wildcard pattern. It matches
+        any value that was not matched by the previous cases.
+    </p>
+
+    <pre class="code-block"><code>color = "purple"
+
+match color:
+    case "red":
+        print("Red color")
+    case "blue":
+        print("Blue color")
+    case _:
+        print("Other color")</code></pre>
+
+    <p><strong>Output:</strong> Other color</p>
+
+    <h2>5. Multiple Values in One Case</h2>
+    <p>
+        Use the pipe operator (<code>|</code>) to match multiple alternative
+        values in a single case.
+    </p>
+
+    <pre class="code-block"><code>day = 6
+
+match day:
+    case 1 | 2 | 3 | 4 | 5:
+        print("Weekday")
+    case 6 | 7:
+        print("Weekend")
+    case _:
+        print("Invalid day")</code></pre>
+
+    <p><strong>Output:</strong> Weekend</p>
+
+    <h2>6. Match with If Condition (Guard)</h2>
+    <p>
+        You can add an if condition to a case. This is called a guard.
+        The case matches only when its pattern matches and the guard is true.
+    </p>
+
+    <pre class="code-block"><code>age = 22
+
+match age:
+    case x if x >= 18:
+        print("You are eligible to vote")
+    case _:
+        print("You are not eligible to vote")</code></pre>
+
+    <p><strong>Output:</strong> You are eligible to vote</p>
+
+    <h2>7. Match Statement vs If Else</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Match Statement</th>
+                <th>If Else</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Uses match and case keywords.</td>
+                <td>Uses if, elif and else.</td>
+            </tr>
+            <tr>
+                <td>Useful for matching multiple patterns.</td>
+                <td>Useful for checking conditions.</td>
+            </tr>
+            <tr>
+                <td>Supports structured pattern matching.</td>
+                <td>Supports general Boolean conditions.</td>
+            </tr>
+            <tr>
+                <td>Does not need break statements.</td>
+                <td>Does not need break statements.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>8. Try It Yourself</h2>
+    <p>
+        Change the value of <code>number</code> and run the program.
+        Try values from 1 to 4 and observe the output.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">number = 3
+
+match number:
+    case 1:
+        print("One")
+    case 2:
+        print("Two")
+    case 3:
+        print("Three")
+    case 4:
+        print("Four")
+    case _:
+        print("Unknown number")</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>9. Important Points to Remember</h2>
+    <ul class="learning-list">
+        <li>Match statements require Python 3.10 or later.</li>
+        <li>Use case to define matching patterns.</li>
+        <li>The first matching case is executed.</li>
+        <li>Use <code>_</code> as a wildcard default case.</li>
+        <li>Use <code>|</code> to match alternative values.</li>
+        <li>Match statements do not require break statements.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="conditions.html">← Previous: If Else Conditions</a>
+        <a href="while-loop.html">Next: While Loop →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

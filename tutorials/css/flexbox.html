@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html" class="active">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / CSS Flexbox
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 21: CSS Flexbox</h1>
+
+            <p>
+                CSS Flexbox (Flexible Box Layout) is a one-dimensional
+                layout system used to arrange elements in rows or columns.
+                It makes alignment, spacing and responsive layouts easier.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand Flexbox and flex containers.</li>
+                    <li>Learn flex-direction and flex-wrap.</li>
+                    <li>Understand justify-content and align-items.</li>
+                    <li>Learn gap, order and flex properties.</li>
+                    <li>Build practical responsive layouts.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is Flexbox?</h2>
+
+            <p>
+                Flexbox helps arrange elements along a main axis
+                and a cross axis. To use Flexbox, set display to flex
+                on the parent element.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+}</code></pre>
+
+            <p>
+                The parent becomes a flex container, and its direct
+                children become flex items.
+            </p>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:flex;gap:10px;">
+                    <div style="background:#bfdbfe;padding:20px;flex:1;text-align:center;">Item 1</div>
+                    <div style="background:#bbf7d0;padding:20px;flex:1;text-align:center;">Item 2</div>
+                    <div style="background:#fde68a;padding:20px;flex:1;text-align:center;">Item 3</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Flex Direction</h2>
+
+            <p>
+                The flex-direction property defines the direction
+                in which flex items are placed.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    flex-direction: row;
+}</code></pre>
+
+            <h3>Available Values</h3>
+            <ul>
+                <li><code>row</code> - Items are arranged horizontally.</li>
+                <li><code>row-reverse</code> - Items are arranged in reverse horizontal order.</li>
+                <li><code>column</code> - Items are arranged vertically.</li>
+                <li><code>column-reverse</code> - Items are arranged in reverse vertical order.</li>
+            </ul>
+
+            <div class="demo-box">
+                <h3>Row Example</h3>
+                <div style="display:flex;flex-direction:row;gap:8px;">
+                    <div style="background:#bfdbfe;padding:15px;">1</div>
+                    <div style="background:#bbf7d0;padding:15px;">2</div>
+                    <div style="background:#fde68a;padding:15px;">3</div>
+                </div>
+
+                <h3>Column Example</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;max-width:120px;">
+                    <div style="background:#bfdbfe;padding:15px;">1</div>
+                    <div style="background:#bbf7d0;padding:15px;">2</div>
+                    <div style="background:#fde68a;padding:15px;">3</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Justify Content</h2>
+
+            <p>
+                The justify-content property aligns flex items along
+                the main axis.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    justify-content: center;
+}</code></pre>
+
+            <h3>Common Values</h3>
+            <ul>
+                <li><code>flex-start</code></li>
+                <li><code>flex-end</code></li>
+                <li><code>center</code></li>
+                <li><code>space-between</code></li>
+                <li><code>space-around</code></li>
+                <li><code>space-evenly</code></li>
+            </ul>
+
+            <div class="demo-box">
+                <h3>Space Between Example</h3>
+                <div style="display:flex;justify-content:space-between;background:#f1f5f9;padding:10px;">
+                    <div style="background:#bfdbfe;padding:15px;">Item 1</div>
+                    <div style="background:#bbf7d0;padding:15px;">Item 2</div>
+                    <div style="background:#fde68a;padding:15px;">Item 3</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Align Items</h2>
+
+            <p>
+                The align-items property aligns flex items along
+                the cross axis.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    height: 180px;
+    align-items: center;
+}</code></pre>
+
+            <h3>Common Values</h3>
+            <ul>
+                <li><code>stretch</code></li>
+                <li><code>flex-start</code></li>
+                <li><code>flex-end</code></li>
+                <li><code>center</code></li>
+                <li><code>baseline</code></li>
+            </ul>
+
+            <div class="demo-box">
+                <h3>Center Alignment Example</h3>
+                <div style="display:flex;align-items:center;height:150px;gap:10px;background:#f1f5f9;padding:10px;">
+                    <div style="background:#bfdbfe;padding:15px;">Item 1</div>
+                    <div style="background:#bbf7d0;padding:30px;">Item 2</div>
+                    <div style="background:#fde68a;padding:20px;">Item 3</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Flex Wrap</h2>
+
+            <p>
+                By default, flex items try to stay on one line.
+                The flex-wrap property controls whether items can
+                move onto additional lines.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}</code></pre>
+
+            <h3>Values</h3>
+            <ul>
+                <li><code>nowrap</code> - All items stay on one line.</li>
+                <li><code>wrap</code> - Items move onto new lines when needed.</li>
+                <li><code>wrap-reverse</code> - Wrapped lines appear in reverse cross-axis order.</li>
+            </ul>
+
+            <div class="demo-box">
+                <h3>Wrap Example</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <div style="background:#bfdbfe;padding:20px;width:100px;">Item 1</div>
+                    <div style="background:#bbf7d0;padding:20px;width:100px;">Item 2</div>
+                    <div style="background:#fde68a;padding:20px;width:100px;">Item 3</div>
+                    <div style="background:#ddd6fe;padding:20px;width:100px;">Item 4</div>
+                    <div style="background:#fecdd3;padding:20px;width:100px;">Item 5</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Align Content</h2>
+
+            <p>
+                The align-content property controls the spacing and
+                alignment of multiple flex lines along the cross axis.
+                It works when items wrap onto multiple lines and
+                there is extra cross-axis space.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    height: 300px;
+}</code></pre>
+
+            <p>Common values include:</p>
+            <ul>
+                <li>flex-start</li>
+                <li>flex-end</li>
+                <li>center</li>
+                <li>space-between</li>
+                <li>space-around</li>
+                <li>stretch</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Gap Property</h2>
+
+            <p>
+                The gap property creates space between flex items
+                without adding margins to individual items.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    gap: 20px;
+}</code></pre>
+
+            <p>You can also use row-gap and column-gap separately.</p>
+
+            <pre><code>.container {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 20px;
+    column-gap: 30px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Flex Item: Order</h2>
+
+            <p>
+                The order property changes the visual order of flex items.
+                The default order value is 0. Lower values appear earlier.
+            </p>
+
+            <pre><code>.item-one {
+    order: 2;
+}
+
+.item-two {
+    order: 1;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:flex;gap:10px;">
+                    <div style="order:2;background:#bfdbfe;padding:20px;">HTML (order 2)</div>
+                    <div style="order:1;background:#bbf7d0;padding:20px;">CSS (order 1)</div>
+                    <div style="order:3;background:#fde68a;padding:20px;">JS (order 3)</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Flex Grow, Shrink and Basis</h2>
+
+            <h3>Flex Grow</h3>
+            <p>Controls how an item grows to use available free space.</p>
+            <pre><code>.item {
+    flex-grow: 1;
+}</code></pre>
+
+            <h3>Flex Shrink</h3>
+            <p>Controls how much an item shrinks when space is limited.</p>
+            <pre><code>.item {
+    flex-shrink: 1;
+}</code></pre>
+
+            <h3>Flex Basis</h3>
+            <p>Sets the initial main size of a flex item.</p>
+            <pre><code>.item {
+    flex-basis: 200px;
+}</code></pre>
+
+            <h3>Flex Shorthand</h3>
+            <pre><code>.item {
+    flex: 1 1 200px;
+}</code></pre>
+
+            <div class="info-box">
+                <strong>Remember:</strong>
+                <code>flex: 1 1 200px</code> means grow = 1,
+                shrink = 1 and basis = 200px.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Align Self</h2>
+
+            <p>
+                The align-self property allows an individual flex item
+                to override the container's align-items setting.
+            </p>
+
+            <pre><code>.item {
+    align-self: flex-end;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:flex;align-items:center;height:130px;background:#f1f5f9;gap:10px;padding:10px;">
+                    <div style="background:#bfdbfe;padding:15px;">Normal</div>
+                    <div style="background:#bbf7d0;padding:15px;align-self:flex-start;">Start</div>
+                    <div style="background:#fde68a;padding:15px;align-self:flex-end;">End</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Center an Element Using Flexbox</h2>
+
+            <p>
+                One common Flexbox use case is centering an element
+                horizontally and vertically.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:flex;justify-content:center;align-items:center;min-height:180px;background:#e2e8f0;">
+                    <div style="background:#2563eb;color:white;padding:25px;border-radius:8px;">
+                        Centered Element
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Practical Example: Responsive Cards</h2>
+
+            <p>
+                Flexbox can be used to create responsive card layouts.
+            </p>
+
+            <pre><code>.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    flex: 1 1 200px;
+    padding: 20px;
+    border: 1px solid #ddd;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Course Cards</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                    <div style="flex:1 1 140px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:18px;">
+                        <h3>HTML</h3>
+                        <p>Learn webpage structure.</p>
+                    </div>
+                    <div style="flex:1 1 140px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:18px;">
+                        <h3>CSS</h3>
+                        <p>Design beautiful websites.</p>
+                    </div>
+                    <div style="flex:1 1 140px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:18px;">
+                        <h3>JavaScript</h3>
+                        <p>Add interactivity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Flexbox Properties Reference</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Property</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>display</td>
+                        <td>Creates a flex container.</td>
+                    </tr>
+                    <tr>
+                        <td>flex-direction</td>
+                        <td>Sets the main axis direction.</td>
+                    </tr>
+                    <tr>
+                        <td>justify-content</td>
+                        <td>Aligns items on the main axis.</td>
+                    </tr>
+                    <tr>
+                        <td>align-items</td>
+                        <td>Aligns items on the cross axis.</td>
+                    </tr>
+                    <tr>
+                        <td>flex-wrap</td>
+                        <td>Controls wrapping onto multiple lines.</td>
+                    </tr>
+                    <tr>
+                        <td>align-content</td>
+                        <td>Aligns multiple flex lines.</td>
+                    </tr>
+                    <tr>
+                        <td>gap</td>
+                        <td>Sets spacing between items.</td>
+                    </tr>
+                    <tr>
+                        <td>order</td>
+                        <td>Changes visual item order.</td>
+                    </tr>
+                    <tr>
+                        <td>flex-grow</td>
+                        <td>Controls item growth.</td>
+                    </tr>
+                    <tr>
+                        <td>flex-shrink</td>
+                        <td>Controls item shrinking.</td>
+                    </tr>
+                    <tr>
+                        <td>flex-basis</td>
+                        <td>Sets initial main size.</td>
+                    </tr>
+                    <tr>
+                        <td>align-self</td>
+                        <td>Overrides individual item alignment.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. Live CSS Flexbox Editor</h2>
+
+            <p>
+                Change the Flexbox properties and click Run Code
+                to see how the items are arranged.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 180px;
+    background: #f1f5f9;
+    padding: 15px;
+}
+
+.item {
+    flex: 1 1 100px;
+    background: #2563eb;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Flexbox Demo</h2>
+
+<div class="container">
+    <div class="item">HTML</div>
+    <div class="item">CSS</div>
+    <div class="item">JavaScript</div>
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS Flexbox live preview"></iframe>
+
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>15. What You Learned</h2>
+
+            <ul>
+                <li>Flexbox layout fundamentals.</li>
+                <li>Flex direction and wrapping.</li>
+                <li>Justify content and align items.</li>
+                <li>Align content and gap.</li>
+                <li>Order and individual item alignment.</li>
+                <li>Flex grow, shrink and basis.</li>
+                <li>Responsive layouts using Flexbox.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="overflow.html" class="prev-btn">← Previous Lesson</a>
+            <a href="grid.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

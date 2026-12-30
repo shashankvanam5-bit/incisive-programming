@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Elements - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <a href="../../index.html" class="home-link">Home</a>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html" class="active">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">Home / HTML Tutorial / HTML Elements</div>
+
+        <h1>HTML Elements</h1>
+        <p class="subtitle">Understand HTML elements, tags, and how they structure a webpage.</p>
+
+        <div class="lesson-nav">
+            <span>Lesson 10</span>
+            <span>Beginner Level</span>
+        </div>
+
+        <section>
+            <h2>What is an HTML Element?</h2>
+            <p>An HTML element usually consists of an opening tag, content, and a closing tag.</p>
+
+            <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>
+
+            <div class="example-card">
+                <p><strong>Opening tag:</strong> <code>&lt;p&gt;</code></p>
+                <p><strong>Content:</strong> This is a paragraph.</p>
+                <p><strong>Closing tag:</strong> <code>&lt;/p&gt;</code></p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Nested HTML Elements</h2>
+            <p>HTML elements can contain other HTML elements. These are called nested elements.</p>
+
+            <pre><code>&lt;html&gt;
+    &lt;body&gt;
+        &lt;h1&gt;My Website&lt;/h1&gt;
+        &lt;p&gt;Welcome to HTML.&lt;/p&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h3>Explanation</h3>
+            <ul class="learning-list">
+                <li>The HTML element contains the body element.</li>
+                <li>The body element contains the heading and paragraph.</li>
+                <li>The heading and paragraph are children of the body element.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Empty HTML Elements</h2>
+            <p>Some HTML elements do not have content or closing tags. They are called empty elements.</p>
+
+            <pre><code>&lt;br&gt;
+&lt;hr&gt;
+&lt;img src="photo.jpg" alt="Sample photo"&gt;</code></pre>
+
+            <div class="note-box">
+                **Remember:** Void elements such as `br`, `hr`, and `img` do not require closing tags.
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Tags vs HTML Elements</h2>
+
+            <div class="example-card">
+                <p><strong>HTML Tag:</strong> The markup inside angle brackets, such as <code>&lt;p&gt;</code>.</p>
+                <p><strong>HTML Element:</strong> The complete element, including tags and content, such as <code>&lt;p&gt;Hello&lt;/p&gt;</code>.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Elements Example</h2>
+
+            <pre><code>&lt;h1&gt;Learning HTML&lt;/h1&gt;
+&lt;p&gt;HTML is easy to learn.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Keep practicing!&lt;/p&gt;</code></pre>
+
+            <h3>Output</h3>
+            <div class="output-box">
+                <h1>Learning HTML</h1>
+                <p>HTML is easy to learn.</p>
+                <hr>
+                <p>Keep practicing!</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Important Points</h2>
+            <ul class="learning-list">
+                <li>Most HTML elements have opening and closing tags.</li>
+                <li>HTML elements can contain other elements.</li>
+                <li>Some elements are empty or void elements.</li>
+                <li>HTML documents are built using nested elements.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="lists.html" class="previous-btn">← Previous Lesson</a>
+            <a href="attributes.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

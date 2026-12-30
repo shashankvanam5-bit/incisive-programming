@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Booleans - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Python Tutorial</h2>
+        <a href="index.html">01. Introduction to Python</a>
+        <a href="installation.html">02. Python Installation</a>
+        <a href="syntax.html">03. Python Syntax</a>
+        <a href="comments.html">04. Python Comments</a>
+        <a href="variables.html">05. Python Variables</a>
+        <a href="data-types.html">06. Python Data Types</a>
+        <a href="numbers.html">07. Python Numbers</a>
+        <a href="casting.html">08. Python Casting</a>
+        <a href="strings.html">09. Python Strings</a>
+        <a href="booleans.html" class="active">10. Python Booleans</a>
+        <a href="operators.html">11. Python Operators</a>
+        <a href="lists.html">12. Python Lists</a>
+        <a href="tuples.html">13. Python Tuples</a>
+        <a href="sets.html">14. Python Sets</a>
+        <a href="dictionaries.html">15. Python Dictionaries</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="match.html">17. Match Statement</a>
+        <a href="while-loop.html">18. While Loop</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="functions.html">20. Python Functions</a>
+        <a href="arguments.html">21. Function Arguments</a>
+        <a href="lambda.html">22. Lambda Functions</a>
+        <a href="arrays.html">23. Python Arrays</a>
+        <a href="classes.html">24. Classes and Objects</a>
+        <a href="inheritance.html">25. Python Inheritance</a>
+        <a href="iterators.html">26. Python Iterators</a>
+        <a href="modules.html">27. Python Modules</a>
+        <a href="dates.html">28. Python Dates</a>
+        <a href="file-handling.html">29. Python File Handling</a>
+        <a href="exceptions.html">30. Python Exceptions</a>
+    </aside>
+
+    <main class="content">
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">Python</a> /
+            Python Booleans
+        </div>
+
+        <h1>Python Booleans</h1>
+        <p>
+            Python Boolean data type only two values represent chestundi:
+            <code>True</code> and <code>False</code>.
+            Conditions, comparisons and decision-making lo Booleans
+            chala important.
+        </p>
+
+        <section>
+            <h2>1. What is a Boolean?</h2>
+            <p>
+                Boolean ante logical data type. Oka statement correct ayithe
+                True, incorrect ayithe False return avuthundi.
+            </p>
+
+            <pre><code>is_active = True
+is_logged_in = False
+
+print(is_active)
+print(is_logged_in)
+
+print(type(is_active))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>True
+False
+&lt;class 'bool'&gt;</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Boolean Values</h2>
+            <p>
+                Python lo Boolean values first letter capital tho
+                write cheyyali.
+            </p>
+
+            <pre><code>answer = True
+result = False
+
+print(answer)
+print(result)</code></pre>
+
+            <div class="js-note">
+                <strong>Important:</strong> Python lo <code>True</code>
+                and <code>False</code> correct. <code>true</code> and
+                <code>false</code> lowercase forms Boolean literals kaavu.
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Boolean from Comparisons</h2>
+            <p>
+                Comparison expressions result ga True or False return chestayi.
+            </p>
+
+            <pre><code>print(10 > 5)
+print(10 < 5)
+print(10 == 10)
+print(10 != 5)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>True
+False
+True
+True</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Using bool() Function</h2>
+            <p>
+                <code>bool()</code> function oka value ni Boolean ga
+                convert chestundi.
+            </p>
+
+            <pre><code>print(bool(1))
+print(bool(0))
+print(bool("Hello"))
+print(bool(""))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>True
+False
+True
+False</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Truthy and Falsy Values</h2>
+            <p>
+                Python lo konni values Boolean context lo False ga
+                evaluate avuthayi. Veetini falsy values antaru.
+                Migatha normal non-empty values generally truthy.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Value</th>
+                        <th>Boolean Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>0</td><td>False</td></tr>
+                    <tr><td>0.0</td><td>False</td></tr>
+                    <tr><td>""</td><td>False</td></tr>
+                    <tr><td>[]</td><td>False</td></tr>
+                    <tr><td>{}</td><td>False</td></tr>
+                    <tr><td>None</td><td>False</td></tr>
+                    <tr><td>1</td><td>True</td></tr>
+                    <tr><td>"Python"</td><td>True</td></tr>
+                    <tr><td>[1, 2]</td><td>True</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>print(bool(0))
+print(bool(""))
+print(bool([]))
+print(bool(None))
+
+print(bool(100))
+print(bool("Python"))
+print(bool([1, 2, 3]))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>False
+False
+False
+False
+True
+True
+True</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Boolean with Variables</h2>
+            <p>
+                Variables ni compare chesi Boolean result ni another
+                variable lo store cheyochu.
+            </p>
+
+            <pre><code>age = 22
+
+is_adult = age >= 18
+
+print(is_adult)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>True</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Boolean with and, or, not</h2>
+            <p>
+                Logical operators Boolean expressions ni combine
+                cheyadaniki use avuthayi.
+            </p>
+
+            <pre><code>age = 25
+has_id = True
+
+print(age >= 18 and has_id)
+print(age < 18 or has_id)
+print(not has_id)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>True
+True
+False</pre>
+            </div>
+
+            <div class="js-note">
+                <strong>Note:</strong> and, or, not gurinchi detailed
+                explanation Python Operators lesson lo nerchukundam.
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Boolean in If Conditions</h2>
+            <p>
+                Boolean values ni if statements lo use chesi
+                decisions teesukovachu.
+            </p>
+
+            <pre><code>is_logged_in = True
+
+if is_logged_in:
+    print("Welcome back!")
+else:
+    print("Please login")</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Welcome back!</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Checking Empty Values</h2>
+            <p>
+                List or string empty ga undho ledho Boolean context
+                lo check cheyochu.
+            </p>
+
+            <pre><code>username = "Sai"
+password = ""
+
+if username and password:
+    print("Login details available")
+else:
+    print("Please enter username and password")</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Please enter username and password</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Boolean Practice</h2>
+            <p>
+                Ippudu editor lo Boolean expressions run chesi
+                outputs observe cheyyi.
+            </p>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span>Python Code Editor</span>
+                    <button id="runBtn">Run Code</button>
+                </div>
+
+                <textarea id="codeEditor" spellcheck="false"># Python Boolean Practice
+
+is_active = True
+is_blocked = False
+
+print("Active:", is_active)
+print("Blocked:", is_blocked)
+
+age = 22
+
+print("Adult:", age >= 18)
+print("Minor:", age < 18)
+
+print("Boolean of zero:", bool(0))
+print("Boolean of text:", bool("Python"))
+print("Boolean of empty text:", bool(""))
+
+has_account = True
+has_password = True
+
+if has_account and has_password:
+    print("Login successful")
+else:
+    print("Login details missing")
+
+print("Not active:", not is_active)</textarea>
+
+                <h3>Output</h3>
+                <pre id="pythonOutput">Python output will appear here...</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>What is Boolean data type?</li>
+                <li>True and False values</li>
+                <li>Boolean comparison results</li>
+                <li>Using bool() function</li>
+                <li>Truthy and falsy values</li>
+                <li>Boolean variables</li>
+                <li>Boolean expressions in conditions</li>
+                <li>Checking empty values</li>
+            </ul>
+        </section>
+
+        <div class="lesson-nav">
+            <a href="strings.html">← Previous: Python Strings</a>
+            <a href="operators.html">Next: Python Operators →</a>
+        </div>
+
+        <footer class="lesson-footer">
+            <p>© 2026 Incisive Programming. All Rights Reserved.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

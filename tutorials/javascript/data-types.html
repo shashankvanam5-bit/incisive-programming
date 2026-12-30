@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Data Types - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html" class="active">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Data Types
+    </div>
+
+    <h1>JavaScript Data Types</h1>
+
+    <p>
+        Data types define what kind of value a variable can store.
+        JavaScript has primitive and non-primitive data types.
+    </p>
+
+    <section>
+        <h2>1. Types of JavaScript Data Types</h2>
+
+        <p>JavaScript data types are broadly divided into two categories:</p>
+
+        <ul class="learning-list">
+            <li><strong>Primitive:</strong> String, Number, BigInt, Boolean, Undefined, Null and Symbol.</li>
+            <li><strong>Non-Primitive:</strong> Objects, Arrays and Functions.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. String Data Type</h2>
+
+        <p>
+            A string represents text. Strings are written inside single quotes,
+            double quotes or backticks.
+        </p>
+
+        <pre><code>let firstName = "Ravi";
+let city = 'Hyderabad';
+let message = `Welcome to JavaScript`;
+
+console.log(firstName);
+console.log(city);
+console.log(message);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Ravi
+Hyderabad
+Welcome to JavaScript</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Number Data Type</h2>
+
+        <p>
+            The Number type represents both integer and floating-point numbers.
+        </p>
+
+        <pre><code>let age = 25;
+let price = 99.50;
+
+console.log(age);
+console.log(price);
+
+console.log(typeof age);
+console.log(typeof price);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>25
+99.5
+number
+number</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Boolean Data Type</h2>
+
+        <p>
+            Boolean values represent either true or false.
+        </p>
+
+        <pre><code>let isLoggedIn = true;
+let isAdmin = false;
+
+console.log(isLoggedIn);
+console.log(isAdmin);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true
+false</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Undefined Data Type</h2>
+
+        <p>
+            A variable that is declared but not assigned a value
+            has the value undefined.
+        </p>
+
+        <pre><code>let phoneNumber;
+
+console.log(phoneNumber);
+console.log(typeof phoneNumber);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>undefined
+undefined</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Null Data Type</h2>
+
+        <p>
+            Null represents an intentional absence of a value.
+        </p>
+
+        <pre><code>let selectedProduct = null;
+
+console.log(selectedProduct);
+console.log(typeof selectedProduct);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>null
+object</code></pre>
+
+        <div class="js-note">
+            <strong>Important:</strong> typeof null returns "object".
+            This is a historical JavaScript behavior, not an indication
+            that null is an object.
+        </div>
+    </section>
+
+    <section>
+        <h2>7. BigInt Data Type</h2>
+
+        <p>
+            BigInt is used to represent integers larger than the safe
+            integer range of the Number type.
+        </p>
+
+        <pre><code>let largeNumber = 12345678901234567890n;
+
+console.log(largeNumber);
+console.log(typeof largeNumber);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>12345678901234567890n
+bigint</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Symbol Data Type</h2>
+
+        <p>
+            Symbol creates a unique value. Symbols are often used
+            as unique object property keys.
+        </p>
+
+        <pre><code>let id1 = Symbol("id");
+let id2 = Symbol("id");
+
+console.log(id1 === id2);
+console.log(typeof id1);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>false
+symbol</code></pre>
+    </section>
+
+    <section>
+        <h2>9. Object Data Type</h2>
+
+        <p>
+            Objects store data as key-value pairs.
+        </p>
+
+        <pre><code>let student = {
+    name: "Ravi",
+    age: 22,
+    city: "Hyderabad"
+};
+
+console.log(student.name);
+console.log(student.age);
+console.log(student.city);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Ravi
+22
+Hyderabad</code></pre>
+    </section>
+
+    <section>
+        <h2>10. Array Data Type</h2>
+
+        <p>
+            Arrays store multiple values in an ordered collection.
+        </p>
+
+        <pre><code>let courses = ["HTML", "CSS", "JavaScript"];
+
+console.log(courses[0]);
+console.log(courses[1]);
+console.log(courses[2]);
+
+console.log(typeof courses);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>HTML
+CSS
+JavaScript
+object</code></pre>
+    </section>
+
+    <section>
+        <h2>11. Checking Data Types with typeof</h2>
+
+        <p>
+            The typeof operator helps identify the type of a value.
+        </p>
+
+        <pre><code>console.log(typeof "Hello");
+console.log(typeof 100);
+console.log(typeof true);
+console.log(typeof undefined);
+console.log(typeof 123n);
+console.log(typeof Symbol("id"));
+console.log(typeof { name: "Ravi" });
+console.log(typeof [10, 20, 30]);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>string
+number
+boolean
+undefined
+bigint
+symbol
+object
+object</code></pre>
+    </section>
+
+    <section>
+        <h2>12. Try It Yourself</h2>
+
+        <p>Run this code and observe the data types.</p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let name = "Vaishnavi";
+let age = 25;
+let salary = 55000.50;
+let isDeveloper = true;
+let city;
+let address = null;
+let skills = ["HTML", "CSS", "JavaScript"];
+
+console.log("Name:", typeof name);
+console.log("Age:", typeof age);
+console.log("Salary:", typeof salary);
+console.log("Developer:", typeof isDeveloper);
+console.log("City:", typeof city);
+console.log("Address:", typeof address);
+console.log("Skills:", typeof skills);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>13. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>Data types define the kind of value stored.</li>
+            <li>String stores text.</li>
+            <li>Number stores numeric values.</li>
+            <li>Boolean stores true or false.</li>
+            <li>Undefined means a value has not been assigned.</li>
+            <li>Null represents an intentional absence of value.</li>
+            <li>Objects and arrays store structured data.</li>
+            <li>Use typeof to check a value's type.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="let-const-var.html" class="prev-btn">← Previous Lesson</a>
+        <a href="operators.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

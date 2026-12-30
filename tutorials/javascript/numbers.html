@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Numbers - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html" class="active">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Numbers
+    </div>
+
+    <h1>JavaScript Numbers</h1>
+
+    <p>
+        JavaScript uses the Number data type to represent both
+        integers and decimal numbers. Numbers are commonly used
+        for calculations, prices, marks, measurements and more.
+    </p>
+
+    <section>
+        <h2>1. Integer Numbers</h2>
+
+        <p>Integers are whole numbers without decimal points.</p>
+
+        <pre><code>let age = 25;
+let marks = 95;
+let quantity = 10;
+
+console.log(age);
+console.log(marks);
+console.log(quantity);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>25
+95
+10</code></pre>
+    </section>
+
+    <section>
+        <h2>2. Floating-Point Numbers</h2>
+
+        <p>
+            Floating-point numbers contain decimal values.
+        </p>
+
+        <pre><code>let price = 99.99;
+let percentage = 85.5;
+let temperature = 36.6;
+
+console.log(price);
+console.log(percentage);
+console.log(temperature);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>99.99
+85.5
+36.6</code></pre>
+    </section>
+
+    <section>
+        <h2>3. JavaScript Number Precision</h2>
+
+        <p>
+            JavaScript uses IEEE 754 double-precision floating-point
+            numbers. Some decimal calculations may produce small
+            precision differences.
+        </p>
+
+        <pre><code>let result = 0.1 + 0.2;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>0.30000000000000004</code></pre>
+
+        <div class="js-note">
+            <strong>Tip:</strong> For many currency calculations,
+            store amounts as integer minor units (such as paise or cents)
+            to avoid common floating-point rounding issues.
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Number() Conversion</h2>
+
+        <p>
+            Number() converts a value into a number when possible.
+        </p>
+
+        <pre><code>let a = Number("100");
+let b = Number("25.5");
+let c = Number("Hello");
+
+console.log(a);
+console.log(b);
+console.log(c);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>100
+25.5
+NaN</code></pre>
+    </section>
+
+    <section>
+        <h2>5. parseInt()</h2>
+
+        <p>
+            parseInt() reads an integer from the beginning of a string.
+        </p>
+
+        <pre><code>let a = parseInt("100");
+let b = parseInt("25.75");
+let c = parseInt("50px");
+
+console.log(a);
+console.log(b);
+console.log(c);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>100
+25
+50</code></pre>
+    </section>
+
+    <section>
+        <h2>6. parseFloat()</h2>
+
+        <p>
+            parseFloat() reads a floating-point number from the beginning
+            of a string.
+        </p>
+
+        <pre><code>let price = parseFloat("99.99");
+let value = parseFloat("45.75px");
+
+console.log(price);
+console.log(value);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>99.99
+45.75</code></pre>
+    </section>
+
+    <section>
+        <h2>7. NaN – Not a Number</h2>
+
+        <p>
+            NaN represents a value that is not a valid number.
+        </p>
+
+        <pre><code>let result = "Hello" / 2;
+
+console.log(result);
+console.log(Number.isNaN(result));</code></pre>
+
+        <p>Output:</p>
+        <pre><code>NaN
+true</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Infinity and -Infinity</h2>
+
+        <p>
+            Infinity represents a value larger than any finite number.
+            Negative Infinity represents a value smaller than any finite number.
+        </p>
+
+        <pre><code>let positive = 1 / 0;
+let negative = -1 / 0;
+
+console.log(positive);
+console.log(negative);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Infinity
+-Infinity</code></pre>
+    </section>
+
+    <section>
+        <h2>9. Useful Number Methods</h2>
+
+        <h3>toFixed()</h3>
+        <p>Formats a number with a specified number of decimal places.</p>
+
+        <pre><code>let price = 123.4567;
+
+console.log(price.toFixed(2));</code></pre>
+
+        <p>Output:</p>
+        <pre><code>123.46</code></pre>
+
+        <h3>toString()</h3>
+        <p>Converts a number into a string.</p>
+
+        <pre><code>let number = 100;
+
+console.log(number.toString());
+console.log(typeof number.toString());</code></pre>
+
+        <p>Output:</p>
+        <pre><code>100
+string</code></pre>
+    </section>
+
+    <section>
+        <h2>10. Math Object</h2>
+
+        <p>
+            JavaScript provides the Math object for mathematical operations.
+        </p>
+
+        <pre><code>console.log(Math.round(4.6));
+console.log(Math.floor(4.9));
+console.log(Math.ceil(4.1));
+console.log(Math.sqrt(64));
+console.log(Math.abs(-25));
+console.log(Math.max(10, 20, 30));
+console.log(Math.min(10, 20, 30));</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>5
+4
+5
+8
+25
+30
+10</code></pre>
+    </section>
+
+    <section>
+        <h2>11. Generate Random Numbers</h2>
+
+        <p>
+            Math.random() generates a pseudo-random number greater
+            than or equal to 0 and less than 1.
+        </p>
+
+        <pre><code>let randomNumber = Math.random();
+
+console.log(randomNumber);</code></pre>
+
+        <p>
+            Example: Generate a random integer from 1 to 10.
+        </p>
+
+        <pre><code>let random = Math.floor(Math.random() * 10) + 1;
+
+console.log(random);</code></pre>
+
+        <p>Output: A number between 1 and 10.</p>
+    </section>
+
+    <section>
+        <h2>12. Number Constants</h2>
+
+        <pre><code>console.log(Number.MAX_VALUE);
+console.log(Number.MIN_VALUE);
+console.log(Number.MAX_SAFE_INTEGER);
+console.log(Number.MIN_SAFE_INTEGER);
+console.log(Number.POSITIVE_INFINITY);
+console.log(Number.NEGATIVE_INFINITY);</code></pre>
+    </section>
+
+    <section>
+        <h2>13. Checking Numbers</h2>
+
+        <pre><code>console.log(Number.isInteger(100));
+console.log(Number.isInteger(10.5));
+
+console.log(Number.isFinite(100));
+console.log(Number.isFinite(Infinity));
+
+console.log(Number.isNaN(NaN));</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>true
+false
+true
+false
+true</code></pre>
+    </section>
+
+    <section>
+        <h2>14. Try It Yourself</h2>
+
+        <p>Change the values and click Run Code.</p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let price = 1250.567;
+let quantity = 3;
+
+let total = price * quantity;
+
+console.log("Price:", price);
+console.log("Quantity:", quantity);
+console.log("Total:", total);
+console.log("Formatted Total:", total.toFixed(2));
+
+let textNumber = "500";
+let convertedNumber = Number(textNumber);
+
+console.log("Converted:", convertedNumber);
+console.log("Is Integer:", Number.isInteger(convertedNumber));
+
+console.log("Square Root:", Math.sqrt(64));
+console.log("Maximum:", Math.max(10, 20, 30));</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>15. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>JavaScript Number supports integers and decimal values.</li>
+            <li>Number() converts values into numbers when possible.</li>
+            <li>parseInt() extracts an integer from the beginning of a string.</li>
+            <li>parseFloat() extracts a decimal number from the beginning of a string.</li>
+            <li>NaN represents an invalid numeric result.</li>
+            <li>Infinity and -Infinity represent infinite numeric values.</li>
+            <li>The Math object provides useful mathematical methods.</li>
+            <li>Number.isInteger() checks whether a value is an integer.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="strings.html" class="prev-btn">← Previous Lesson</a>
+        <a href="booleans.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

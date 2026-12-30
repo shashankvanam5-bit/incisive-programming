@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Exceptions - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">1. Introduction to Python</a>
+    <a href="installation.html">2. Python Installation</a>
+    <a href="syntax.html">3. Python Syntax</a>
+    <a href="comments.html">4. Python Comments</a>
+    <a href="variables.html">5. Python Variables</a>
+    <a href="data-types.html">6. Python Data Types</a>
+    <a href="numbers.html">7. Python Numbers</a>
+    <a href="casting.html">8. Python Casting</a>
+    <a href="strings.html">9. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html" class="active">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+<div class="breadcrumb">
+    <a href="../../index.html">Home</a> /
+    <a href="index.html">Python</a> /
+    Python Exceptions
+</div>
+
+<h1>Python Exceptions</h1>
+<p>
+    Python lo errors vachinappudu program sudden ga stop avvakunda
+    handle cheyadaniki Exceptions use chestham.
+</p>
+
+<div class="js-note">
+    <strong>What you will learn:</strong>
+    <ul>
+        <li>What are exceptions?</li>
+        <li>try and except statements</li>
+        <li>Handling multiple exceptions</li>
+        <li>else and finally blocks</li>
+        <li>raise keyword</li>
+        <li>Custom exceptions</li>
+    </ul>
+</div>
+
+<section>
+    <h2>1. What is an Exception?</h2>
+    <p>
+        An exception is an error that occurs while a Python program
+        is running. It interrupts the normal execution of the program.
+    </p>
+
+    <p>Example:</p>
+
+    <pre><code>print(10 / 0)</code></pre>
+
+    <p>Output:</p>
+    <pre><code>ZeroDivisionError: division by zero</code></pre>
+
+    <p>
+        Zero tho number divide cheyalemu. Anduke Python
+        ZeroDivisionError generate chestundi.
+    </p>
+</section>
+
+<section>
+    <h2>2. try and except</h2>
+    <p>
+        try block lo error ravachu anukunna code rastam.
+        except block lo error ni handle chestham.
+    </p>
+
+    <pre><code>try:
+    result = 10 / 0
+    print(result)
+except ZeroDivisionError:
+    print("Cannot divide by zero")</code></pre>
+
+    <p>Output:</p>
+    <pre><code>Cannot divide by zero</code></pre>
+</section>
+
+<section>
+    <h2>3. Handling Multiple Exceptions</h2>
+    <p>
+        Different types of errors ni different except blocks tho handle cheyochu.
+    </p>
+
+    <pre><code>try:
+    number = int("hello")
+    result = 10 / number
+
+except ValueError:
+    print("Please provide a valid number")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")</code></pre>
+
+    <p>Output:</p>
+    <pre><code>Please provide a valid number</code></pre>
+</section>
+
+<section>
+    <h2>4. Using else</h2>
+    <p>
+        try block lo exception rakapothe else block execute avutundi.
+    </p>
+
+    <pre><code>try:
+    number = 10
+    result = 100 / number
+
+except ZeroDivisionError:
+    print("Division error")
+
+else:
+    print("Result:", result)</code></pre>
+
+    <p>Output:</p>
+    <pre><code>Result: 10.0</code></pre>
+</section>
+
+<section>
+    <h2>5. Using finally</h2>
+    <p>
+        finally block exception vachina rakapoyina execute avutundi.
+        Cleanup operations kosam useful.
+    </p>
+
+    <pre><code>try:
+    print("Program started")
+    result = 10 / 2
+    print("Result:", result)
+
+except ZeroDivisionError:
+    print("Division error")
+
+finally:
+    print("Program completed")</code></pre>
+
+    <p>Output:</p>
+    <pre><code>Program started
+Result: 5.0
+Program completed</code></pre>
+</section>
+
+<section>
+    <h2>6. Using raise Keyword</h2>
+    <p>
+        raise keyword use chesi manam manually exception generate cheyochu.
+    </p>
+
+    <pre><code>age = 15
+
+if age < 18:
+    raise ValueError("Age must be 18 or above")
+
+print("Eligible")</code></pre>
+
+    <p>
+        Ee example lo age 18 kanna thakkuva kabatti ValueError generate avutundi.
+    </p>
+</section>
+
+<section>
+    <h2>7. Custom Exceptions</h2>
+    <p>
+        Manam own exception classes create chesukovachu.
+        Custom exception class generally Exception class ni inherit chestundi.
+    </p>
+
+    <pre><code>class InvalidAgeError(Exception):
+    pass
+
+age = 16
+
+try:
+    if age < 18:
+        raise InvalidAgeError("You must be 18 or older")
+
+except InvalidAgeError as error:
+    print("Error:", error)</code></pre>
+
+    <p>Output:</p>
+    <pre><code>Error: You must be 18 or older</code></pre>
+</section>
+
+<section>
+    <h2>8. Common Python Exceptions</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Exception</th>
+                <th>Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SyntaxError</td>
+                <td>Invalid Python syntax</td>
+            </tr>
+            <tr>
+                <td>NameError</td>
+                <td>Variable not defined</td>
+            </tr>
+            <tr>
+                <td>TypeError</td>
+                <td>Invalid operation between types</td>
+            </tr>
+            <tr>
+                <td>ValueError</td>
+                <td>Invalid value</td>
+            </tr>
+            <tr>
+                <td>ZeroDivisionError</td>
+                <td>Division by zero</td>
+            </tr>
+            <tr>
+                <td>IndexError</td>
+                <td>Invalid list index</td>
+            </tr>
+            <tr>
+                <td>KeyError</td>
+                <td>Dictionary key not found</td>
+            </tr>
+            <tr>
+                <td>FileNotFoundError</td>
+                <td>Requested file not found</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>9. Practice Example</h2>
+    <p>Try this example in the Python editor:</p>
+
+    <div class="js-demo">
+        <h3>Live Python Editor</h3>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">try:
+    first_number = 20
+    second_number = 0
+
+    result = first_number / second_number
+    print("Result:", result)
+
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero")
+
+finally:
+    print("Calculation completed")</textarea>
+
+            <button id="runBtn" type="button">Run Python Code</button>
+
+            <h3>Output:</h3>
+            <pre id="pythonOutput">Click Run Python Code to see output.</pre>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>10. Key Takeaways</h2>
+    <ul class="learning-list">
+        <li>Exceptions are runtime errors.</li>
+        <li>try block contains code that may cause an exception.</li>
+        <li>except block handles exceptions.</li>
+        <li>else executes when no exception occurs.</li>
+        <li>finally executes whether an exception occurs or not.</li>
+        <li>raise manually generates an exception.</li>
+        <li>Custom exceptions allow developers to define their own errors.</li>
+    </ul>
+</section>
+
+<div class="lesson-nav">
+    <a href="file-handling.html">← Previous: File Handling</a>
+    <a href="../../pages/tutorials.html">Back to All Tutorials →</a>
+</div>
+
+<div class="lesson-footer">
+    <h3>Congratulations!</h3>
+    <p>You have completed all 30 Python tutorial lessons.</p>
+    <a href="../../pages/tutorials.html">Explore More Tutorials</a>
+</div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

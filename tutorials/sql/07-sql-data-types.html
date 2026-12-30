@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Data Types | Incisive Programming</title>
+<style>
+:root{--primary:#2563eb;--navy:#0f172a;--bg:#f8fafc;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,850px);gap:28px;align-items:start}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:10px}
+.sidebar{padding:20px;position:sticky;top:85px}
+.sidebar h3{color:var(--navy);margin-bottom:12px;font-size:15px}
+.sidebar a{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:13px;margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:bold}
+.sidebar small{display:block;color:#94a3b8}
+.content{padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin:14px 0}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info,.success,.warning{padding:16px;border-radius:7px;margin:18px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary)}
+.success{background:#f0fdf4;border-left:4px solid #16a34a}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b}
+.codebox{background:#0f172a;color:#e2e8f0;padding:20px;border-radius:9px;margin:14px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font:14px Consolas,monospace;padding-top:20px}
+.copy{position:absolute;right:10px;top:8px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.quiz label{display:block;padding:7px;cursor:pointer}
+button.submit,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:15px auto}.sidebar{position:static}.content{padding:23px}h1{font-size:27px}.top-links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+<nav class="top-links">
+<a href="../../index.html">Home</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="index.html">SQL Course</a>
+</nav>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="02-what-is-a-database.html">02. What is a Database?</a>
+<a href="03-sql-installation-setup.html">03. SQL Installation & Setup</a>
+<a href="04-sql-syntax.html">04. SQL Syntax</a>
+<a href="05-creating-a-database.html">05. Creating a Database</a>
+<a href="06-creating-tables.html">06. Creating Tables</a>
+<a class="active" href="07-sql-data-types.html"><small>LESSON 07</small>SQL Data Types</a>
+<a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+<div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="index.html">SQL</a> / Lesson 07</div>
+<span class="badge">SQL BEGINNER COURSE · LESSON 07</span>
+<h1>SQL Data Types</h1>
+<p class="subtitle">Understand how SQL stores numbers, text, dates and other types of information.</p>
+
+<div class="info">
+<strong>Learning objectives</strong>
+<ul>
+<li>Understand what a data type is.</li>
+<li>Learn numeric data types.</li>
+<li>Understand character and text data types.</li>
+<li>Learn date and time data types.</li>
+<li>Choose suitable data types when creating tables.</li>
+</ul>
+</div>
+
+<h2 id="intro">1. What is a Data Type?</h2>
+<p>A data type defines what kind of value a database column can store. When creating a table, we specify a data type for every column.</p>
+<p>For example, a student's age can be stored as an integer, a name as text, and a birth date as a DATE value.</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Column</th><th>Data type</th><th>Example</th></tr>
+<tr><td>student_id</td><td>INT</td><td>101</td></tr>
+<tr><td>student_name</td><td>VARCHAR(100)</td><td>Ravi</td></tr>
+<tr><td>fees</td><td>DECIMAL(10,2)</td><td>25000.50</td></tr>
+<tr><td>birth_date</td><td>DATE</td><td>2005-08-15</td></tr>
+</table>
+</div>
+
+<h2 id="numeric">2. Numeric Data Types</h2>
+<p>Numeric data types are used to store numbers. MySQL supports integer and decimal numeric types.</p>
+
+<h3>INT</h3>
+<p>INT stores whole numbers without decimal places.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE students (
+    student_id INT,
+    age INT
+);</pre>
+</div>
+
+<h3>BIGINT</h3>
+<p>BIGINT stores larger whole numbers than INT. Use it when the expected number range exceeds the capacity of INT.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE transactions (
+    transaction_id BIGINT
+);</pre>
+</div>
+
+<h3>DECIMAL</h3>
+<p>DECIMAL stores exact decimal values. It is useful for money and financial amounts.</p>
+<p><code>DECIMAL(10,2)</code> means up to 10 total digits, with 2 digits after the decimal point.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE products (
+    product_id INT,
+    price DECIMAL(10,2)
+);</pre>
+</div>
+
+<h3>FLOAT and DOUBLE</h3>
+<p>FLOAT and DOUBLE store approximate floating-point numbers. DOUBLE generally provides more precision than FLOAT. For exact monetary values, prefer DECIMAL.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE measurements (
+    temperature FLOAT,
+    distance DOUBLE
+);</pre>
+</div>
+
+<h2 id="string">3. String Data Types</h2>
+<p>String data types store characters such as names, addresses, phone numbers and descriptions.</p>
+
+<h3>CHAR</h3>
+<p>CHAR stores fixed-length character strings. For example, CHAR(5) reserves a fixed length of five characters.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE countries (
+    country_code CHAR(2)
+);</pre>
+</div>
+
+<h3>VARCHAR</h3>
+<p>VARCHAR stores variable-length strings up to the specified maximum length.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE users (
+    username VARCHAR(100),
+    email VARCHAR(150)
+);</pre>
+</div>
+
+<h3>TEXT</h3>
+<p>TEXT is suitable for longer text content such as descriptions, articles and comments.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE articles (
+    title VARCHAR(200),
+    description TEXT
+);</pre>
+</div>
+
+<div class="table-wrap">
+<table>
+<tr><th>Type</th><th>Use</th></tr>
+<tr><td>CHAR</td><td>Fixed-length strings</td></tr>
+<tr><td>VARCHAR</td><td>Variable-length strings</td></tr>
+<tr><td>TEXT</td><td>Long text content</td></tr>
+</table>
+</div>
+
+<h2 id="date">4. Date and Time Data Types</h2>
+<p>MySQL provides several data types to store dates and time information.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Data type</th><th>What it stores</th><th>Example</th></tr>
+<tr><td>DATE</td><td>Date only</td><td>2026-12-28</td></tr>
+<tr><td>TIME</td><td>Time only</td><td>14:30:00</td></tr>
+<tr><td>DATETIME</td><td>Date and time</td><td>2026-12-28 14:30:00</td></tr>
+<tr><td>TIMESTAMP</td><td>Date and time value with time-zone conversion behavior</td><td>2026-12-28 14:30:00</td></tr>
+<tr><td>YEAR</td><td>Year value</td><td>2026</td></tr>
+</table>
+</div>
+
+<h3>Example</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE events (
+    event_id INT,
+    event_name VARCHAR(100),
+    event_date DATE,
+    start_time TIME,
+    created_at DATETIME
+);</pre>
+</div>
+
+<h2 id="boolean">5. Boolean Data Type</h2>
+<p>BOOLEAN represents a logical true or false value. In MySQL, BOOLEAN is an alias for TINYINT(1).</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE employees (
+    employee_id INT,
+    employee_name VARCHAR(100),
+    is_active BOOLEAN
+);</pre>
+</div>
+<p>In MySQL, TRUE is represented as 1 and FALSE as 0.</p>
+
+<h2 id="choose">6. How to Choose the Right Data Type</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Requirement</th><th>Recommended type</th></tr>
+<tr><td>Student age</td><td>INT</td></tr>
+<tr><td>Product price</td><td>DECIMAL(10,2)</td></tr>
+<tr><td>Person name</td><td>VARCHAR(100)</td></tr>
+<tr><td>Country code</td><td>CHAR(2)</td></tr>
+<tr><td>Article content</td><td>TEXT</td></tr>
+<tr><td>Date of birth</td><td>DATE</td></tr>
+<tr><td>Login time</td><td>DATETIME or TIMESTAMP, depending on requirements</td></tr>
+<tr><td>Active status</td><td>BOOLEAN</td></tr>
+</table>
+</div>
+
+<div class="warning">
+<strong>Important:</strong> Phone numbers should generally be stored as VARCHAR, not INT. Phone numbers are identifiers, not quantities, and may contain leading zeros or a plus sign.
+</div>
+
+<h2 id="example">7. Complete Practical Example</h2>
+<p>Let's create a student table using different SQL data types.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS school;
+
+USE school;
+
+CREATE TABLE student_details (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    phone_number VARCHAR(20),
+    age INT,
+    fees DECIMAL(10,2),
+    birth_date DATE,
+    registered_at DATETIME,
+    is_active BOOLEAN
+);
+
+DESCRIBE student_details;</pre>
+</div>
+
+<h2 id="mistakes">8. Common Data Type Mistakes</h2>
+<ul>
+<li>Using INT for phone numbers.</li>
+<li>Using FLOAT for exact financial amounts.</li>
+<li>Choosing a VARCHAR length that is too small.</li>
+<li>Storing dates as ordinary text when DATE is appropriate.</li>
+<li>Using a data type without considering the expected value range.</li>
+</ul>
+
+<h2 id="summary">9. Lesson Summary</h2>
+<ul>
+<li>Data types define the kind of values a column can store.</li>
+<li>INT and BIGINT store whole numbers.</li>
+<li>DECIMAL stores exact decimal values.</li>
+<li>FLOAT and DOUBLE store approximate decimal values.</li>
+<li>CHAR, VARCHAR and TEXT store text.</li>
+<li>DATE, TIME and DATETIME store date and time information.</li>
+<li>BOOLEAN represents true or false values in MySQL.</li>
+</ul>
+
+<h2 id="practice">10. Practice Exercise</h2>
+<p>Create a database named <code>shop</code> and a table named <code>products</code> with these columns:</p>
+<ol>
+<li>product_id – INT</li>
+<li>product_name – VARCHAR(100)</li>
+<li>price – DECIMAL(10,2)</li>
+<li>quantity – INT</li>
+<li>manufactured_date – DATE</li>
+<li>is_available – BOOLEAN</li>
+</ol>
+<p>After creating the table, execute <code>DESCRIBE products;</code> to inspect its structure.</p>
+
+<h2 id="quiz">11. Knowledge Check</h2>
+<div class="quiz">
+<p><strong>1. Which data type is suitable for storing exact monetary values?</strong></p>
+<label><input type="radio" name="q1" value="a"> FLOAT</label>
+<label><input type="radio" name="q1" value="b"> DECIMAL</label>
+<label><input type="radio" name="q1" value="c"> TEXT</label>
+</div>
+<div class="quiz">
+<p><strong>2. Which data type stores variable-length text?</strong></p>
+<label><input type="radio" name="q2" value="a"> VARCHAR</label>
+<label><input type="radio" name="q2" value="b"> INT</label>
+<label><input type="radio" name="q2" value="c"> DATE</label>
+</div>
+<div class="quiz">
+<p><strong>3. Which data type is suitable for a date of birth?</strong></p>
+<label><input type="radio" name="q3" value="a"> TIME</label>
+<label><input type="radio" name="q3" value="b"> BOOLEAN</label>
+<label><input type="radio" name="q3" value="c"> DATE</label>
+</div>
+<button class="submit" onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="06-creating-tables.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+</main>
+</div>
+
+<footer class="footer">© 2026 Incisive Programming. Learn. Practice. Build.</footer>
+
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText="Copy",1500);
+ }).catch(()=>{button.innerText="Copy failed";});
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c"};
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ });
+ const result=document.getElementById("quizResult");
+ if(answered!==3){
+  result.style.color="#d97706";
+  result.innerText="Please answer all 3 questions.";
+  return;
+ }
+ result.style.color=score===3?"#16a34a":"#dc2626";
+ result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+</body>
+</html>

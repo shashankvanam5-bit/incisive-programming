@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pseudo Elements - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .pseudo-demo {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .before-demo::before {
+            content: "★ ";
+            color: #f59e0b;
+            font-size: 24px;
+        }
+
+        .after-demo::after {
+            content: " ✓";
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .first-letter-demo::first-letter {
+            color: #2563eb;
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .first-line-demo::first-line {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .selection-demo::selection {
+            background: #2563eb;
+            color: white;
+        }
+
+        .marker-demo li::marker {
+            color: #2563eb;
+            font-size: 20px;
+        }
+
+        .placeholder-demo {
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 7px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .placeholder-demo::placeholder {
+            color: #2563eb;
+            font-style: italic;
+        }
+
+        .quote-demo::before {
+            content: open-quote;
+            color: #2563eb;
+            font-size: 30px;
+        }
+
+        .quote-demo::after {
+            content: close-quote;
+            color: #2563eb;
+            font-size: 30px;
+        }
+
+        .pseudo-note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #1e293b;
+        }
+
+        #codeEditor {
+            width: 100%;
+            min-height: 280px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        #outputFrame {
+            width: 100%;
+            min-height: 230px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. CSS Pseudo Classes</a>
+        <a href="pseudo-elements.html" class="active">29. CSS Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / CSS / Pseudo Elements
+        </div>
+
+        <h1>Lesson 29: CSS Pseudo Elements</h1>
+
+        <p>
+            CSS Pseudo Elements allow you to style specific parts
+            of an HTML element or insert generated content without
+            adding extra HTML elements.
+        </p>
+
+        <div class="pseudo-note">
+            <strong>Important:</strong>
+            Pseudo-elements generally use two colons (::).
+            Example: <code>p::first-letter</code>
+        </div>
+
+        <section id="introduction">
+            <h2>1. What are CSS Pseudo Elements?</h2>
+
+            <p>
+                Pseudo-elements are used to style specific parts
+                of an element, such as the first letter, first line,
+                or content before and after an element.
+            </p>
+
+            <pre><code>selector::pseudo-element {
+    property: value;
+}</code></pre>
+
+            <p>Example:</p>
+
+            <pre><code>p::first-letter {
+    color: blue;
+    font-size: 30px;
+}</code></pre>
+        </section>
+
+        <section id="before">
+            <h2>2. ::before Pseudo Element</h2>
+
+            <p>
+                The <code>::before</code> pseudo-element inserts
+                generated content before an element's content.
+            </p>
+
+            <pre><code>h2::before {
+    content: "★ ";
+    color: orange;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p class="before-demo">CSS Pseudo Elements</p>
+            </div>
+        </section>
+
+        <section id="after">
+            <h2>3. ::after Pseudo Element</h2>
+
+            <p>
+                The <code>::after</code> pseudo-element inserts
+                generated content after an element's content.
+            </p>
+
+            <pre><code>p::after {
+    content: " ✓";
+    color: green;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p class="after-demo">Lesson Completed</p>
+            </div>
+        </section>
+
+        <section id="first-letter">
+            <h2>4. ::first-letter Pseudo Element</h2>
+
+            <p>
+                The <code>::first-letter</code> pseudo-element
+                styles the first letter of a block-level element.
+            </p>
+
+            <pre><code>p::first-letter {
+    color: blue;
+    font-size: 40px;
+    font-weight: bold;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p class="first-letter-demo">
+                    Cascading Style Sheets make websites beautiful
+                    and responsive.
+                </p>
+            </div>
+        </section>
+
+        <section id="first-line">
+            <h2>5. ::first-line Pseudo Element</h2>
+
+            <p>
+                The <code>::first-line</code> pseudo-element
+                styles the first formatted line of a block container.
+                The line can change when the container width changes.
+            </p>
+
+            <pre><code>p::first-line {
+    color: blue;
+    font-weight: bold;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p class="first-line-demo">
+                    CSS is a stylesheet language used to control
+                    the presentation and layout of HTML documents.
+                    It helps developers create beautiful and
+                    responsive websites.
+                </p>
+            </div>
+        </section>
+
+        <section id="selection">
+            <h2>6. ::selection Pseudo Element</h2>
+
+            <p>
+                The <code>::selection</code> pseudo-element styles
+                the portion of text selected by the user.
+            </p>
+
+            <pre><code>::selection {
+    background: blue;
+    color: white;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+                <p class="selection-demo">
+                    Select this text using your mouse to see
+                    the custom selection color.
+                </p>
+            </div>
+        </section>
+
+        <section id="marker">
+            <h2>7. ::marker Pseudo Element</h2>
+
+            <p>
+                The <code>::marker</code> pseudo-element styles
+                the marker or bullet of a list item.
+            </p>
+
+            <pre><code>li::marker {
+    color: blue;
+    font-size: 20px;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+
+                <ul class="marker-demo">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="placeholder">
+            <h2>8. ::placeholder Pseudo Element</h2>
+
+            <p>
+                The <code>::placeholder</code> pseudo-element
+                styles placeholder text inside input fields
+                and textareas.
+            </p>
+
+            <pre><code>input::placeholder {
+    color: blue;
+    font-style: italic;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <h3>Live Example</h3>
+
+                <input class="placeholder-demo"
+                       type="text"
+                       placeholder="Enter your name">
+            </div>
+        </section>
+
+        <section id="quotes">
+            <h2>9. Generated Content with Quotes</h2>
+
+            <p>
+                You can use <code>open-quote</code> and
+                <code>close-quote</code> with the content property
+                to insert quotation marks.
+            </p>
+
+            <pre><code>.quote::before {
+    content: open-quote;
+}
+
+.quote::after {
+    content: close-quote;
+}</code></pre>
+
+            <div class="pseudo-demo">
+                <p class="quote-demo">
+                    Practice makes programming easier.
+                </p>
+            </div>
+        </section>
+
+        <section id="editor">
+            <h2>10. Try It Yourself – Live CSS Editor</h2>
+
+            <p>
+                Modify the CSS code and click Run Code to see
+                pseudo-elements in action.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" class="editor"
+                          spellcheck="false">.title::before {
+    content: "★ ";
+    color: orange;
+}
+
+.title::after {
+    content: " ✓";
+    color: green;
+}
+
+.title::first-letter {
+    font-size: 40px;
+    color: blue;
+}
+
+.title::selection {
+    background: blue;
+    color: white;
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <iframe id="outputFrame"
+                        title="CSS pseudo elements output"></iframe>
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>11. Lesson Summary</h2>
+
+            <ul class="learning-list">
+                <li>::before – Inserts generated content before an element.</li>
+                <li>::after – Inserts generated content after an element.</li>
+                <li>::first-letter – Styles the first letter.</li>
+                <li>::first-line – Styles the first formatted line.</li>
+                <li>::selection – Styles selected text.</li>
+                <li>::marker – Styles list markers.</li>
+                <li>::placeholder – Styles placeholder text.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="pseudo-classes.html">← Previous Lesson</a>
+            <a href="best-practices.html">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

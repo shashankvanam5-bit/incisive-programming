@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to JavaScript - Incisive Programming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .js-demo {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .demo-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px 5px 5px 0;
+        }
+
+        .demo-button:hover {
+            background: #1d4ed8;
+        }
+
+        .js-output {
+            background: #0f172a;
+            color: #4ade80;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 45px;
+            font-family: Consolas, monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .js-note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #1e293b;
+        }
+
+        .code-example {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-example code {
+            color: #93c5fd;
+        }
+
+        #codeEditor {
+            width: 100%;
+            min-height: 260px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        #outputFrame {
+            width: 100%;
+            min-height: 250px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+        }
+
+        .js-list li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+
+        <a href="index.html" class="active">01. Introduction to JavaScript</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. JavaScript Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="break-continue.html">19. Break and Continue</a>
+        <a href="functions.html">20. JavaScript Functions</a>
+        <a href="parameters.html">21. Function Parameters</a>
+        <a href="arrow-functions.html">22. Arrow Functions</a>
+        <a href="arrays.html">23. JavaScript Arrays</a>
+        <a href="array-methods.html">24. Array Methods</a>
+        <a href="objects.html">25. JavaScript Objects</a>
+        <a href="object-methods.html">26. Object Methods</a>
+        <a href="events.html">27. JavaScript Events</a>
+        <a href="dom.html">28. JavaScript DOM</a>
+        <a href="dom-manipulation.html">29. DOM Manipulation</a>
+        <a href="best-practices.html">30. JavaScript Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / JavaScript / Introduction
+        </div>
+
+        <h1>Lesson 01: Introduction to JavaScript</h1>
+
+        <p>
+            JavaScript is a programming language used to make
+            websites interactive and dynamic. It works together
+            with HTML and CSS to build modern web applications.
+        </p>
+
+        <div class="js-note">
+            <strong>Learning Goal:</strong>
+            Understand what JavaScript is, why it is used,
+            how it works with HTML and CSS, and how to execute
+            your first JavaScript program.
+        </div>
+
+        <section id="what-is-javascript">
+            <h2>1. What is JavaScript?</h2>
+
+            <p>
+                JavaScript is a high-level programming language
+                commonly used for web development.
+            </p>
+
+            <p>It helps developers to:</p>
+
+            <ul class="js-list">
+                <li>Make websites interactive.</li>
+                <li>Validate user input in forms.</li>
+                <li>Respond to button clicks and user actions.</li>
+                <li>Update webpage content dynamically.</li>
+                <li>Build web applications.</li>
+                <li>Communicate with servers and APIs.</li>
+            </ul>
+
+            <div class="js-demo">
+                <h3>JavaScript Example</h3>
+                <p id="welcomeText">
+                    Welcome to Incisive Programming!
+                </p>
+
+                <button class="demo-button"
+                        onclick="changeWelcome()">
+                    Click Me
+                </button>
+            </div>
+        </section>
+
+        <section id="html-css-js">
+            <h2>2. HTML vs CSS vs JavaScript</h2>
+
+            <p>
+                These three technologies work together
+                to create modern websites.
+            </p>
+
+            <ul class="js-list">
+                <li><strong>HTML:</strong> Creates the structure of a webpage.</li>
+                <li><strong>CSS:</strong> Controls the design and appearance.</li>
+                <li><strong>JavaScript:</strong> Adds behavior and interactivity.</li>
+            </ul>
+
+            <pre class="code-example"><code>HTML        → Structure
+CSS         → Design
+JavaScript  → Functionality</code></pre>
+
+            <div class="js-demo">
+                <h3>Example: Interactive Button</h3>
+
+                <p id="exampleText">
+                    Click the button to change this text.
+                </p>
+
+                <button class="demo-button"
+                        onclick="changeExampleText()">
+                    Change Text
+                </button>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>3. Features of JavaScript</h2>
+
+            <ul class="js-list">
+                <li><strong>Lightweight:</strong> Commonly used directly in browsers.</li>
+                <li><strong>Dynamic:</strong> Values and objects can change during execution.</li>
+                <li><strong>Event-driven:</strong> Responds to user interactions.</li>
+                <li><strong>Cross-platform:</strong> Supported across modern browsers and other runtimes.</li>
+                <li><strong>Versatile:</strong> Used for frontend and backend development.</li>
+                <li><strong>Asynchronous:</strong> Supports non-blocking operations.</li>
+            </ul>
+        </section>
+
+        <section id="uses">
+            <h2>4. Where is JavaScript Used?</h2>
+
+            <ul class="js-list">
+                <li>Frontend web development.</li>
+                <li>Backend development using Node.js.</li>
+                <li>Mobile application development.</li>
+                <li>Browser-based games.</li>
+                <li>Web APIs and server communication.</li>
+                <li>Desktop applications.</li>
+            </ul>
+        </section>
+
+        <section id="include">
+            <h2>5. How to Add JavaScript to HTML</h2>
+
+            <p>
+                There are three common ways to add JavaScript
+                to an HTML document.
+            </p>
+
+            <h3>Method 1: Inline JavaScript</h3>
+
+            <p>
+                JavaScript can be written directly inside an
+                HTML event attribute.
+            </p>
+
+            <pre class="code-example"><code>&lt;button onclick="alert('Hello!')"&gt;
+    Click Me
+&lt;/button&gt;</code></pre>
+
+            <h3>Method 2: Internal JavaScript</h3>
+
+            <p>
+                JavaScript can be written inside a
+                <code>&lt;script&gt;</code> tag.
+            </p>
+
+            <pre class="code-example"><code>&lt;script&gt;
+    alert("Hello JavaScript!");
+&lt;/script&gt;</code></pre>
+
+            <h3>Method 3: External JavaScript</h3>
+
+            <p>
+                JavaScript can be written in a separate
+                <code>.js</code> file and linked to HTML.
+            </p>
+
+            <pre class="code-example"><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+
+            <div class="js-note">
+                <strong>Recommended:</strong>
+                Use external JavaScript files for better
+                organization and maintainability.
+            </div>
+        </section>
+
+        <section id="first-program">
+            <h2>6. Your First JavaScript Program</h2>
+
+            <p>
+                Let's write our first JavaScript statement
+                using <code>console.log()</code>.
+            </p>
+
+            <pre class="code-example"><code>console.log("Hello World!");
+
+console.log("Welcome to JavaScript!");
+
+console.log("Incisive Programming");</code></pre>
+
+            <p>
+                <code>console.log()</code> displays information
+                in the browser's developer console.
+            </p>
+
+            <div class="js-demo">
+                <h3>Run First Program</h3>
+
+                <button class="demo-button"
+                        onclick="runFirstProgram()">
+                    Run JavaScript
+                </button>
+
+                <div class="js-output" id="firstOutput">
+                    Output will appear here...
+                </div>
+            </div>
+        </section>
+
+        <section id="alert">
+            <h2>7. JavaScript Alert</h2>
+
+            <p>
+                The <code>alert()</code> function displays
+                a message in a browser dialog box.
+            </p>
+
+            <pre class="code-example"><code>alert("Welcome to JavaScript!");</code></pre>
+
+            <div class="js-demo">
+                <h3>Live Example</h3>
+
+                <button class="demo-button"
+                        onclick="showAlert()">
+                    Show Alert
+                </button>
+            </div>
+        </section>
+
+        <section id="console">
+            <h2>8. JavaScript Console</h2>
+
+            <p>
+                The browser console helps developers view
+                output, warnings, and errors.
+            </p>
+
+            <pre class="code-example"><code>console.log("Normal message");
+
+console.warn("Warning message");
+
+console.error("Error message");</code></pre>
+
+            <p>To open the browser console:</p>
+
+            <ul class="js-list">
+                <li>Open your webpage in Chrome.</li>
+                <li>Press F12 on your keyboard.</li>
+                <li>Select the Console tab.</li>
+                <li>View the JavaScript output.</li>
+            </ul>
+
+            <div class="js-demo">
+                <h3>Console Example</h3>
+
+                <button class="demo-button"
+                        onclick="showConsoleMessages()">
+                    Run Console Messages
+                </button>
+
+                <p>
+                    Open Chrome Developer Tools → Console
+                    to view the messages.
+                </p>
+            </div>
+        </section>
+
+        <section id="browser">
+            <h2>9. How JavaScript Works in a Browser</h2>
+
+            <p>
+                When a browser loads a webpage, it processes
+                HTML, CSS, and JavaScript to display and
+                operate the page.
+            </p>
+
+            <ol class="js-list">
+                <li>Browser receives the HTML document.</li>
+                <li>HTML is parsed to create the DOM.</li>
+                <li>CSS is processed to calculate styles and layout.</li>
+                <li>JavaScript is executed by the JavaScript engine.</li>
+                <li>JavaScript can interact with the DOM and update the page.</li>
+            </ol>
+
+            <div class="js-note">
+                Modern browsers use JavaScript engines to execute
+                JavaScript code. Chrome uses the V8 engine.
+            </div>
+        </section>
+
+        <section id="editor">
+            <h2>10. Try It Yourself – JavaScript Editor</h2>
+
+            <p>
+                Write JavaScript code below and click Run Code
+                to execute it.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor"
+                          class="editor"
+                          spellcheck="false">console.log("Hello World!");
+
+document.getElementById("result").innerText =
+    "Welcome to JavaScript!";
+
+function greet() {
+    alert("Hello from Incisive Programming!");
+}</textarea>
+
+                <button id="runBtn" type="button">
+                    Run Code
+                </button>
+
+                <iframe id="outputFrame"
+                        title="JavaScript output"
+                        sandbox="allow-scripts"></iframe>
+            </div>
+
+            <div class="js-note">
+                <strong>Note:</strong>
+                The editor runs your code in a separate preview
+                area. Console messages can be viewed in the
+                browser developer tools.
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>11. Lesson Summary</h2>
+
+            <ul class="js-list">
+                <li>JavaScript is a programming language.</li>
+                <li>It adds interactivity to websites.</li>
+                <li>It works with HTML and CSS.</li>
+                <li>JavaScript can be written internally or externally.</li>
+                <li>console.log() displays console output.</li>
+                <li>alert() displays a browser dialog.</li>
+                <li>JavaScript can manipulate webpage content.</li>
+            </ul>
+        </section>
+
+        <section id="practice">
+            <h2>12. Practice Questions</h2>
+
+            <ol class="js-list">
+                <li>What is JavaScript?</li>
+                <li>Why do we use JavaScript?</li>
+                <li>What is the difference between HTML, CSS, and JavaScript?</li>
+                <li>What does console.log() do?</li>
+                <li>What is an external JavaScript file?</li>
+                <li>How do you open the browser developer console?</li>
+            </ol>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="../../pages/tutorials.html">
+                ← Back to Tutorials
+            </a>
+
+            <a href="editors.html">
+                Next Lesson →
+            </a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function changeWelcome() {
+        document.getElementById("welcomeText").textContent =
+            "Great! You just executed JavaScript.";
+    }
+
+    function changeExampleText() {
+        document.getElementById("exampleText").textContent =
+            "JavaScript successfully changed this text!";
+    }
+
+    function runFirstProgram() {
+        const messages = [
+            "Hello World!",
+            "Welcome to JavaScript!",
+            "Incisive Programming"
+        ];
+
+        document.getElementById("firstOutput").textContent =
+            messages.join("\n");
+
+        messages.forEach(function(message) {
+            console.log(message);
+        });
+    }
+
+    function showAlert() {
+        alert("Welcome to Incisive Programming!");
+    }
+
+    function showConsoleMessages() {
+        console.log("Normal message");
+        console.warn("Warning message");
+        console.error("Example error message");
+    }
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

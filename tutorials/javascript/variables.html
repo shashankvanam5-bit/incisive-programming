@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Variables - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html" class="active">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Variables
+    </div>
+
+    <h1>JavaScript Variables</h1>
+
+    <p>
+        Variables are containers used to store data in JavaScript.
+        We can store information such as names, ages, prices and marks
+        in variables and use that information later.
+    </p>
+
+    <section>
+        <h2>1. What is a Variable?</h2>
+
+        <p>
+            A variable is a named storage location that holds a value.
+        </p>
+
+        <pre><code>let name = "Ravi";
+let age = 25;
+
+console.log(name);
+console.log(age);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Ravi
+25</code></pre>
+
+        <div class="js-note">
+            <strong>Remember:</strong> Here, name and age are variable names.
+            "Ravi" and 25 are their values.
+        </div>
+    </section>
+
+    <section>
+        <h2>2. How to Create a Variable?</h2>
+
+        <p>
+            JavaScript provides three keywords to declare variables:
+            let, const and var. We will study their differences in the next lesson.
+        </p>
+
+        <pre><code>let studentName = "Priya";
+const college = "ABC College";
+var marks = 90;
+
+console.log(studentName);
+console.log(college);
+console.log(marks);</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Assigning Values to Variables</h2>
+
+        <p>
+            We can assign a value when declaring a variable or assign it later.
+        </p>
+
+        <pre><code>let city;
+
+city = "Hyderabad";
+
+console.log(city);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Hyderabad</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Changing Variable Values</h2>
+
+        <p>
+            A variable declared with let can be assigned a new value.
+        </p>
+
+        <pre><code>let price = 1000;
+
+console.log(price);
+
+price = 1500;
+
+console.log(price);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>1000
+1500</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Variables Can Store Different Data</h2>
+
+        <pre><code>let username = "Arun";
+let age = 22;
+let salary = 45000;
+let isStudent = true;
+
+console.log(username);
+console.log(age);
+console.log(salary);
+console.log(isStudent);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Arun
+22
+45000
+true</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Variable Naming Rules</h2>
+
+        <ul class="learning-list">
+            <li>Variable names can contain letters, digits, underscores and dollar signs.</li>
+            <li>Variable names cannot start with a digit.</li>
+            <li>Variable names are case-sensitive.</li>
+            <li>Reserved JavaScript keywords cannot be used as variable names.</li>
+            <li>Use meaningful names to make code readable.</li>
+        </ul>
+
+        <h3>Valid Variable Names</h3>
+        <pre><code>let firstName = "Ravi";
+let age25 = 25;
+let _salary = 50000;
+let $price = 100;</code></pre>
+
+        <h3>Invalid Variable Names</h3>
+        <pre><code>// let 25age = 25;
+// let first-name = "Ravi";
+// let let = 100;</code></pre>
+    </section>
+
+    <section>
+        <h2>7. Try It Yourself</h2>
+
+        <p>
+            Change the values and click Run Code to see the output.
+        </p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let studentName = "Vaishnavi";
+let subject = "JavaScript";
+let marks = 95;
+
+console.log("Student:", studentName);
+console.log("Subject:", subject);
+console.log("Marks:", marks);
+
+let total = marks + 5;
+console.log("Updated Marks:", total);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>8. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>Variables store data.</li>
+            <li>JavaScript uses let, const and var to declare variables.</li>
+            <li>Variables can store strings, numbers and boolean values.</li>
+            <li>Variable names must follow naming rules.</li>
+            <li>Variables declared with let can be reassigned.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="statements.html" class="prev-btn">← Previous Lesson</a>
+        <a href="let-const-var.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

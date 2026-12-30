@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHERE Clause | Incisive Programming</title>
+<style>
+:root{--primary:#2563eb;--navy:#0f172a;--bg:#f8fafc;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,850px);gap:28px;align-items:start}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:10px}
+.sidebar{padding:20px;position:sticky;top:85px}
+.sidebar h3{color:var(--navy);margin-bottom:12px;font-size:15px}
+.sidebar a{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:13px;margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:bold}
+.sidebar small{display:block;color:#94a3b8}
+.content{padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin:14px 0}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info,.success,.warning{padding:16px;border-radius:7px;margin:18px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary)}
+.success{background:#f0fdf4;border-left:4px solid #16a34a}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b}
+.codebox{background:#0f172a;color:#e2e8f0;padding:20px;border-radius:9px;margin:14px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font:14px Consolas,monospace;padding-top:20px}
+.copy{position:absolute;right:10px;top:8px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.quiz label{display:block;padding:7px;cursor:pointer}
+button.submit,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:15px auto}.sidebar{position:static}.content{padding:23px}h1{font-size:27px}.top-links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+<nav class="top-links">
+<a href="../../index.html">Home</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="index.html">SQL Course</a>
+</nav>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="02-what-is-a-database.html">02. What is a Database?</a>
+<a href="03-sql-installation-setup.html">03. SQL Installation & Setup</a>
+<a href="04-sql-syntax.html">04. SQL Syntax</a>
+<a href="05-creating-a-database.html">05. Creating a Database</a>
+<a href="06-creating-tables.html">06. Creating Tables</a>
+<a href="07-sql-data-types.html">07. SQL Data Types</a>
+<a href="08-insert-statement.html">08. INSERT Statement</a>
+<a href="09-select-statement.html">09. SELECT Statement</a>
+<a class="active" href="10-where-clause.html"><small>LESSON 10</small>WHERE Clause</a>
+<a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+<div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="index.html">SQL</a> / Lesson 10</div>
+<span class="badge">SQL BEGINNER COURSE · LESSON 10</span>
+<h1>WHERE Clause</h1>
+<p class="subtitle">Learn how to filter database records using conditions in SQL queries.</p>
+
+<div class="info">
+<strong>Learning objectives</strong>
+<ul>
+<li>Understand the WHERE clause.</li>
+<li>Filter records using comparison operators.</li>
+<li>Use WHERE with SELECT.</li>
+<li>Filter text, numeric and date values.</li>
+<li>Understand the importance of WHERE in UPDATE and DELETE.</li>
+</ul>
+</div>
+
+<h2 id="intro">1. What is the WHERE Clause?</h2>
+<p>The WHERE clause is used to filter records based on a specified condition. Only rows that satisfy the condition are returned or affected by the SQL statement.</p>
+<p>For example, a college may want to display only students who scored more than 80 marks.</p>
+
+<h2 id="syntax">2. WHERE Clause Syntax</h2>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT column_name
+FROM table_name
+WHERE condition;</pre>
+</div>
+<p>The condition determines which records should be selected.</p>
+
+<h2 id="setup">3. Create a Practice Table</h2>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS sql_practice;
+
+USE sql_practice;
+
+CREATE TABLE IF NOT EXISTS students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    age INT,
+    city VARCHAR(100),
+    marks DECIMAL(5,2)
+);
+
+INSERT INTO students
+(student_id, student_name, age, city, marks)
+VALUES
+(1, 'Ravi', 20, 'Hyderabad', 85.50),
+(2, 'Priya', 21, 'Khammam', 92.00),
+(3, 'Arun', 19, 'Warangal', 78.50),
+(4, 'Sneha', 20, 'Hyderabad', 88.00),
+(5, 'Kiran', 22, 'Vijayawada', 75.00);</pre>
+</div>
+<div class="warning">If you already created this table in Lesson 09, do not execute the CREATE TABLE and INSERT statements again. Continue using your existing sample records.</div>
+
+<h2 id="equal">4. Equal To Operator (=)</h2>
+<p>Use the equal operator to find records matching an exact value.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE city = 'Hyderabad';</pre>
+</div>
+<p>This query returns students whose city is Hyderabad.</p>
+
+<h2 id="not-equal">5. Not Equal To Operator</h2>
+<p>Use <code>!=</code> or <code>&lt;&gt;</code> to find values that are not equal to a specified value.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE city != 'Hyderabad';</pre>
+</div>
+<p>This returns students whose city is not Hyderabad.</p>
+
+<h2 id="greater">6. Greater Than and Less Than</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td>&gt;</td><td>Greater than</td></tr>
+<tr><td>&lt;</td><td>Less than</td></tr>
+<tr><td>&gt;=</td><td>Greater than or equal to</td></tr>
+<tr><td>&lt;=</td><td>Less than or equal to</td></tr>
+</table>
+</div>
+
+<h3>Greater than</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE marks > 80;</pre>
+</div>
+
+<h3>Less than</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE age < 21;</pre>
+</div>
+
+<h3>Greater than or equal to</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE marks >= 85;</pre>
+</div>
+
+<h3>Less than or equal to</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE age <= 20;</pre>
+</div>
+
+<h2 id="text">7. WHERE with Text Values</h2>
+<p>Text values are normally enclosed in single quotes.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT student_name, city
+FROM students
+WHERE city = 'Khammam';</pre>
+</div>
+<p>String comparison behavior depends on the column's collation. Many MySQL collations compare text without distinguishing uppercase and lowercase.</p>
+
+<h2 id="number">8. WHERE with Numeric Values</h2>
+<p>Numeric values are normally written without quotes.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT student_name, marks
+FROM students
+WHERE marks >= 90;</pre>
+</div>
+
+<h2 id="between">9. WHERE with BETWEEN</h2>
+<p>BETWEEN checks whether a value falls within a specified range. Both boundary values are included.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE marks BETWEEN 80 AND 90;</pre>
+</div>
+<p>This includes students with marks from 80 through 90, including both endpoints.</p>
+
+<h2 id="in">10. WHERE with IN</h2>
+<p>IN checks whether a value matches any value in a specified list.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE city IN ('Hyderabad', 'Khammam');</pre>
+</div>
+<p>This returns students from either Hyderabad or Khammam.</p>
+
+<h2 id="like">11. WHERE with LIKE</h2>
+<p>LIKE is used for pattern matching in text values.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>%</td><td>Matches zero or more characters</td></tr>
+<tr><td>_</td><td>Matches exactly one character</td></tr>
+</table>
+</div>
+
+<h3>Names starting with R</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE student_name LIKE 'R%';</pre>
+</div>
+
+<h3>Names ending with a</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE student_name LIKE '%a';</pre>
+</div>
+
+<h3>Names containing the letters av</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE student_name LIKE '%av%';</pre>
+</div>
+
+<h2 id="null">12. WHERE with NULL</h2>
+<p>NULL values must be checked using IS NULL or IS NOT NULL. Do not use = NULL.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+WHERE city IS NULL;
+
+SELECT *
+FROM students
+WHERE city IS NOT NULL;</pre>
+</div>
+
+<h2 id="update-delete">13. WHERE with UPDATE and DELETE</h2>
+<p>WHERE is also used with UPDATE and DELETE to control which records are modified or removed.</p>
+<h3>Update one student's marks</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>UPDATE students
+SET marks = 95
+WHERE student_id = 1;</pre>
+</div>
+
+<h3>Delete one student's record</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>DELETE FROM students
+WHERE student_id = 5;</pre>
+</div>
+<div class="warning"><strong>Important:</strong> Always check your WHERE condition before executing UPDATE or DELETE. Without WHERE, these commands can affect every row in the table.</div>
+
+<h2 id="summary">14. Lesson Summary</h2>
+<ul>
+<li>WHERE filters records based on conditions.</li>
+<li>Comparison operators compare values.</li>
+<li>BETWEEN checks an inclusive range.</li>
+<li>IN matches values from a list.</li>
+<li>LIKE searches for text patterns.</li>
+<li>IS NULL and IS NOT NULL check missing values.</li>
+<li>WHERE controls which rows UPDATE and DELETE affect.</li>
+</ul>
+
+<h2 id="practice">15. Practice Exercise</h2>
+<p>Use the students table and write queries to complete these tasks:</p>
+<ol>
+<li>Find students from Hyderabad.</li>
+<li>Find students with marks greater than 85.</li>
+<li>Find students whose age is less than or equal to 20.</li>
+<li>Find students with marks between 75 and 90.</li>
+<li>Find students whose names start with S.</li>
+<li>Find students from Khammam or Warangal.</li>
+</ol>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students
+WHERE city = 'Hyderabad';
+
+SELECT * FROM students
+WHERE marks > 85;
+
+SELECT * FROM students
+WHERE age <= 20;
+
+SELECT * FROM students
+WHERE marks BETWEEN 75 AND 90;
+
+SELECT * FROM students
+WHERE student_name LIKE 'S%';
+
+SELECT * FROM students
+WHERE city IN ('Khammam', 'Warangal');</pre>
+</div>
+
+<h2 id="quiz">16. Knowledge Check</h2>
+<div class="quiz">
+<p><strong>1. Which clause filters records in SQL?</strong></p>
+<label><input type="radio" name="q1" value="a"> ORDER BY</label>
+<label><input type="radio" name="q1" value="b"> WHERE</label>
+<label><input type="radio" name="q1" value="c"> CREATE</label>
+</div>
+<div class="quiz">
+<p><strong>2. Which operator checks values within an inclusive range?</strong></p>
+<label><input type="radio" name="q2" value="a"> BETWEEN</label>
+<label><input type="radio" name="q2" value="b"> LIKE</label>
+<label><input type="radio" name="q2" value="c"> DISTINCT</label>
+</div>
+<div class="quiz">
+<p><strong>3. How do you check for NULL values?</strong></p>
+<label><input type="radio" name="q3" value="a"> = NULL</label>
+<label><input type="radio" name="q3" value="b"> == NULL</label>
+<label><input type="radio" name="q3" value="c"> IS NULL</label>
+</div>
+<button class="submit" onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="09-select-statement.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+</main>
+</div>
+
+<footer class="footer">© 2026 Incisive Programming. Learn. Practice. Build.</footer>
+
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText="Copy",1500);
+ }).catch(()=>{button.innerText="Copy failed";});
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c"};
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ });
+ const result=document.getElementById("quizResult");
+ if(answered!==3){
+  result.style.color="#d97706";
+  result.innerText="Please answer all 3 questions.";
+  return;
+ }
+ result.style.color=score===3?"#16a34a":"#dc2626";
+ result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+</body>
+</html>

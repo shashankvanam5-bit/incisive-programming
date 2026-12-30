@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Switch Statement - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html" class="active">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Switch Statement
+        </div>
+
+        <h1>JavaScript Switch Statement</h1>
+
+        <p>
+            The JavaScript switch statement is used to execute different
+            blocks of code based on different values of an expression.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What is a switch statement?</li>
+                <li>Switch syntax</li>
+                <li>case and break keywords</li>
+                <li>default case</li>
+                <li>Multiple cases</li>
+                <li>Real-world examples</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What is a Switch Statement?</h2>
+
+            <p>
+                A switch statement checks one expression against multiple
+                possible values. When a matching case is found, its code runs.
+            </p>
+
+            <p>
+                It is useful when you have several fixed options, such as
+                menu choices, weekdays, or user selections.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. Switch Statement Syntax</h2>
+
+            <pre><code>switch (expression) {
+    case value1:
+        // Code to execute
+        break;
+
+    case value2:
+        // Code to execute
+        break;
+
+    default:
+        // Code when no case matches
+}</code></pre>
+
+            <p><strong>Important keywords:</strong></p>
+
+            <ul class="learning-list">
+                <li><code>switch</code> checks the expression.</li>
+                <li><code>case</code> defines a value to compare.</li>
+                <li><code>break</code> stops execution of the switch block.</li>
+                <li><code>default</code> runs when no case matches.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Simple Switch Example</h2>
+
+            <pre><code>let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    case 3:
+        console.log("Wednesday");
+        break;
+
+    default:
+        console.log("Invalid day");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Tuesday</div>
+        </section>
+
+        <section>
+            <h2>4. Why Do We Use break?</h2>
+
+            <p>
+                The break statement stops the switch after a matching case
+                executes. Without break, JavaScript continues into the
+                following cases. This is called fall-through.
+            </p>
+
+            <pre><code>let fruit = "Apple";
+
+switch (fruit) {
+    case "Apple":
+        console.log("You selected Apple");
+        break;
+
+    case "Banana":
+        console.log("You selected Banana");
+        break;
+
+    default:
+        console.log("Unknown fruit");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">You selected Apple</div>
+        </section>
+
+        <section>
+            <h2>5. Default Case</h2>
+
+            <p>
+                The default case executes when none of the case values match.
+                It is optional, but useful for handling unexpected values.
+            </p>
+
+            <pre><code>let choice = 5;
+
+switch (choice) {
+    case 1:
+        console.log("Home");
+        break;
+
+    case 2:
+        console.log("Profile");
+        break;
+
+    case 3:
+        console.log("Settings");
+        break;
+
+    default:
+        console.log("Invalid menu option");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Invalid menu option</div>
+        </section>
+
+        <section>
+            <h2>6. Multiple Cases with One Result</h2>
+
+            <p>
+                You can use multiple case labels when different values
+                should execute the same code.
+            </p>
+
+            <pre><code>let day = "Saturday";
+
+switch (day) {
+    case "Saturday":
+    case "Sunday":
+        console.log("Weekend");
+        break;
+
+    case "Monday":
+    case "Tuesday":
+    case "Wednesday":
+    case "Thursday":
+    case "Friday":
+        console.log("Working day");
+        break;
+
+    default:
+        console.log("Invalid day");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Weekend</div>
+        </section>
+
+        <section>
+            <h2>7. Switch with Strings</h2>
+
+            <pre><code>let role = "admin";
+
+switch (role) {
+    case "admin":
+        console.log("Full access");
+        break;
+
+    case "editor":
+        console.log("Edit access");
+        break;
+
+    case "user":
+        console.log("Basic access");
+        break;
+
+    default:
+        console.log("Unknown role");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Full access</div>
+        </section>
+
+        <section>
+            <h2>8. Switch vs If Else</h2>
+
+            <ul class="learning-list">
+                <li><strong>If Else:</strong> Better for ranges and complex conditions.</li>
+                <li><strong>Switch:</strong> Better for matching one value against several fixed options.</li>
+            </ul>
+
+            <h3>Example: If Else</h3>
+
+            <pre><code>let marks = 80;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 75) {
+    console.log("Grade B");
+} else {
+    console.log("Grade C");
+}</code></pre>
+
+            <h3>Example: Switch</h3>
+
+            <pre><code>let grade = "A";
+
+switch (grade) {
+    case "A":
+        console.log("Excellent");
+        break;
+
+    case "B":
+        console.log("Very Good");
+        break;
+
+    default:
+        console.log("Keep Practicing");
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>9. Live JavaScript Editor</h2>
+
+            <p>
+                Change the selected day and click Run Code to see the result.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    case 3:
+        console.log("Wednesday");
+        break;
+
+    default:
+        console.log("Invalid day");
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Print the weekday using a switch statement.</li>
+                <li>Create a calculator using switch cases.</li>
+                <li>Display a message based on a selected user role.</li>
+                <li>Create a menu with Home, Profile, and Settings.</li>
+                <li>Display a message based on a selected month.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>11. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Switch compares an expression with case values.</li>
+                <li>Case defines possible matching values.</li>
+                <li>Break prevents unwanted fall-through.</li>
+                <li>Default handles unmatched values.</li>
+                <li>Multiple cases can share the same code.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="conditions.html" class="prev-btn">← Previous Lesson</a>
+            <a href="loops.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

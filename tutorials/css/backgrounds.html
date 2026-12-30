@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Backgrounds | Incisive Programming</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">
+        <span class="logo-icon">IP</span>
+        <span>Incisive Programming</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="../../index.html">Home</a>
+        <a href="../tutorials.html">Tutorials</a>
+        <a href="../exercises.html">Exercises</a>
+        <a href="../quizzes.html">Quizzes</a>
+        <a href="../references.html">References</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="sidebar-heading">
+        <span>CSS COURSE</span>
+        <span class="lesson-count">30 Lessons</span>
+    </div>
+
+    <div class="course-progress">
+        <div class="progress-info">
+            <span>Your Progress</span>
+            <span>6 / 30</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width:20%"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS FUNDAMENTALS</p>
+        <a href="index.html"><span class="lesson-number">01</span>Introduction to CSS</a>
+        <a href="editors.html"><span class="lesson-number">02</span>CSS Editors</a>
+        <a href="syntax.html"><span class="lesson-number">03</span>CSS Syntax</a>
+        <a href="selectors.html"><span class="lesson-number">04</span>CSS Selectors</a>
+        <a href="colors.html"><span class="lesson-number">05</span>CSS Colors</a>
+        <a href="backgrounds.html" class="active"><span class="lesson-number">06</span>CSS Backgrounds</a>
+        <a href="borders.html"><span class="lesson-number">07</span>CSS Borders</a>
+        <a href="margins.html"><span class="lesson-number">08</span>CSS Margins</a>
+        <a href="padding.html"><span class="lesson-number">09</span>CSS Padding</a>
+        <a href="height-width.html"><span class="lesson-number">10</span>Height and Width</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS STYLING</p>
+        <a href="box-model.html"><span class="lesson-number">11</span>CSS Box Model</a>
+        <a href="text.html"><span class="lesson-number">12</span>CSS Text</a>
+        <a href="fonts.html"><span class="lesson-number">13</span>CSS Fonts</a>
+        <a href="icons.html"><span class="lesson-number">14</span>CSS Icons</a>
+        <a href="links.html"><span class="lesson-number">15</span>CSS Links</a>
+        <a href="lists.html"><span class="lesson-number">16</span>CSS Lists</a>
+        <a href="tables.html"><span class="lesson-number">17</span>CSS Tables</a>
+        <a href="display.html"><span class="lesson-number">18</span>Display Property</a>
+        <a href="position.html"><span class="lesson-number">19</span>CSS Position</a>
+        <a href="overflow.html"><span class="lesson-number">20</span>CSS Overflow</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">ADVANCED CSS</p>
+        <a href="flexbox.html"><span class="lesson-number">21</span>CSS Flexbox</a>
+        <a href="grid.html"><span class="lesson-number">22</span>CSS Grid</a>
+        <a href="responsive.html"><span class="lesson-number">23</span>Responsive Design</a>
+        <a href="transitions.html"><span class="lesson-number">24</span>CSS Transitions</a>
+        <a href="animations.html"><span class="lesson-number">25</span>CSS Animations</a>
+        <a href="transform.html"><span class="lesson-number">26</span>CSS Transform</a>
+        <a href="variables.html"><span class="lesson-number">27</span>CSS Variables</a>
+        <a href="pseudo-classes.html"><span class="lesson-number">28</span>Pseudo Classes</a>
+        <a href="pseudo-elements.html"><span class="lesson-number">29</span>Pseudo Elements</a>
+        <a href="best-practices.html"><span class="lesson-number">30</span>CSS Best Practices</a>
+    </div>
+
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../tutorials.html">Tutorials</a>
+        <span>/</span>
+        <span>CSS</span>
+        <span>/</span>
+        <span>CSS Backgrounds</span>
+    </div>
+
+    <div class="lesson-tag">CSS FUNDAMENTALS · LESSON 06</div>
+
+    <h1>CSS Backgrounds</h1>
+
+    <p class="subtitle">
+        Learn how to style the background of HTML elements using
+        colors, images, gradients, positioning and background effects.
+    </p>
+
+    <div class="lesson-meta">
+        <span>📘 Beginner Level</span>
+        <span>⏱ 30 Minutes</span>
+        <span>🎨 Practical Learning</span>
+    </div>
+
+    <section class="lesson-section">
+        <h2>What are CSS Backgrounds?</h2>
+
+        <p>
+            CSS background properties allow developers to add colors,
+            images and visual effects behind HTML elements.
+        </p>
+
+        <p>
+            Background styling can be applied to the entire webpage
+            or individual elements such as div, section and buttons.
+        </p>
+
+        <div class="info-box">
+            <strong>Remember:</strong>
+            CSS backgrounds help create attractive sections,
+            banners, cards and complete website designs.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>1. Background Color</h2>
+
+        <p>
+            The background-color property sets the background color
+            of an HTML element.
+        </p>
+
+        <div class="code-block">
+<pre><code>body {
+    background-color: lightblue;
+}
+
+.box {
+    background-color: yellow;
+}</code></pre>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;">
+            <div style="background:#dbeafe;padding:25px;text-align:center;border-radius:8px;">Light Blue</div>
+            <div style="background:#dcfce7;padding:25px;text-align:center;border-radius:8px;">Light Green</div>
+            <div style="background:#fef3c7;padding:25px;text-align:center;border-radius:8px;">Light Yellow</div>
+            <div style="background:#fce7f3;padding:25px;text-align:center;border-radius:8px;">Light Pink</div>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>2. Background Image</h2>
+
+        <p>
+            The background-image property displays an image behind
+            the content of an element.
+        </p>
+
+        <div class="code-block">
+<pre><code>body {
+    background-image: url("background.jpg");
+}</code></pre>
+        </div>
+
+        <p>
+            The url() function specifies the image location.
+            You can use a relative file path or an image URL.
+        </p>
+
+        <div class="info-box">
+            Keep your image inside your project assets folder and
+            use the correct relative path.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>3. Background Repeat</h2>
+
+        <p>
+            The background-repeat property controls whether a
+            background image repeats.
+        </p>
+
+        <div class="code-block">
+<pre><code>/* Repeat in both directions */
+.box {
+    background-repeat: repeat;
+}
+
+/* No repetition */
+.box {
+    background-repeat: no-repeat;
+}
+
+/* Repeat horizontally */
+.box {
+    background-repeat: repeat-x;
+}
+
+/* Repeat vertically */
+.box {
+    background-repeat: repeat-y;
+}</code></pre>
+        </div>
+
+        <ul class="learning-list">
+            <li><strong>repeat:</strong> Repeats horizontally and vertically.</li>
+            <li><strong>no-repeat:</strong> Displays only once.</li>
+            <li><strong>repeat-x:</strong> Repeats horizontally.</li>
+            <li><strong>repeat-y:</strong> Repeats vertically.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4. Background Position</h2>
+
+        <p>
+            The background-position property specifies where the
+            background image is placed.
+        </p>
+
+        <div class="code-block">
+<pre><code>.box {
+    background-position: center;
+}
+
+.box {
+    background-position: top right;
+}
+
+.box {
+    background-position: bottom left;
+}</code></pre>
+        </div>
+
+        <p>Common values include:</p>
+
+        <ul class="learning-list">
+            <li>left top</li>
+            <li>center center</li>
+            <li>right bottom</li>
+            <li>50% 50%</li>
+        </ul>
+    </section>
+
+    <section class="lesson-section">
+        <h2>5. Background Size</h2>
+
+        <p>
+            The background-size property controls the size of
+            a background image.
+        </p>
+
+        <div class="code-block">
+<pre><code>/* Original image size */
+.box {
+    background-size: auto;
+}
+
+/* Cover the entire element */
+.box {
+    background-size: cover;
+}
+
+/* Fit the entire image */
+.box {
+    background-size: contain;
+}
+
+/* Custom dimensions */
+.box {
+    background-size: 300px 200px;
+}</code></pre>
+        </div>
+
+        <ul class="learning-list">
+            <li><strong>cover:</strong> Covers the whole element, possibly cropping the image.</li>
+            <li><strong>contain:</strong> Fits the entire image inside the element.</li>
+            <li><strong>auto:</strong> Uses the image's intrinsic size.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-section">
+        <h2>6. Background Attachment</h2>
+
+        <p>
+            The background-attachment property controls whether
+            a background image scrolls with the page or stays fixed
+            relative to the viewport.
+        </p>
+
+        <div class="code-block">
+<pre><code>body {
+    background-image: url("background.jpg");
+    background-attachment: fixed;
+}</code></pre>
+        </div>
+
+        <ul class="learning-list">
+            <li><strong>scroll:</strong> Background scrolls with the element.</li>
+            <li><strong>fixed:</strong> Background stays fixed relative to the viewport.</li>
+            <li><strong>local:</strong> Background scrolls with the element's contents.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-section">
+        <h2>7. Background Gradient</h2>
+
+        <p>
+            CSS gradients create smooth transitions between two
+            or more colors without needing an image file.
+        </p>
+
+        <h3 style="margin-top:20px;">Linear Gradient</h3>
+
+        <div class="code-block">
+<pre><code>.box {
+    background: linear-gradient(
+        to right,
+        blue,
+        purple
+    );
+}</code></pre>
+        </div>
+
+        <div style="height:110px;border-radius:10px;background:linear-gradient(to right,#2563eb,#9333ea);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;">
+            Linear Gradient
+        </div>
+
+        <h3 style="margin-top:25px;">Radial Gradient</h3>
+
+        <div class="code-block">
+<pre><code>.box {
+    background: radial-gradient(
+        circle,
+        yellow,
+        orange,
+        red
+    );
+}</code></pre>
+        </div>
+
+        <div style="height:110px;border-radius:10px;background:radial-gradient(circle,#fde047,#f97316,#dc2626);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;">
+            Radial Gradient
+        </div>
+
+        <h3 style="margin-top:25px;">Conic Gradient</h3>
+
+        <div class="code-block">
+<pre><code>.box {
+    background: conic-gradient(
+        red,
+        yellow,
+        green,
+        blue,
+        red
+    );
+}</code></pre>
+        </div>
+
+        <div style="height:110px;border-radius:10px;background:conic-gradient(red,yellow,green,blue,red);"></div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>8. Background Shorthand Property</h2>
+
+        <p>
+            The background shorthand property allows you to set
+            multiple background properties in one declaration.
+        </p>
+
+        <div class="code-block">
+<pre><code>.hero {
+    background:
+        #1e40af
+        url("banner.jpg")
+        no-repeat
+        center / cover;
+}</code></pre>
+        </div>
+
+        <p>
+            This example sets a background color, image, repeat
+            behavior, position and size.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>9. Multiple Background Images</h2>
+
+        <p>
+            CSS allows multiple background images on the same element.
+            Separate each background layer using a comma.
+        </p>
+
+        <div class="code-block">
+<pre><code>.box {
+    background-image:
+        url("top-image.png"),
+        url("bottom-image.png");
+
+    background-position:
+        right top,
+        left bottom;
+
+    background-repeat: no-repeat;
+}</code></pre>
+        </div>
+
+        <p>
+            The first image is painted above the second image.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>10. Background Clip and Origin</h2>
+
+        <p>
+            These properties control how background painting and
+            background positioning relate to an element's box.
+        </p>
+
+        <div class="code-block">
+<pre><code>.box {
+    background-clip: padding-box;
+    background-origin: content-box;
+}</code></pre>
+        </div>
+
+        <ul class="learning-list">
+            <li><strong>background-clip:</strong> Controls the area where the background is painted.</li>
+            <li><strong>background-origin:</strong> Controls the positioning area of the background image.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-section">
+        <h2>CSS Background Properties Summary</h2>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead>
+                    <tr style="background:#eff6ff;color:#1e40af;">
+                        <th style="padding:12px;text-align:left;">Property</th>
+                        <th style="padding:12px;text-align:left;">Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-color</td><td>Sets background color</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-image</td><td>Sets background image</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-repeat</td><td>Controls image repetition</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-position</td><td>Sets image position</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-size</td><td>Controls image size</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-attachment</td><td>Controls scrolling behavior</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-clip</td><td>Sets background painting area</td></tr>
+                    <tr><td style="padding:11px;border-bottom:1px solid #e2e8f0;">background-origin</td><td>Sets image positioning area</td></tr>
+                    <tr><td style="padding:11px;">background</td><td>Shorthand property</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>Try It Yourself – Live CSS Editor</h2>
+
+        <p>
+            Change the background color, gradient and background
+            properties. Click Run Code to view the result.
+        </p>
+
+        <div class="editor-container">
+
+            <div class="editor-header">
+                <span>HTML + CSS Editor</span>
+                <button id="runBtn">▶ Run Code</button>
+            </div>
+
+            <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+    background-color: #eff6ff;
+}
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #9333ea
+    );
+
+    color: white;
+    padding: 50px 20px;
+    border-radius: 15px;
+    background-size: cover;
+}
+
+.card {
+    background-color: white;
+    color: #334155;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+button {
+    background-color: white;
+    color: #2563eb;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>CSS Backgrounds</h1>
+    <p>Learn beautiful background styles.</p>
+    <button>Explore More</button>
+</div>
+
+<div class="card">
+    <h2>Welcome to Incisive Programming</h2>
+    <p>Practise CSS background properties.</p>
+</div>
+
+</body>
+</html></textarea>
+
+            <div class="output-heading">LIVE OUTPUT</div>
+
+            <iframe id="outputFrame" title="CSS Background Output"></iframe>
+
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>What Did You Learn?</h2>
+
+        <ul class="learning-list">
+            <li>Background colors and images.</li>
+            <li>Background repeat and position.</li>
+            <li>Background size and attachment.</li>
+            <li>Linear, radial and conic gradients.</li>
+            <li>Background shorthand property.</li>
+            <li>Multiple background images.</li>
+            <li>Background clip and origin.</li>
+            <li>Practical background styling.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <div>
+            <span>LESSON 06</span>
+            <h3>Excellent! Keep learning CSS.</h3>
+        </div>
+
+        <a href="colors.html" class="next-btn">← Previous Lesson</a>
+        <a href="borders.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+    <footer class="footer">
+        © 2026 Incisive Programming. Learn today. Build tomorrow.
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

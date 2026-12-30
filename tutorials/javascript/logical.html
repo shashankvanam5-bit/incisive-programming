@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Logical Operators - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html" class="active">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Logical Operators
+    </div>
+
+    <h1>JavaScript Logical Operators</h1>
+
+    <p>
+        Logical operators are used to combine multiple conditions
+        or reverse a Boolean condition. They are commonly used
+        in if statements and decision-making programs.
+    </p>
+
+    <section>
+        <h2>1. Types of Logical Operators</h2>
+
+        <ul class="learning-list">
+            <li>&amp;&amp; — Logical AND</li>
+            <li>|| — Logical OR</li>
+            <li>! — Logical NOT</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. Logical AND (&amp;&amp;)</h2>
+
+        <p>
+            The AND operator returns true only when both conditions
+            are true.
+        </p>
+
+        <pre><code>let age = 25;
+let hasID = true;
+
+console.log(age >= 18 && hasID);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+
+        <h3>AND Truth Table</h3>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Condition A</th>
+                        <th>Condition B</th>
+                        <th>A &amp;&amp; B</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>true</td><td>true</td><td>true</td></tr>
+                    <tr><td>true</td><td>false</td><td>false</td></tr>
+                    <tr><td>false</td><td>true</td><td>false</td></tr>
+                    <tr><td>false</td><td>false</td><td>false</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Logical OR (||)</h2>
+
+        <p>
+            The OR operator returns true if at least one condition
+            is true. It returns false only when both conditions are false.
+        </p>
+
+        <pre><code>let hasEmail = false;
+let hasPhone = true;
+
+console.log(hasEmail || hasPhone);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+
+        <h3>OR Truth Table</h3>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Condition A</th>
+                        <th>Condition B</th>
+                        <th>A || B</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>true</td><td>true</td><td>true</td></tr>
+                    <tr><td>true</td><td>false</td><td>true</td></tr>
+                    <tr><td>false</td><td>true</td><td>true</td></tr>
+                    <tr><td>false</td><td>false</td><td>false</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Logical NOT (!)</h2>
+
+        <p>
+            The NOT operator reverses a Boolean value.
+            True becomes false, and false becomes true.
+        </p>
+
+        <pre><code>let isLoggedIn = true;
+
+console.log(!isLoggedIn);
+
+let isAdmin = false;
+
+console.log(!isAdmin);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>false
+true</code></pre>
+
+        <h3>NOT Truth Table</h3>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Condition</th>
+                        <th>!Condition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>true</td><td>false</td></tr>
+                    <tr><td>false</td><td>true</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Combining Multiple Conditions</h2>
+
+        <p>
+            We can combine more than two conditions using logical operators.
+        </p>
+
+        <pre><code>let age = 22;
+let hasID = true;
+let hasTicket = true;
+
+let canEnter = age >= 18 && hasID && hasTicket;
+
+console.log(canEnter);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Short-Circuit Evaluation</h2>
+
+        <p>
+            JavaScript sometimes skips evaluating the second operand
+            when the first operand already determines the result.
+        </p>
+
+        <h3>AND Short-Circuit</h3>
+
+        <pre><code>let result = false && console.log("Hello");
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>false</code></pre>
+
+        <h3>OR Short-Circuit</h3>
+
+        <pre><code>let result = true || console.log("Hello");
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+
+        <div class="js-note">
+            <strong>Remember:</strong> In both examples, console.log("Hello")
+            is not executed because JavaScript can determine the result
+            from the first operand.
+        </div>
+    </section>
+
+    <section>
+        <h2>7. Real-World Example</h2>
+
+        <p>
+            A student can attend an exam if they meet the minimum
+            attendance requirement and have an admit card.
+        </p>
+
+        <pre><code>let attendance = 85;
+let hasAdmitCard = true;
+
+let eligible = attendance >= 75 && hasAdmitCard;
+
+console.log("Exam Eligible:", eligible);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Exam Eligible: true</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Logical Operators Summary</h2>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Name</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>&amp;&amp;</td>
+                        <td>AND</td>
+                        <td>Both conditions must be true</td>
+                    </tr>
+                    <tr>
+                        <td>||</td>
+                        <td>OR</td>
+                        <td>At least one condition must be true</td>
+                    </tr>
+                    <tr>
+                        <td>!</td>
+                        <td>NOT</td>
+                        <td>Reverses the Boolean value</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>9. Try It Yourself</h2>
+
+        <p>
+            Change the values and click Run Code to experiment
+            with logical operators.
+        </p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let age = 24;
+let hasLicense = true;
+let hasExperience = false;
+
+console.log("Can Drive:", age >= 18 && hasLicense);
+
+console.log("Eligible:", age >= 18 || hasExperience);
+
+console.log("No License:", !hasLicense);
+
+let isStudent = true;
+let hasID = true;
+
+console.log("Student Access:", isStudent && hasID);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>10. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>&amp;&amp; returns true when both conditions are true.</li>
+            <li>|| returns true when at least one condition is true.</li>
+            <li>! reverses a Boolean value.</li>
+            <li>Logical operators help combine multiple conditions.</li>
+            <li>JavaScript uses short-circuit evaluation.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="comparison.html" class="prev-btn">← Previous Lesson</a>
+        <a href="strings.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

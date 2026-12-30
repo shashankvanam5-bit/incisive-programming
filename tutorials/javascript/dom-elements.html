@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM Elements - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. Statements</a>
+    <a href="variables.html">05. Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. Strings</a>
+    <a href="numbers.html">14. Numbers</a>
+    <a href="booleans.html">15. Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="while-loop.html">20. While Loop</a>
+    <a href="functions.html">21. Functions</a>
+    <a href="parameters.html">22. Function Parameters</a>
+    <a href="objects.html">23. Objects</a>
+    <a href="arrays.html">24. Arrays</a>
+    <a href="array-methods.html">25. Array Methods</a>
+    <a href="events.html">26. JavaScript Events</a>
+    <a href="dom.html">27. HTML DOM</a>
+    <a href="dom-elements.html" class="active">28. DOM Elements</a>
+    <a href="dom-html.html">29. DOM HTML</a>
+    <a href="dom-css.html">30. DOM CSS</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="index.html">JavaScript</a> /
+        DOM Elements
+    </div>
+
+    <h1>JavaScript DOM Elements</h1>
+
+    <p>
+        JavaScript DOM Elements allow us to select, access,
+        create, change and remove HTML elements dynamically.
+        We can use different DOM methods to interact with web pages.
+    </p>
+
+    <div class="js-note">
+        <strong>Why DOM Elements?</strong>
+        <p>
+            DOM methods help JavaScript find specific HTML elements
+            and perform operations on them without reloading the page.
+        </p>
+    </div>
+
+    <h2>1. Finding HTML Elements by ID</h2>
+
+    <p>
+        The <code>getElementById()</code> method selects an HTML
+        element using its unique ID.
+    </p>
+
+    <pre><code>const heading = document.getElementById("title");
+
+heading.textContent = "Hello JavaScript";</code></pre>
+
+    <div class="js-demo">
+        <h3 id="idExample">Original Heading</h3>
+        <button onclick="findById()">Find Element by ID</button>
+    </div>
+
+    <h2>2. Finding Elements by Class Name</h2>
+
+    <p>
+        The <code>getElementsByClassName()</code> method returns
+        a collection of elements with the specified class name.
+    </p>
+
+    <pre><code>const items = document.getElementsByClassName("item");
+
+items[0].textContent = "Updated First Item";</code></pre>
+
+    <div class="js-demo">
+        <p class="classItem">First Item</p>
+        <p class="classItem">Second Item</p>
+        <p class="classItem">Third Item</p>
+
+        <button onclick="findByClass()">Update First Item</button>
+    </div>
+
+    <h2>3. Finding Elements by Tag Name</h2>
+
+    <p>
+        The <code>getElementsByTagName()</code> method selects
+        elements using their HTML tag name.
+    </p>
+
+    <pre><code>const paragraphs = document.getElementsByTagName("p");
+
+paragraphs[0].style.color = "blue";</code></pre>
+
+    <div class="js-demo" id="tagDemo">
+        <p>Paragraph One</p>
+        <p>Paragraph Two</p>
+        <p>Paragraph Three</p>
+
+        <button onclick="findByTag()">Change Paragraph Colors</button>
+    </div>
+
+    <h2>4. Finding Elements Using querySelector()</h2>
+
+    <p>
+        The <code>querySelector()</code> method returns the first
+        element that matches a CSS selector.
+    </p>
+
+    <pre><code>const element = document.querySelector(".myBox");
+
+element.style.backgroundColor = "lightblue";</code></pre>
+
+    <div class="js-demo">
+        <div class="myBox" style="padding:15px; background:#e2e8f0;">
+            Select this box using querySelector().
+        </div>
+
+        <button onclick="selectOne()">Select First Matching Element</button>
+    </div>
+
+    <h2>5. Finding Multiple Elements Using querySelectorAll()</h2>
+
+    <p>
+        The <code>querySelectorAll()</code> method returns all elements
+        matching the specified CSS selector.
+    </p>
+
+    <pre><code>const elements = document.querySelectorAll(".box");
+
+elements.forEach(function(element) {
+    element.style.color = "blue";
+});</code></pre>
+
+    <div class="js-demo">
+        <p class="multiBox">Box One</p>
+        <p class="multiBox">Box Two</p>
+        <p class="multiBox">Box Three</p>
+
+        <button onclick="selectAll()">Select All Elements</button>
+    </div>
+
+    <h2>6. Changing HTML Attributes</h2>
+
+    <p>
+        JavaScript can read and change HTML attributes using
+        <code>getAttribute()</code> and <code>setAttribute()</code>.
+    </p>
+
+    <pre><code>const image = document.getElementById("myImage");
+
+image.setAttribute("alt", "New image description");
+
+console.log(image.getAttribute("alt"));</code></pre>
+
+    <div class="js-demo">
+        <img
+            id="attributeImage"
+            src="https://placehold.co/300x120?text=DOM+Image"
+            alt="Sample image"
+            style="max-width:100%;"
+        >
+
+        <p id="attributeMessage">Original image description.</p>
+
+        <button onclick="changeAttribute()">Change Image Attribute</button>
+    </div>
+
+    <h2>7. Adding and Removing CSS Classes</h2>
+
+    <p>
+        The <code>classList</code> property provides methods to
+        add, remove, toggle and check CSS classes.
+    </p>
+
+    <pre><code>element.classList.add("active");
+
+element.classList.remove("active");
+
+element.classList.toggle("active");
+
+element.classList.contains("active");</code></pre>
+
+    <div class="js-demo">
+        <style>
+            .highlightBox {
+                background: #2563eb;
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+            }
+        </style>
+
+        <div id="classListDemo" style="padding:15px; border:1px solid #94a3b8;">
+            Click the button to toggle the CSS class.
+        </div>
+
+        <br>
+        <button onclick="toggleClass()">Toggle Class</button>
+    </div>
+
+    <h2>8. Creating and Adding Elements</h2>
+
+    <p>
+        Use <code>createElement()</code> to create a new element
+        and <code>appendChild()</code> to add it to another element.
+    </p>
+
+    <pre><code>const newParagraph = document.createElement("p");
+
+newParagraph.textContent = "New Paragraph";
+
+document.body.appendChild(newParagraph);</code></pre>
+
+    <div class="js-demo">
+        <div id="createdElements"></div>
+        <button onclick="createNewElement()">Create New Element</button>
+    </div>
+
+    <h2>9. Removing Elements</h2>
+
+    <p>
+        The <code>remove()</code> method removes an HTML element
+        from the document.
+    </p>
+
+    <pre><code>const element = document.getElementById("removeMe");
+
+element.remove();</code></pre>
+
+    <div class="js-demo">
+        <p id="removeMe">This element can be removed.</p>
+        <button onclick="removeDemoElement()">Remove Element</button>
+    </div>
+
+    <h2>10. DOM Elements Practice Editor</h2>
+
+    <p>
+        Try selecting and changing HTML elements using JavaScript.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>JavaScript DOM Elements Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false"><h2 id="title">Welcome to DOM Elements</h2>
+
+<p class="message">Learn JavaScript step by step.</p>
+
+<button onclick="updateContent()">Update Content</button>
+
+<script>
+function updateContent() {
+    document.getElementById("title").textContent =
+        "DOM Element Updated!";
+
+    document.querySelector(".message").style.color = "blue";
+}
+</script></textarea>
+
+        <h3>Output</h3>
+
+        <iframe
+            id="outputFrame"
+            title="DOM Elements Output"
+            sandbox="allow-scripts">
+        </iframe>
+    </div>
+
+    <h2>11. Important DOM Methods</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>getElementById()</td>
+                    <td>Finds an element by ID.</td>
+                </tr>
+                <tr>
+                    <td>getElementsByClassName()</td>
+                    <td>Finds elements by class name.</td>
+                </tr>
+                <tr>
+                    <td>getElementsByTagName()</td>
+                    <td>Finds elements by tag name.</td>
+                </tr>
+                <tr>
+                    <td>querySelector()</td>
+                    <td>Finds the first matching element.</td>
+                </tr>
+                <tr>
+                    <td>querySelectorAll()</td>
+                    <td>Finds all matching elements.</td>
+                </tr>
+                <tr>
+                    <td>getAttribute()</td>
+                    <td>Reads an attribute value.</td>
+                </tr>
+                <tr>
+                    <td>setAttribute()</td>
+                    <td>Changes an attribute value.</td>
+                </tr>
+                <tr>
+                    <td>classList.add()</td>
+                    <td>Adds a CSS class.</td>
+                </tr>
+                <tr>
+                    <td>appendChild()</td>
+                    <td>Adds a child element.</td>
+                </tr>
+                <tr>
+                    <td>remove()</td>
+                    <td>Removes an element.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>12. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>Finding elements by ID, class and tag name.</li>
+        <li>Using querySelector() and querySelectorAll().</li>
+        <li>Reading and changing HTML attributes.</li>
+        <li>Adding and removing CSS classes.</li>
+        <li>Creating new HTML elements.</li>
+        <li>Removing existing HTML elements.</li>
+        <li>Practicing DOM methods in a live editor.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="dom.html">← Previous: HTML DOM</a>
+        <a href="dom-html.html">Next: DOM HTML →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script>
+function findById() {
+    document.getElementById("idExample").textContent =
+        "Element selected using getElementById()!";
+}
+
+function findByClass() {
+    const items = document.getElementsByClassName("classItem");
+    items[0].textContent = "First Item Updated!";
+    items[0].style.color = "#2563eb";
+}
+
+function findByTag() {
+    const paragraphs = document.querySelectorAll("#tagDemo p");
+
+    paragraphs.forEach(function (paragraph) {
+        paragraph.style.color = "#2563eb";
+        paragraph.style.fontWeight = "bold";
+    });
+}
+
+function selectOne() {
+    const element = document.querySelector(".myBox");
+    element.style.backgroundColor = "#dbeafe";
+    element.style.border = "2px solid #2563eb";
+}
+
+function selectAll() {
+    const elements = document.querySelectorAll(".multiBox");
+
+    elements.forEach(function (element) {
+        element.style.color = "#2563eb";
+        element.style.fontWeight = "bold";
+    });
+}
+
+function changeAttribute() {
+    const image = document.getElementById("attributeImage");
+
+    image.setAttribute("alt", "Updated image description");
+
+    document.getElementById("attributeMessage").textContent =
+        "New alt attribute: " + image.getAttribute("alt");
+}
+
+function toggleClass() {
+    document.getElementById("classListDemo")
+        .classList.toggle("highlightBox");
+}
+
+function createNewElement() {
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = "A new element was created using JavaScript!";
+
+    document.getElementById("createdElements")
+        .appendChild(paragraph);
+}
+
+function removeDemoElement() {
+    const element = document.getElementById("removeMe");
+
+    if (element) {
+        element.remove();
+    }
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

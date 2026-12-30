@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transform - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .transform-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .transform-card {
+            width: 150px;
+            height: 120px;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: transform 0.5s ease;
+        }
+
+        .translate:hover { transform: translate(20px, 15px); }
+        .rotate:hover { transform: rotate(25deg); }
+        .scale:hover { transform: scale(1.2); }
+        .skew:hover { transform: skew(15deg, 5deg); }
+
+        .origin:hover {
+            transform: rotate(35deg);
+            transform-origin: top left;
+        }
+
+        .three-d:hover {
+            transform: perspective(500px) rotateY(45deg);
+        }
+
+        .transform-note {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 6px;
+            margin: 15px 0;
+            color: #1e293b;
+        }
+
+        .demo-label {
+            width: 150px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 8px;
+            color: #475569;
+        }
+
+        .transform-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html" class="active">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / CSS / Transform
+        </div>
+
+        <h1>Lesson 26: CSS Transform</h1>
+
+        <p>
+            CSS Transform is used to move, rotate, scale, and skew HTML
+            elements without changing the normal document flow.
+        </p>
+
+        <div class="transform-note">
+            <strong>Important:</strong> CSS Transform changes the visual
+            appearance and position of an element. It does not normally
+            change the space originally occupied by that element.
+        </div>
+
+        <section id="introduction">
+            <h2>1. What is CSS Transform?</h2>
+
+            <p>
+                The CSS <code>transform</code> property allows you to apply
+                different visual transformations to HTML elements.
+            </p>
+
+            <pre><code>.box {
+    transform: rotate(20deg);
+}</code></pre>
+
+            <p>Common transform functions include:</p>
+
+            <ul class="learning-list">
+                <li>translate() – Moves an element.</li>
+                <li>rotate() – Rotates an element.</li>
+                <li>scale() – Changes the size of an element.</li>
+                <li>skew() – Slants an element.</li>
+                <li>perspective() – Creates a 3D perspective effect.</li>
+            </ul>
+        </section>
+
+        <section id="translate">
+            <h2>2. CSS Translate</h2>
+
+            <p>
+                The <code>translate()</code> function moves an element
+                horizontally and vertically.
+            </p>
+
+            <pre><code>.box {
+    transform: translate(30px, 20px);
+}</code></pre>
+
+            <p>
+                First value represents horizontal movement (X-axis).
+                Second value represents vertical movement (Y-axis).
+            </p>
+
+            <h3>Live Example – Hover over the box</h3>
+
+            <div class="transform-demo">
+                <div class="transform-item">
+                    <div class="transform-card translate">Translate</div>
+                    <div class="demo-label">Move X and Y</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rotate">
+            <h2>3. CSS Rotate</h2>
+
+            <p>
+                The <code>rotate()</code> function rotates an element
+                clockwise or anticlockwise.
+            </p>
+
+            <pre><code>.box {
+    transform: rotate(45deg);
+}</code></pre>
+
+            <p>Examples:</p>
+
+            <ul class="learning-list">
+                <li>rotate(45deg) – Rotates clockwise by 45 degrees.</li>
+                <li>rotate(-45deg) – Rotates anticlockwise by 45 degrees.</li>
+                <li>rotate(180deg) – Rotates by 180 degrees.</li>
+            </ul>
+
+            <div class="transform-demo">
+                <div class="transform-item">
+                    <div class="transform-card rotate">Rotate</div>
+                    <div class="demo-label">Hover to rotate</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scale">
+            <h2>4. CSS Scale</h2>
+
+            <p>
+                The <code>scale()</code> function increases or decreases
+                the size of an element.
+            </p>
+
+            <pre><code>.box {
+    transform: scale(1.5);
+}</code></pre>
+
+            <ul class="learning-list">
+                <li>scale(1) – Original size.</li>
+                <li>scale(1.5) – 150% size.</li>
+                <li>scale(0.5) – 50% size.</li>
+                <li>scale(2) – Double size.</li>
+            </ul>
+
+            <div class="transform-demo">
+                <div class="transform-item">
+                    <div class="transform-card scale">Scale</div>
+                    <div class="demo-label">Hover to enlarge</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skew">
+            <h2>5. CSS Skew</h2>
+
+            <p>
+                The <code>skew()</code> function slants an element
+                along the X-axis and Y-axis.
+            </p>
+
+            <pre><code>.box {
+    transform: skew(20deg, 10deg);
+}</code></pre>
+
+            <div class="transform-demo">
+                <div class="transform-item">
+                    <div class="transform-card skew">Skew</div>
+                    <div class="demo-label">Hover to skew</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="origin">
+            <h2>6. CSS Transform Origin</h2>
+
+            <p>
+                The <code>transform-origin</code> property specifies
+                the point around which an element is transformed.
+            </p>
+
+            <pre><code>.box {
+    transform: rotate(45deg);
+    transform-origin: top left;
+}</code></pre>
+
+            <p>Common values:</p>
+
+            <ul class="learning-list">
+                <li>center</li>
+                <li>top left</li>
+                <li>top right</li>
+                <li>bottom left</li>
+                <li>bottom right</li>
+            </ul>
+
+            <div class="transform-demo">
+                <div class="transform-item">
+                    <div class="transform-card origin">Origin</div>
+                    <div class="demo-label">Top-left rotation point</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="multiple">
+            <h2>7. Multiple Transform Functions</h2>
+
+            <p>
+                You can combine multiple transform functions in a
+                single transform property.
+            </p>
+
+            <pre><code>.box {
+    transform: translate(20px, 10px)
+               rotate(15deg)
+               scale(1.2);
+}</code></pre>
+
+            <p>
+                The functions are applied in the order written.
+                Changing their order can change the final result.
+            </p>
+        </section>
+
+        <section id="three-d">
+            <h2>8. CSS 3D Transform</h2>
+
+            <p>
+                CSS supports 3D transformations using X, Y, and Z axes.
+            </p>
+
+            <pre><code>.box {
+    transform: perspective(500px) rotateY(45deg);
+}</code></pre>
+
+            <p>Some useful 3D transform functions:</p>
+
+            <ul class="learning-list">
+                <li>rotateX() – Rotates around the X-axis.</li>
+                <li>rotateY() – Rotates around the Y-axis.</li>
+                <li>rotateZ() – Rotates around the Z-axis.</li>
+                <li>translateZ() – Moves along the Z-axis.</li>
+                <li>scale3d() – Scales in three dimensions.</li>
+            </ul>
+
+            <div class="transform-demo">
+                <div class="transform-item">
+                    <div class="transform-card three-d">3D Rotate</div>
+                    <div class="demo-label">Hover for 3D effect</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="editor">
+            <h2>9. Try It Yourself – Live CSS Editor</h2>
+
+            <p>
+                Change the CSS code and click Run Code to see the output.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" class="editor" spellcheck="false">.box {
+    width: 120px;
+    height: 120px;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin: 40px;
+    transition: transform 0.4s ease;
+
+    transform: rotate(20deg) scale(1.1);
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <iframe id="outputFrame" title="CSS transform output"></iframe>
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>10. Lesson Summary</h2>
+
+            <ul class="learning-list">
+                <li>Transform changes the visual appearance of elements.</li>
+                <li>Translate moves an element.</li>
+                <li>Rotate turns an element.</li>
+                <li>Scale changes its size.</li>
+                <li>Skew slants an element.</li>
+                <li>Transform-origin changes the transformation point.</li>
+                <li>3D transforms work with X, Y, and Z axes.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="animations.html">← Previous Lesson</a>
+            <a href="variables.html">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

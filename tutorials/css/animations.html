@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animations - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html" class="active">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / CSS Animations
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 25: CSS Animations</h1>
+
+            <p>
+                CSS Animations allow HTML elements to change styles
+                over time without requiring JavaScript. They are
+                useful for loading indicators, moving objects,
+                attention effects and interactive interfaces.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand CSS animations.</li>
+                    <li>Learn @keyframes.</li>
+                    <li>Understand animation-name and duration.</li>
+                    <li>Learn animation-delay and iteration-count.</li>
+                    <li>Understand animation-direction and fill-mode.</li>
+                    <li>Create practical animation effects.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is CSS Animation?</h2>
+
+            <p>
+                CSS animations allow an element to change from one
+                style to another through a sequence of keyframes.
+            </p>
+
+            <pre><code>@keyframes example {
+    from {
+        background-color: blue;
+    }
+
+    to {
+        background-color: red;
+    }
+}
+
+.box {
+    animation: example 2s;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Animation Example</h3>
+
+                <style>
+                    @keyframes colorChangeDemo {
+                        from { background: #2563eb; }
+                        to { background: #dc2626; }
+                    }
+
+                    .color-animation-demo {
+                        width: 160px;
+                        height: 90px;
+                        background: #2563eb;
+                        color: white;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 8px;
+                        animation: colorChangeDemo 2s infinite alternate;
+                    }
+                </style>
+
+                <div class="color-animation-demo">
+                    Animated Box
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. What are Keyframes?</h2>
+
+            <p>
+                Keyframes define the styles an animation has at
+                different points during its timeline.
+            </p>
+
+            <h3>Using From and To</h3>
+
+            <pre><code>@keyframes moveBox {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(200px);
+    }
+}</code></pre>
+
+            <h3>Using Percentages</h3>
+
+            <pre><code>@keyframes colorAnimation {
+    0% {
+        background-color: red;
+    }
+
+    50% {
+        background-color: yellow;
+    }
+
+    100% {
+        background-color: green;
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Animation Name</h2>
+
+            <p>
+                The animation-name property specifies the name
+                of the @keyframes animation to apply.
+            </p>
+
+            <pre><code>@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100px);
+    }
+}
+
+.box {
+    animation-name: slide;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Animation Duration</h2>
+
+            <p>
+                The animation-duration property specifies how long
+                one complete animation cycle takes.
+            </p>
+
+            <pre><code>.box {
+    animation-name: slide;
+    animation-duration: 3s;
+}</code></pre>
+
+            <p>Examples:</p>
+
+            <pre><code>animation-duration: 1s;
+animation-duration: 2s;
+animation-duration: 500ms;</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Animation Timing Function</h2>
+
+            <p>
+                This property controls the speed pattern of
+                an animation.
+            </p>
+
+            <pre><code>.box {
+    animation-timing-function: ease-in-out;
+}</code></pre>
+
+            <h3>Common Values</h3>
+            <ul>
+                <li><code>linear</code> - Constant speed.</li>
+                <li><code>ease</code> - Starts and ends slowly.</li>
+                <li><code>ease-in</code> - Starts slowly.</li>
+                <li><code>ease-out</code> - Ends slowly.</li>
+                <li><code>ease-in-out</code> - Starts and ends slowly.</li>
+                <li><code>cubic-bezier()</code> - Custom timing curve.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Animation Delay</h2>
+
+            <p>
+                The animation-delay property defines how long
+                the browser waits before starting the animation.
+            </p>
+
+            <pre><code>.box {
+    animation-name: slide;
+    animation-duration: 2s;
+    animation-delay: 1s;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Animation Iteration Count</h2>
+
+            <p>
+                The animation-iteration-count property defines
+                how many times the animation should run.
+            </p>
+
+            <pre><code>.box {
+    animation-iteration-count: 3;
+}</code></pre>
+
+            <p>For continuous animation:</p>
+
+            <pre><code>.box {
+    animation-iteration-count: infinite;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Animation Direction</h2>
+
+            <p>
+                The animation-direction property controls
+                the direction in which an animation plays.
+            </p>
+
+            <ul>
+                <li><code>normal</code> - Plays forward.</li>
+                <li><code>reverse</code> - Plays backward.</li>
+                <li><code>alternate</code> - Alternates forward and backward.</li>
+                <li><code>alternate-reverse</code> - Starts backward and alternates.</li>
+            </ul>
+
+            <pre><code>.box {
+    animation-direction: alternate;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Animation Fill Mode</h2>
+
+            <p>
+                The animation-fill-mode property controls how
+                styles are applied before and after an animation.
+            </p>
+
+            <ul>
+                <li><code>none</code> - No styles are retained outside the animation.</li>
+                <li><code>forwards</code> - Retains the final keyframe styles.</li>
+                <li><code>backwards</code> - Applies the initial keyframe styles during the delay.</li>
+                <li><code>both</code> - Applies both backwards and forwards behavior.</li>
+            </ul>
+
+            <pre><code>.box {
+    animation-fill-mode: forwards;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Animation Play State</h2>
+
+            <p>
+                The animation-play-state property controls whether
+                an animation is running or paused.
+            </p>
+
+            <pre><code>.box {
+    animation-play-state: running;
+}
+
+.box:hover {
+    animation-play-state: paused;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Hover to Pause</h3>
+
+                <style>
+                    @keyframes movingDemo {
+                        from { transform: translateX(0); }
+                        to { transform: translateX(180px); }
+                    }
+
+                    .moving-demo {
+                        width: 80px;
+                        height: 60px;
+                        background: #16a34a;
+                        color: white;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 8px;
+                        animation: movingDemo 2s linear infinite alternate;
+                    }
+
+                    .moving-demo:hover {
+                        animation-play-state: paused;
+                    }
+                </style>
+
+                <div class="moving-demo">Move</div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Animation Shorthand</h2>
+
+            <p>
+                The animation shorthand combines multiple animation
+                properties into a single declaration.
+            </p>
+
+            <pre><code>.box {
+    animation: slide 2s ease-in-out 1s infinite alternate;
+}</code></pre>
+
+            <p>General syntax:</p>
+
+            <pre><code>animation:
+    name
+    duration
+    timing-function
+    delay
+    iteration-count
+    direction
+    fill-mode
+    play-state;</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Practical Example: Bouncing Ball</h2>
+
+            <p>
+                A bouncing ball can be created using keyframes
+                and the transform property.
+            </p>
+
+            <pre><code>@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-100px);
+    }
+}
+
+.ball {
+    animation: bounce 1s ease-in-out infinite;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Bouncing Ball</h3>
+
+                <style>
+                    @keyframes bounceDemo {
+                        0%, 100% {
+                            transform: translateY(0);
+                        }
+                        50% {
+                            transform: translateY(-90px);
+                        }
+                    }
+
+                    .ball-demo {
+                        width: 55px;
+                        height: 55px;
+                        background: #2563eb;
+                        border-radius: 50%;
+                        animation: bounceDemo 1s ease-in-out infinite;
+                    }
+
+                    .ball-stage {
+                        height: 130px;
+                        display: flex;
+                        align-items: flex-end;
+                        padding-left: 20px;
+                        border-bottom: 3px solid #64748b;
+                    }
+                </style>
+
+                <div class="ball-stage">
+                    <div class="ball-demo"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Practical Example: Loading Spinner</h2>
+
+            <p>
+                CSS animations can create loading indicators
+                without using images or JavaScript.
+            </p>
+
+            <pre><code>@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #ddd;
+    border-top-color: blue;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Loading Spinner</h3>
+
+                <style>
+                    @keyframes spinnerDemo {
+                        to { transform: rotate(360deg); }
+                    }
+
+                    .spinner-demo {
+                        width: 55px;
+                        height: 55px;
+                        border: 6px solid #e2e8f0;
+                        border-top-color: #2563eb;
+                        border-radius: 50%;
+                        animation: spinnerDemo 1s linear infinite;
+                    }
+                </style>
+
+                <div class="spinner-demo"></div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. Practical Example: Pulse Effect</h2>
+
+            <p>
+                A pulse animation makes an element repeatedly grow
+                and shrink. It can highlight notifications or buttons.
+            </p>
+
+            <pre><code>@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.button {
+    animation: pulse 1s infinite;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Pulse Effect</h3>
+
+                <style>
+                    @keyframes pulseDemo {
+                        0%, 100% { transform: scale(1); }
+                        50% { transform: scale(1.1); }
+                    }
+
+                    .pulse-demo {
+                        display: inline-block;
+                        padding: 16px 28px;
+                        color: white;
+                        background: #2563eb;
+                        border-radius: 8px;
+                        animation: pulseDemo 1.2s infinite;
+                    }
+                </style>
+
+                <div class="pulse-demo">Notification</div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>15. CSS Animation Properties Reference</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>@keyframes</td>
+                        <td>Defines animation stages.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-name</td>
+                        <td>Selects the animation.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-duration</td>
+                        <td>Sets the animation duration.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-delay</td>
+                        <td>Sets the starting delay.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-timing-function</td>
+                        <td>Controls animation speed pattern.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-iteration-count</td>
+                        <td>Sets the number of repetitions.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-direction</td>
+                        <td>Controls animation direction.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-fill-mode</td>
+                        <td>Controls styles before and after animation.</td>
+                    </tr>
+                    <tr>
+                        <td>animation-play-state</td>
+                        <td>Runs or pauses an animation.</td>
+                    </tr>
+                    <tr>
+                        <td>animation</td>
+                        <td>Shorthand for animation properties.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>16. Live CSS Animation Editor</h2>
+
+            <p>
+                Modify the keyframes and animation properties.
+                Click Run Code to see the result.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+@keyframes moveAndColor {
+    0% {
+        transform: translateX(0);
+        background: #2563eb;
+    }
+
+    50% {
+        transform: translateX(120px) rotate(10deg);
+        background: #16a34a;
+    }
+
+    100% {
+        transform: translateX(240px);
+        background: #dc2626;
+    }
+}
+
+.box {
+    width: 100px;
+    height: 80px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+
+    animation: moveAndColor 3s ease-in-out infinite alternate;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Animation Demo</h2>
+
+<div class="box">
+    Animate
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS animation live preview"></iframe>
+
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>17. Animation Best Practices</h2>
+
+            <ul>
+                <li>Use animations only when they improve user experience.</li>
+                <li>Keep animation duration appropriate.</li>
+                <li>Prefer transform and opacity for smoother animations.</li>
+                <li>Avoid excessive movement and distracting effects.</li>
+                <li>Support users who prefer reduced motion.</li>
+            </ul>
+
+            <pre><code>@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>18. What You Learned</h2>
+
+            <ul>
+                <li>CSS animation fundamentals.</li>
+                <li>Keyframes and animation stages.</li>
+                <li>Animation duration and delay.</li>
+                <li>Timing functions and iteration count.</li>
+                <li>Animation direction and fill mode.</li>
+                <li>Bouncing ball and loading spinner effects.</li>
+                <li>Animation best practices.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="transitions.html" class="prev-btn">← Previous Lesson</a>
+            <a href="transform.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

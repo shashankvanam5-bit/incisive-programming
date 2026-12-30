@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Margins - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html" class="active">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Margins
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Margins</h1>
+            <p>
+                CSS margins create space outside an HTML element's border.
+                They help control the distance between elements on a webpage.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:26.66%"></div>
+            </div>
+            <p>Lesson 08 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is a CSS Margin?</h2>
+            <p>
+                A margin is the outer space around an element. It separates
+                one element from other elements.
+            </p>
+
+            <div style="background:#dbeafe;padding:10px;">
+                <div style="background:#2563eb;color:white;padding:20px;margin:25px;">
+                    This box has a 25px margin.
+                </div>
+            </div>
+
+            <pre><code>.box {
+    margin: 25px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Individual Margin Properties</h2>
+            <p>CSS allows you to control each side separately.</p>
+
+            <ul class="learning-list">
+                <li><strong>margin-top:</strong> Space above the element.</li>
+                <li><strong>margin-right:</strong> Space to the right.</li>
+                <li><strong>margin-bottom:</strong> Space below the element.</li>
+                <li><strong>margin-left:</strong> Space to the left.</li>
+            </ul>
+
+            <pre><code>.box {
+    margin-top: 10px;
+    margin-right: 20px;
+    margin-bottom: 30px;
+    margin-left: 40px;
+}</code></pre>
+
+            <div style="background:#dbeafe;padding:5px;">
+                <div style="background:#2563eb;color:white;padding:15px;
+                            margin-top:10px;margin-right:20px;
+                            margin-bottom:30px;margin-left:40px;">
+                    Individual margins example
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Margin Shorthand</h2>
+            <p>
+                The margin shorthand property lets you set all four margins
+                in a single declaration.
+            </p>
+
+            <h3>One Value</h3>
+            <pre><code>margin: 20px;</code></pre>
+            <p>All four sides receive 20px.</p>
+
+            <h3>Two Values</h3>
+            <pre><code>margin: 10px 20px;</code></pre>
+            <p>Top and bottom are 10px; left and right are 20px.</p>
+
+            <h3>Three Values</h3>
+            <pre><code>margin: 10px 20px 30px;</code></pre>
+            <p>Top is 10px, left and right are 20px, bottom is 30px.</p>
+
+            <h3>Four Values</h3>
+            <pre><code>margin: 10px 20px 30px 40px;</code></pre>
+            <p>Order: top, right, bottom, left (clockwise).</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Auto Margin</h2>
+            <p>
+                The value <code>auto</code> can center a block element
+                horizontally when it has a defined width.
+            </p>
+
+            <pre><code>.box {
+    width: 250px;
+    margin: 0 auto;
+}</code></pre>
+
+            <div style="background:#dbeafe;padding:15px;">
+                <div style="width:220px;margin:0 auto;background:#2563eb;
+                            color:white;padding:20px;text-align:center;">
+                    Horizontally Centered
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Negative Margins</h2>
+            <p>
+                Margins can have negative values. Negative margins can pull
+                elements closer together or cause them to overlap.
+            </p>
+
+            <pre><code>.box-two {
+    margin-top: -20px;
+}</code></pre>
+
+            <div style="background:#dbeafe;padding:15px;">
+                <div style="background:#2563eb;color:white;padding:15px;">
+                    First Box
+                </div>
+                <div style="background:#16a34a;color:white;padding:15px;
+                            margin-top:-10px;">
+                    Second Box with Negative Margin
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Margin Collapse</h2>
+            <p>
+                Vertical margins of normal block elements can sometimes
+                collapse into a single margin instead of adding together.
+                When two vertical margins collapse, the larger positive
+                margin is generally used.
+            </p>
+
+            <pre><code>.first {
+    margin-bottom: 30px;
+}
+
+.second {
+    margin-top: 20px;
+}</code></pre>
+
+            <p>
+                In this common vertical-margin case, the gap is 30px,
+                not 50px.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Margin Units</h2>
+            <p>Margins support different CSS units.</p>
+
+            <table>
+                <tr>
+                    <th>Unit</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>px</td>
+                    <td>Pixels</td>
+                    <td>margin: 20px;</td>
+                </tr>
+                <tr>
+                    <td>%</td>
+                    <td>Percentage of containing block width</td>
+                    <td>margin: 5%;</td>
+                </tr>
+                <tr>
+                    <td>em</td>
+                    <td>Relative to element font size</td>
+                    <td>margin: 2em;</td>
+                </tr>
+                <tr>
+                    <td>rem</td>
+                    <td>Relative to root font size</td>
+                    <td>margin: 2rem;</td>
+                </tr>
+                <tr>
+                    <td>auto</td>
+                    <td>Browser calculates available space</td>
+                    <td>margin: 0 auto;</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Margin vs Padding</h2>
+
+            <table>
+                <tr>
+                    <th>Margin</th>
+                    <th>Padding</th>
+                </tr>
+                <tr>
+                    <td>Space outside the border.</td>
+                    <td>Space inside the border.</td>
+                </tr>
+                <tr>
+                    <td>Separates elements.</td>
+                    <td>Creates space around content.</td>
+                </tr>
+                <tr>
+                    <td>Background does not extend into margin.</td>
+                    <td>Background extends into padding.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change the margin values and click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+.container {
+    background: #dbeafe;
+    padding: 10px;
+}
+
+.box {
+    background: #2563eb;
+    color: white;
+    padding: 20px;
+    width: 220px;
+    margin: 30px auto;
+    text-align: center;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="box">
+        CSS Margin Example
+    </div>
+</div>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Margins Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>What CSS margins are.</li>
+                <li>Individual margin properties.</li>
+                <li>Margin shorthand with one to four values.</li>
+                <li>Auto and negative margins.</li>
+                <li>Margin collapse.</li>
+                <li>Difference between margin and padding.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="borders.html">← Previous: Borders</a>
+            <a href="padding.html">Next: Padding →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

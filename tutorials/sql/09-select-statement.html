@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SELECT Statement | Incisive Programming</title>
+<style>
+:root{--primary:#2563eb;--navy:#0f172a;--bg:#f8fafc;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,850px);gap:28px;align-items:start}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:10px}
+.sidebar{padding:20px;position:sticky;top:85px}
+.sidebar h3{color:var(--navy);margin-bottom:12px;font-size:15px}
+.sidebar a{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:13px;margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:bold}
+.sidebar small{display:block;color:#94a3b8}
+.content{padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin:14px 0}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info,.success,.warning{padding:16px;border-radius:7px;margin:18px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary)}
+.success{background:#f0fdf4;border-left:4px solid #16a34a}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b}
+.codebox{background:#0f172a;color:#e2e8f0;padding:20px;border-radius:9px;margin:14px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font:14px Consolas,monospace;padding-top:20px}
+.copy{position:absolute;right:10px;top:8px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.quiz label{display:block;padding:7px;cursor:pointer}
+button.submit,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:15px auto}.sidebar{position:static}.content{padding:23px}h1{font-size:27px}.top-links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+<nav class="top-links">
+<a href="../../index.html">Home</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="index.html">SQL Course</a>
+</nav>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="02-what-is-a-database.html">02. What is a Database?</a>
+<a href="03-sql-installation-setup.html">03. SQL Installation & Setup</a>
+<a href="04-sql-syntax.html">04. SQL Syntax</a>
+<a href="05-creating-a-database.html">05. Creating a Database</a>
+<a href="06-creating-tables.html">06. Creating Tables</a>
+<a href="07-sql-data-types.html">07. SQL Data Types</a>
+<a href="08-insert-statement.html">08. INSERT Statement</a>
+<a class="active" href="09-select-statement.html"><small>LESSON 09</small>SELECT Statement</a>
+<a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+<div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="index.html">SQL</a> / Lesson 09</div>
+<span class="badge">SQL BEGINNER COURSE · LESSON 09</span>
+<h1>SELECT Statement</h1>
+<p class="subtitle">Learn how to retrieve information from database tables using SQL SELECT queries.</p>
+
+<div class="info">
+<strong>Learning objectives</strong>
+<ul>
+<li>Understand the SELECT statement.</li>
+<li>Retrieve all columns from a table.</li>
+<li>Select specific columns.</li>
+<li>Use column aliases.</li>
+<li>Perform simple calculations in SELECT.</li>
+<li>Understand DISTINCT and LIMIT basics.</li>
+</ul>
+</div>
+
+<h2 id="intro">1. What is the SELECT Statement?</h2>
+<p>The SELECT statement is used to retrieve data from one or more database tables. It is one of the most frequently used SQL commands.</p>
+<p>For example, a college application can use SELECT to display student details from its database.</p>
+
+<h2 id="syntax">2. Basic SELECT Syntax</h2>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT column_name
+FROM table_name;</pre>
+</div>
+<p>Explanation:</p>
+<ul>
+<li><code>SELECT</code> specifies which columns to retrieve.</li>
+<li><code>column_name</code> is the column you want to display.</li>
+<li><code>FROM</code> specifies the source table.</li>
+<li><code>table_name</code> is the table containing the data.</li>
+</ul>
+
+<h2 id="setup">3. Create a Practice Table</h2>
+<p>Let's create a database and students table with sample records. If you already created these tables, use a different database or skip the setup section.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS sql_practice;
+
+USE sql_practice;
+
+CREATE TABLE IF NOT EXISTS students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    age INT,
+    city VARCHAR(100),
+    marks DECIMAL(5,2)
+);
+
+INSERT INTO students
+(student_id, student_name, age, city, marks)
+VALUES
+(1, 'Ravi', 20, 'Hyderabad', 85.50),
+(2, 'Priya', 21, 'Khammam', 92.00),
+(3, 'Arun', 19, 'Warangal', 78.50),
+(4, 'Sneha', 20, 'Hyderabad', 88.00),
+(5, 'Kiran', 22, 'Vijayawada', 75.00);</pre>
+</div>
+
+<h2 id="all">4. Select All Columns</h2>
+<p>Use the asterisk (<code>*</code>) to retrieve all columns from a table.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students;</pre>
+</div>
+<p>This query returns every column and every row from the students table.</p>
+
+<h2 id="specific">5. Select Specific Columns</h2>
+<p>If you need only a few columns, specify their names instead of using the asterisk.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT student_name, city
+FROM students;</pre>
+</div>
+<p>This query displays only student_name and city.</p>
+
+<h2 id="one-column">6. Select a Single Column</h2>
+<p>You can retrieve just one column from a table.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT student_name
+FROM students;</pre>
+</div>
+
+<h2 id="alias">7. Column Aliases Using AS</h2>
+<p>An alias gives a column a temporary display name in the query result. It does not rename the actual database column.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT
+    student_name AS Name,
+    marks AS Total_Marks
+FROM students;</pre>
+</div>
+<p>You can also use an alias without writing AS:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT student_name Name
+FROM students;</pre>
+</div>
+
+<h2 id="calculation">8. Perform Calculations in SELECT</h2>
+<p>SQL can perform calculations directly in a SELECT query.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT
+    student_name,
+    marks,
+    marks + 5 AS bonus_marks
+FROM students;</pre>
+</div>
+<p>This calculates a new result column called bonus_marks. It does not update the original marks stored in the table.</p>
+
+<h2 id="distinct">9. SELECT DISTINCT</h2>
+<p>DISTINCT removes duplicate rows from the query result based on the selected columns.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT DISTINCT city
+FROM students;</pre>
+</div>
+<p>This returns each city once.</p>
+<p>When multiple columns are selected, DISTINCT considers the combination of all selected column values.</p>
+
+<h2 id="limit">10. SELECT with LIMIT</h2>
+<p>LIMIT restricts the number of rows returned by a query.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+LIMIT 3;</pre>
+</div>
+<p>This returns at most three rows.</p>
+<p>To skip some rows and then retrieve a limited number, use an offset:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT *
+FROM students
+LIMIT 2 OFFSET 1;</pre>
+</div>
+<p>This skips the first row and returns the next two rows. Without ORDER BY, the result order is not guaranteed.</p>
+
+<h2 id="expressions">11. SELECT Without a Table</h2>
+<p>In MySQL, you can use SELECT to calculate values or display expressions without selecting from a table.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT 10 + 20 AS result;
+
+SELECT 'Hello SQL!' AS message;
+
+SELECT CURRENT_DATE() AS today;</pre>
+</div>
+
+<h2 id="errors">12. Common SELECT Mistakes</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Problem</th><th>Reason</th><th>Solution</th></tr>
+<tr><td>Unknown column</td><td>Column name is incorrect.</td><td>Check the column name using DESCRIBE.</td></tr>
+<tr><td>Table doesn't exist</td><td>Wrong table name or database.</td><td>Check USE and SHOW TABLES.</td></tr>
+<tr><td>No database selected</td><td>No current database.</td><td>Run USE database_name;</td></tr>
+<tr><td>Too much data returned</td><td>Selected all rows unnecessarily.</td><td>Select required columns and consider LIMIT.</td></tr>
+</table>
+</div>
+
+<h2 id="practice">13. Practice Exercise</h2>
+<p>Use the students table and write queries to complete these tasks:</p>
+<ol>
+<li>Display all columns from students.</li>
+<li>Display only student_name and marks.</li>
+<li>Display all unique cities.</li>
+<li>Display the first three records.</li>
+<li>Display student names with marks increased by 10 in a calculated result column called updated_marks.</li>
+</ol>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students;
+
+SELECT student_name, marks
+FROM students;
+
+SELECT DISTINCT city
+FROM students;
+
+SELECT * FROM students
+LIMIT 3;
+
+SELECT
+    student_name,
+    marks + 10 AS updated_marks
+FROM students;</pre>
+</div>
+
+<h2 id="summary">14. Lesson Summary</h2>
+<ul>
+<li>SELECT retrieves data from tables.</li>
+<li>SELECT * retrieves all columns.</li>
+<li>Column names retrieve selected columns.</li>
+<li>AS creates a temporary column alias.</li>
+<li>Expressions can perform calculations.</li>
+<li>DISTINCT removes duplicate result rows.</li>
+<li>LIMIT restricts the number of returned rows.</li>
+</ul>
+
+<h2 id="quiz">15. Knowledge Check</h2>
+<div class="quiz">
+<p><strong>1. Which symbol selects all columns?</strong></p>
+<label><input type="radio" name="q1" value="a"> #</label>
+<label><input type="radio" name="q1" value="b"> *</label>
+<label><input type="radio" name="q1" value="c"> @</label>
+</div>
+<div class="quiz">
+<p><strong>2. Which keyword removes duplicate rows from a SELECT result?</strong></p>
+<label><input type="radio" name="q2" value="a"> UNIQUE</label>
+<label><input type="radio" name="q2" value="b"> REMOVE</label>
+<label><input type="radio" name="q2" value="c"> DISTINCT</label>
+</div>
+<div class="quiz">
+<p><strong>3. Which keyword limits the number of returned rows in MySQL?</strong></p>
+<label><input type="radio" name="q3" value="a"> LIMIT</label>
+<label><input type="radio" name="q3" value="b"> ONLY</label>
+<label><input type="radio" name="q3" value="c"> TOP</label>
+</div>
+<button class="submit" onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="08-insert-statement.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+</main>
+</div>
+
+<footer class="footer">© 2026 Incisive Programming. Learn. Practice. Build.</footer>
+
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText="Copy",1500);
+ }).catch(()=>{button.innerText="Copy failed";});
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"c",q3:"a"};
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ });
+ const result=document.getElementById("quizResult");
+ if(answered!==3){
+  result.style.color="#d97706";
+  result.innerText="Please answer all 3 questions.";
+  return;
+ }
+ result.style.color=score===3?"#16a34a":"#dc2626";
+ result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+</body>
+</html>

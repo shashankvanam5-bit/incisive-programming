@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Syntax - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+
+        <a href="index.html">01. Introduction to JavaScript</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html" class="active">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. JavaScript Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="break-continue.html">19. Break and Continue</a>
+        <a href="functions.html">20. JavaScript Functions</a>
+        <a href="parameters.html">21. Function Parameters</a>
+        <a href="arrow-functions.html">22. Arrow Functions</a>
+        <a href="arrays.html">23. JavaScript Arrays</a>
+        <a href="array-methods.html">24. Array Methods</a>
+        <a href="objects.html">25. JavaScript Objects</a>
+        <a href="object-methods.html">26. Object Methods</a>
+        <a href="events.html">27. JavaScript Events</a>
+        <a href="dom.html">28. JavaScript DOM</a>
+        <a href="dom-manipulation.html">29. DOM Manipulation</a>
+        <a href="best-practices.html">30. JavaScript Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / JavaScript / Syntax
+        </div>
+
+        <h1>Lesson 03: JavaScript Syntax</h1>
+
+        <p>
+            JavaScript Syntax refers to the rules used to write
+            valid JavaScript programs. It defines how statements,
+            variables, operators, functions, and expressions
+            should be written.
+        </p>
+
+        <div class="js-note">
+            <strong>Learning Goal:</strong>
+            Understand JavaScript statements, values, identifiers,
+            case sensitivity, comments, whitespace, and basic
+            syntax rules.
+        </div>
+
+        <section id="introduction">
+            <h2>1. What is JavaScript Syntax?</h2>
+
+            <p>
+                Syntax is the structure and set of rules that
+                determine how JavaScript code must be written.
+            </p>
+
+            <pre><code>let name = "Ravi";
+
+console.log(name);</code></pre>
+
+            <p>In this example:</p>
+
+            <ul class="learning-list">
+                <li><code>let</code> declares a variable.</li>
+                <li><code>name</code> is the variable identifier.</li>
+                <li><code>=</code> assigns a value.</li>
+                <li><code>"Ravi"</code> is a string value.</li>
+                <li><code>console.log()</code> displays output.</li>
+            </ul>
+        </section>
+
+        <section id="statements">
+            <h2>2. JavaScript Statements</h2>
+
+            <p>
+                A JavaScript statement is an instruction that
+                performs an action.
+            </p>
+
+            <pre><code>let a = 10;
+let b = 20;
+
+let total = a + b;
+
+console.log(total);</code></pre>
+
+            <p>
+                Each line represents a statement or part of a
+                statement.
+            </p>
+        </section>
+
+        <section id="semicolons">
+            <h2>3. JavaScript Semicolons</h2>
+
+            <p>
+                Semicolons can be used to terminate JavaScript
+                statements. JavaScript also has Automatic
+                Semicolon Insertion (ASI), so semicolons are
+                not mandatory in every situation.
+            </p>
+
+            <h3>With semicolons</h3>
+
+            <pre><code>let name = "Ravi";
+let age = 25;
+
+console.log(name);
+console.log(age);</code></pre>
+
+            <h3>Without semicolons</h3>
+
+            <pre><code>let name = "Ravi"
+let age = 25
+
+console.log(name)
+console.log(age)</code></pre>
+
+            <div class="js-note">
+                <strong>Best Practice:</strong>
+                Use semicolons consistently to make code easier
+                to read and avoid certain automatic semicolon
+                insertion surprises.
+            </div>
+        </section>
+
+        <section id="case">
+            <h2>4. JavaScript is Case Sensitive</h2>
+
+            <p>
+                JavaScript treats uppercase and lowercase
+                letters differently.
+            </p>
+
+            <pre><code>let name = "Ravi";
+let Name = "Kumar";
+
+console.log(name);
+console.log(Name);</code></pre>
+
+            <p>
+                Here, <code>name</code> and <code>Name</code>
+                are two different variables.
+            </p>
+
+            <div class="js-demo">
+                <h3>Live Example</h3>
+
+                <button class="demo-button"
+                        onclick="caseExample()">
+                    Check Case Sensitivity
+                </button>
+
+                <div class="js-output" id="caseOutput">
+                    Output will appear here.
+                </div>
+            </div>
+        </section>
+
+        <section id="identifiers">
+            <h2>5. JavaScript Identifiers</h2>
+
+            <p>
+                Identifiers are names given to variables,
+                functions, classes, and other programming elements.
+            </p>
+
+            <h3>Valid identifiers</h3>
+
+            <pre><code>let firstName = "Ravi";
+let age = 25;
+let _salary = 50000;
+let $price = 100;</code></pre>
+
+            <h3>Invalid identifiers</h3>
+
+            <pre><code>// Invalid examples
+
+let 1name = "Ravi";
+let first-name = "Ravi";
+let let = 100;</code></pre>
+
+            <p>Important identifier rules:</p>
+
+            <ul class="learning-list">
+                <li>Names can contain letters, digits, underscore, and dollar sign.</li>
+                <li>Names cannot start with a digit.</li>
+                <li>Spaces are not allowed in identifiers.</li>
+                <li>Reserved keywords cannot be used as identifiers.</li>
+                <li>Identifiers are case-sensitive.</li>
+            </ul>
+        </section>
+
+        <section id="values">
+            <h2>6. JavaScript Values</h2>
+
+            <p>
+                JavaScript values are the data used by programs.
+                Values can be stored in variables and used in expressions.
+            </p>
+
+            <h3>String</h3>
+
+            <pre><code>let name = "Ravi";</code></pre>
+
+            <h3>Number</h3>
+
+            <pre><code>let age = 25;</code></pre>
+
+            <h3>Boolean</h3>
+
+            <pre><code>let isStudent = true;</code></pre>
+
+            <h3>Undefined</h3>
+
+            <pre><code>let result;
+
+console.log(result);</code></pre>
+        </section>
+
+        <section id="expressions">
+            <h2>7. JavaScript Expressions</h2>
+
+            <p>
+                An expression is a combination of values,
+                variables, and operators that produces a value.
+            </p>
+
+            <pre><code>10 + 20
+
+let total = 10 + 20;
+
+let result = total * 2;</code></pre>
+
+            <div class="js-demo">
+                <h3>Live Example</h3>
+
+                <button class="demo-button"
+                        onclick="expressionExample()">
+                    Calculate Expression
+                </button>
+
+                <div class="js-output" id="expressionOutput">
+                    Result will appear here.
+                </div>
+            </div>
+        </section>
+
+        <section id="comments">
+            <h2>8. JavaScript Comments</h2>
+
+            <p>
+                Comments are notes written inside code.
+                JavaScript does not execute comments as program instructions.
+            </p>
+
+            <h3>Single-line comment</h3>
+
+            <pre><code>// This is a single-line comment
+
+let age = 25;</code></pre>
+
+            <h3>Multi-line comment</h3>
+
+            <pre><code>/*
+This is a
+multi-line comment
+*/
+
+let name = "Ravi";</code></pre>
+        </section>
+
+        <section id="whitespace">
+            <h2>9. JavaScript Whitespace</h2>
+
+            <p>
+                Spaces, tabs, and line breaks are generally
+                ignored between JavaScript tokens where they
+                are not significant.
+            </p>
+
+            <pre><code>let name = "Ravi";
+let age = 25;</code></pre>
+
+            <p>
+                You can organize code with indentation and
+                line breaks to improve readability.
+            </p>
+        </section>
+
+        <section id="braces">
+            <h2>10. Curly Braces in JavaScript</h2>
+
+            <p>
+                Curly braces <code>{}</code> are used to define
+                blocks of code, such as function bodies,
+                conditional blocks, and loops.
+            </p>
+
+            <pre><code>if (true) {
+    console.log("Condition is true");
+}
+
+function greet() {
+    console.log("Hello!");
+}</code></pre>
+        </section>
+
+        <section id="editor">
+            <h2>11. Try It Yourself – JavaScript Editor</h2>
+
+            <p>
+                Write JavaScript code and click Run Code
+                to execute it.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor"
+                          class="editor"
+                          spellcheck="false">let firstName = "Ravi";
+let age = 25;
+
+// Calculate next year's age
+let nextYearAge = age + 1;
+
+console.log("Name:", firstName);
+console.log("Current Age:", age);
+console.log("Next Year Age:", nextYearAge);
+
+document.getElementById("result").textContent =
+    "Hello " + firstName + "! Next year you will be " +
+    nextYearAge + " years old.";</textarea>
+
+                <button id="runBtn" type="button">
+                    Run Code
+                </button>
+
+                <iframe id="outputFrame"
+                        title="JavaScript syntax output"
+                        sandbox="allow-scripts"></iframe>
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>12. Lesson Summary</h2>
+
+            <ul class="learning-list">
+                <li>Syntax defines the rules for writing JavaScript.</li>
+                <li>Statements represent programming instructions.</li>
+                <li>Semicolons can terminate statements.</li>
+                <li>JavaScript is case-sensitive.</li>
+                <li>Identifiers are names given to programming elements.</li>
+                <li>Expressions produce values.</li>
+                <li>Comments explain code and are not executed.</li>
+                <li>Curly braces define code blocks.</li>
+            </ul>
+        </section>
+
+        <section id="practice">
+            <h2>13. Practice Questions</h2>
+
+            <ol class="learning-list">
+                <li>What is JavaScript syntax?</li>
+                <li>What is a JavaScript statement?</li>
+                <li>Are semicolons mandatory in every JavaScript statement?</li>
+                <li>Is JavaScript case-sensitive?</li>
+                <li>What is an identifier?</li>
+                <li>What are JavaScript expressions?</li>
+                <li>What is the difference between single-line and multi-line comments?</li>
+                <li>Why do we use curly braces?</li>
+            </ol>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="editors.html">← Previous Lesson</a>
+            <a href="statements.html">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function caseExample() {
+        let name = "Ravi";
+        let Name = "Kumar";
+
+        document.getElementById("caseOutput").textContent =
+            "name = " + name + "\nName = " + Name;
+    }
+
+    function expressionExample() {
+        let a = 10;
+        let b = 20;
+        let total = a + b;
+        let result = total * 2;
+
+        document.getElementById("expressionOutput").textContent =
+            "10 + 20 = " + total +
+            "\n30 * 2 = " + result;
+    }
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

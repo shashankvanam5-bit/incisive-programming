@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arithmetic Operators - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html" class="active">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Arithmetic Operators
+    </div>
+
+    <h1>JavaScript Arithmetic Operators</h1>
+
+    <p>
+        Arithmetic operators are used to perform mathematical calculations
+        such as addition, subtraction, multiplication and division.
+    </p>
+
+    <section>
+        <h2>1. Addition (+)</h2>
+
+        <p>Addition operator adds two or more values.</p>
+
+        <pre><code>let a = 10;
+let b = 20;
+
+let result = a + b;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>30</code></pre>
+    </section>
+
+    <section>
+        <h2>2. Subtraction (-)</h2>
+
+        <p>Subtraction operator subtracts one value from another.</p>
+
+        <pre><code>let a = 50;
+let b = 20;
+
+let result = a - b;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>30</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Multiplication (*)</h2>
+
+        <p>Multiplication operator multiplies two values.</p>
+
+        <pre><code>let price = 500;
+let quantity = 4;
+
+let total = price * quantity;
+
+console.log(total);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>2000</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Division (/)</h2>
+
+        <p>Division operator divides one value by another.</p>
+
+        <pre><code>let totalMarks = 450;
+let subjects = 5;
+
+let average = totalMarks / subjects;
+
+console.log(average);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>90</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Modulus (%)</h2>
+
+        <p>
+            Modulus operator returns the remainder after division.
+        </p>
+
+        <pre><code>let a = 17;
+let b = 5;
+
+let result = a % b;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>2</code></pre>
+
+        <div class="js-note">
+            <strong>Example:</strong> 17 divided by 5 gives a remainder of 2.
+        </div>
+    </section>
+
+    <section>
+        <h2>6. Exponentiation (**)</h2>
+
+        <p>
+            Exponentiation operator raises a number to the power of another number.
+        </p>
+
+        <pre><code>let base = 2;
+let power = 3;
+
+let result = base ** power;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>8</code></pre>
+
+        <p>
+            This means 2 × 2 × 2 = 8.
+        </p>
+    </section>
+
+    <section>
+        <h2>7. Increment (++)</h2>
+
+        <p>
+            Increment operator increases a variable's value by 1.
+        </p>
+
+        <pre><code>let count = 5;
+
+count++;
+
+console.log(count);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>6</code></pre>
+
+        <h3>Pre-increment and Post-increment</h3>
+
+        <pre><code>// Pre-increment
+let a = 5;
+console.log(++a); // 6
+
+// Post-increment
+let b = 5;
+console.log(b++); // 5
+console.log(b);   // 6</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Decrement (--)</h2>
+
+        <p>
+            Decrement operator decreases a variable's value by 1.
+        </p>
+
+        <pre><code>let count = 10;
+
+count--;
+
+console.log(count);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>9</code></pre>
+
+        <h3>Pre-decrement and Post-decrement</h3>
+
+        <pre><code>// Pre-decrement
+let a = 5;
+console.log(--a); // 4
+
+// Post-decrement
+let b = 5;
+console.log(b--); // 5
+console.log(b);   // 4</code></pre>
+    </section>
+
+    <section>
+        <h2>9. Arithmetic Operators Summary</h2>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Name</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>+</td><td>Addition</td><td>10 + 5</td><td>15</td></tr>
+                    <tr><td>-</td><td>Subtraction</td><td>10 - 5</td><td>5</td></tr>
+                    <tr><td>*</td><td>Multiplication</td><td>10 * 5</td><td>50</td></tr>
+                    <tr><td>/</td><td>Division</td><td>10 / 5</td><td>2</td></tr>
+                    <tr><td>%</td><td>Modulus</td><td>10 % 3</td><td>1</td></tr>
+                    <tr><td>**</td><td>Exponentiation</td><td>2 ** 3</td><td>8</td></tr>
+                    <tr><td>++</td><td>Increment</td><td>5++</td><td>6*</td></tr>
+                    <tr><td>--</td><td>Decrement</td><td>5--</td><td>4*</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><small>*Increment and decrement examples require a variable, not a literal number.</small></p>
+    </section>
+
+    <section>
+        <h2>10. Order of Operations</h2>
+
+        <p>
+            JavaScript follows operator precedence when evaluating expressions.
+            Multiplication and division are generally evaluated before addition
+            and subtraction.
+        </p>
+
+        <pre><code>let result = 10 + 5 * 2;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>20</code></pre>
+
+        <p>
+            Multiplication happens first: 5 × 2 = 10,
+            then 10 + 10 = 20.
+        </p>
+
+        <h3>Using Parentheses</h3>
+
+        <pre><code>let result = (10 + 5) * 2;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>30</code></pre>
+    </section>
+
+    <section>
+        <h2>11. Try It Yourself</h2>
+
+        <p>
+            Change the values and click Run Code to test arithmetic operations.
+        </p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let a = 20;
+let b = 6;
+
+console.log("Addition:", a + b);
+console.log("Subtraction:", a - b);
+console.log("Multiplication:", a * b);
+console.log("Division:", a / b);
+console.log("Remainder:", a % b);
+console.log("Power:", a ** b);
+
+let count = 10;
+count++;
+console.log("After Increment:", count);
+
+count--;
+console.log("After Decrement:", count);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>12. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>+ adds values.</li>
+            <li>- subtracts values.</li>
+            <li>* multiplies values.</li>
+            <li>/ divides values.</li>
+            <li>% returns the remainder.</li>
+            <li>** performs exponentiation.</li>
+            <li>++ increases a variable by one.</li>
+            <li>-- decreases a variable by one.</li>
+            <li>Parentheses can control calculation order.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="operators.html" class="prev-btn">← Previous Lesson</a>
+        <a href="assignment.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

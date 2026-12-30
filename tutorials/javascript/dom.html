@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. Statements</a>
+    <a href="variables.html">05. Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. Strings</a>
+    <a href="numbers.html">14. Numbers</a>
+    <a href="booleans.html">15. Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="while-loop.html">20. While Loop</a>
+    <a href="functions.html">21. Functions</a>
+    <a href="parameters.html">22. Function Parameters</a>
+    <a href="objects.html">23. Objects</a>
+    <a href="arrays.html">24. Arrays</a>
+    <a href="array-methods.html">25. Array Methods</a>
+    <a href="events.html">26. JavaScript Events</a>
+    <a href="dom.html" class="active">27. HTML DOM</a>
+    <a href="dom-elements.html">28. DOM Elements</a>
+    <a href="dom-html.html">29. DOM HTML</a>
+    <a href="dom-css.html">30. DOM CSS</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="index.html">JavaScript</a> /
+        HTML DOM
+    </div>
+
+    <h1>JavaScript HTML DOM</h1>
+
+    <p>
+        The HTML DOM (Document Object Model) allows JavaScript
+        to access and change HTML elements, content, attributes
+        and styles on a web page.
+    </p>
+
+    <div class="js-note">
+        <strong>What is DOM?</strong>
+        <p>
+            DOM stands for Document Object Model. It represents
+            an HTML document as a tree of objects. JavaScript
+            uses the DOM to interact with web pages dynamically.
+        </p>
+    </div>
+
+    <h2>1. How DOM Works</h2>
+
+    <p>
+        When a browser loads an HTML page, it creates a DOM tree.
+        Every HTML element becomes an object that JavaScript can access.
+    </p>
+
+    <div class="js-demo">
+        <h3>Example HTML</h3>
+        <pre><code>&lt;html&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;Welcome to JavaScript&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>DOM Tree Structure</h3>
+        <pre><code>Document
+   |
+   HTML
+   |
+   BODY
+   |------ H1
+   |        |
+   |      Text
+   |
+   |------ P
+            |
+           Text</code></pre>
+    </div>
+
+    <h2>2. Selecting HTML Elements</h2>
+
+    <p>JavaScript provides different methods to select HTML elements.</p>
+
+    <div class="js-demo">
+        <h3>Common DOM Selection Methods</h3>
+
+        <pre><code>// Select element by ID
+document.getElementById("title");
+
+// Select elements by class
+document.getElementsByClassName("box");
+
+// Select elements by tag name
+document.getElementsByTagName("p");
+
+// Select first matching CSS selector
+document.querySelector(".box");
+
+// Select all matching CSS selectors
+document.querySelectorAll(".box");</code></pre>
+    </div>
+
+    <h2>3. Changing HTML Content</h2>
+
+    <p>
+        We can change the content of an HTML element using
+        <code>innerHTML</code> or <code>textContent</code>.
+    </p>
+
+    <div class="js-demo">
+        <h3>Live Example</h3>
+
+        <h3 id="demoHeading">Original Heading</h3>
+
+        <button onclick="changeHeading()">Change Heading</button>
+
+        <p id="headingMessage"></p>
+    </div>
+
+    <h2>4. Changing CSS Using DOM</h2>
+
+    <p>
+        JavaScript can dynamically change the CSS styles of HTML elements.
+    </p>
+
+    <div class="js-demo">
+        <p id="styleDemo">This text will change its style.</p>
+
+        <button onclick="changeStyle()">Change Style</button>
+    </div>
+
+    <h2>5. Creating New HTML Elements</h2>
+
+    <p>
+        Use <code>document.createElement()</code> to create a new element.
+        Use <code>appendChild()</code> to add it to the page.
+    </p>
+
+    <div class="js-demo">
+        <div id="newElementContainer">
+            <p>New elements will appear below.</p>
+        </div>
+
+        <button onclick="addElement()">Add New Paragraph</button>
+    </div>
+
+    <h2>6. Removing HTML Elements</h2>
+
+    <p>
+        Use <code>remove()</code> to remove an element from the DOM.
+    </p>
+
+    <div class="js-demo">
+        <p id="removeDemo">Click the button to remove this paragraph.</p>
+        <button onclick="removeElement()">Remove Paragraph</button>
+    </div>
+
+    <h2>7. DOM Events</h2>
+
+    <p>
+        DOM events allow JavaScript to respond to user actions
+        such as clicking, typing and moving the mouse.
+    </p>
+
+    <div class="js-demo">
+        <button id="eventButton">Click Me</button>
+        <p id="eventMessage">Waiting for your click...</p>
+    </div>
+
+    <h2>8. Important DOM Properties and Methods</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Method / Property</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>getElementById()</td>
+                    <td>Selects an element using its ID.</td>
+                </tr>
+                <tr>
+                    <td>querySelector()</td>
+                    <td>Selects the first matching CSS selector.</td>
+                </tr>
+                <tr>
+                    <td>querySelectorAll()</td>
+                    <td>Selects all matching elements.</td>
+                </tr>
+                <tr>
+                    <td>innerHTML</td>
+                    <td>Gets or changes HTML content.</td>
+                </tr>
+                <tr>
+                    <td>textContent</td>
+                    <td>Gets or changes text content.</td>
+                </tr>
+                <tr>
+                    <td>createElement()</td>
+                    <td>Creates a new HTML element.</td>
+                </tr>
+                <tr>
+                    <td>appendChild()</td>
+                    <td>Adds a child element.</td>
+                </tr>
+                <tr>
+                    <td>remove()</td>
+                    <td>Removes an element.</td>
+                </tr>
+                <tr>
+                    <td>setAttribute()</td>
+                    <td>Sets an HTML attribute.</td>
+                </tr>
+                <tr>
+                    <td>addEventListener()</td>
+                    <td>Registers an event handler.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>9. Practice: JavaScript DOM Editor</h2>
+
+    <p>
+        Try writing JavaScript DOM code in the editor below.
+        Click Run Code to see the output.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>JavaScript Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false"><h2 id="myTitle">Welcome!</h2>
+<p id="myText">Learn JavaScript DOM.</p>
+
+<button onclick="updatePage()">Update Page</button>
+
+<script>
+function updatePage() {
+    document.getElementById("myTitle").textContent = "DOM Updated!";
+    document.getElementById("myText").style.color = "blue";
+}
+</script></textarea>
+
+        <h3>Output</h3>
+        <iframe
+            id="outputFrame"
+            title="JavaScript DOM Output"
+            sandbox="allow-scripts">
+        </iframe>
+    </div>
+
+    <h2>10. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>What is the Document Object Model?</li>
+        <li>How the DOM tree works.</li>
+        <li>How to select HTML elements.</li>
+        <li>How to change HTML content.</li>
+        <li>How to modify CSS styles.</li>
+        <li>How to create and remove elements.</li>
+        <li>How JavaScript interacts with DOM events.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="events.html">← Previous: JavaScript Events</a>
+        <a href="dom-elements.html">Next: DOM Elements →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script>
+function changeHeading() {
+    document.getElementById("demoHeading").textContent =
+        "JavaScript Changed This Heading!";
+
+    document.getElementById("headingMessage").textContent =
+        "Heading updated successfully.";
+}
+
+function changeStyle() {
+    const element = document.getElementById("styleDemo");
+
+    element.style.color = "#2563eb";
+    element.style.fontSize = "22px";
+    element.style.fontWeight = "bold";
+}
+
+function addElement() {
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = "This paragraph was created using JavaScript DOM.";
+
+    document.getElementById("newElementContainer")
+        .appendChild(paragraph);
+}
+
+function removeElement() {
+    const element = document.getElementById("removeDemo");
+
+    if (element) {
+        element.remove();
+    }
+}
+
+document.getElementById("eventButton").addEventListener("click", function () {
+    document.getElementById("eventMessage").textContent =
+        "Great! You successfully handled a DOM click event.";
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

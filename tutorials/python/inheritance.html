@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Inheritance - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html" class="active">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Inheritance
+    </div>
+
+    <h1>Python Inheritance</h1>
+
+    <p>
+        Inheritance is an Object-Oriented Programming concept that allows
+        one class to acquire attributes and methods from another class.
+        It helps reuse existing code and create relationships between classes.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> The class whose properties are inherited
+        is called the parent class or base class. The class that inherits
+        them is called the child class or derived class.
+    </div>
+
+    <h2>1. What is Inheritance?</h2>
+
+    <p>
+        Inheritance allows a child class to reuse the methods and attributes
+        of a parent class. The child class can also define its own features.
+    </p>
+
+    <pre class="code-block"><code>class Animal:
+    def eat(self):
+        print("Animal is eating")
+
+class Dog(Animal):
+    pass
+
+dog = Dog()
+dog.eat()</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Animal is eating</code></pre>
+
+    <h2>2. Parent and Child Classes</h2>
+
+    <pre class="code-block"><code>class Parent:
+    def display_parent(self):
+        print("This is the parent class")
+
+class Child(Parent):
+    def display_child(self):
+        print("This is the child class")
+
+obj = Child()
+
+obj.display_parent()
+obj.display_child()</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>This is the parent class
+This is the child class</code></pre>
+
+    <h2>3. The super() Function</h2>
+
+    <p>
+        The super() function provides a way to access methods from
+        the parent class. It is commonly used to call the parent
+        class constructor.
+    </p>
+
+    <pre class="code-block"><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, course):
+        super().__init__(name)
+        self.course = course
+
+student = Student("Ravi", "Python")
+
+print(student.name)
+print(student.course)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Ravi
+Python</code></pre>
+
+    <h2>4. Method Overriding</h2>
+
+    <p>
+        Method overriding happens when a child class provides its own
+        implementation of a method already defined in the parent class.
+    </p>
+
+    <pre class="code-block"><code>class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+dog = Dog()
+dog.sound()</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Dog barks</code></pre>
+
+    <h2>5. Types of Inheritance</h2>
+
+    <h3>Single Inheritance</h3>
+
+    <p>One child class inherits from one parent class.</p>
+
+    <pre class="code-block"><code>class Animal:
+    def eat(self):
+        print("Eating")
+
+class Dog(Animal):
+    def bark(self):
+        print("Barking")
+
+dog = Dog()
+dog.eat()
+dog.bark()</code></pre>
+
+    <h3>Multiple Inheritance</h3>
+
+    <p>One child class inherits from multiple parent classes.</p>
+
+    <pre class="code-block"><code>class Father:
+    def skill1(self):
+        print("Gardening")
+
+class Mother:
+    def skill2(self):
+        print("Cooking")
+
+class Child(Father, Mother):
+    pass
+
+child = Child()
+child.skill1()
+child.skill2()</code></pre>
+
+    <h3>Multilevel Inheritance</h3>
+
+    <p>A class inherits from another child class, forming a chain.</p>
+
+    <pre class="code-block"><code>class Grandparent:
+    def house(self):
+        print("Family house")
+
+class Parent(Grandparent):
+    def car(self):
+        print("Family car")
+
+class Child(Parent):
+    def bike(self):
+        print("My bike")
+
+obj = Child()
+obj.house()
+obj.car()
+obj.bike()</code></pre>
+
+    <h3>Hierarchical Inheritance</h3>
+
+    <p>Multiple child classes inherit from the same parent class.</p>
+
+    <pre class="code-block"><code>class Animal:
+    def eat(self):
+        print("Eating")
+
+class Dog(Animal):
+    def bark(self):
+        print("Barking")
+
+class Cat(Animal):
+    def meow(self):
+        print("Meowing")
+
+dog = Dog()
+cat = Cat()
+
+dog.eat()
+dog.bark()
+
+cat.eat()
+cat.meow()</code></pre>
+
+    <h3>Hybrid Inheritance</h3>
+
+    <p>
+        Hybrid inheritance combines two or more inheritance patterns.
+        Python uses Method Resolution Order (MRO) to determine the order
+        in which methods are searched.
+    </p>
+
+    <pre class="code-block"><code>class A:
+    def show(self):
+        print("Class A")
+
+class B(A):
+    pass
+
+class C(A):
+    pass
+
+class D(B, C):
+    pass
+
+obj = D()
+obj.show()
+
+print(D.mro())</code></pre>
+
+    <h2>6. Checking Inheritance</h2>
+
+    <p>
+        Use isinstance() to check whether an object is an instance
+        of a class or its subclass. Use issubclass() to check
+        whether one class inherits from another.
+    </p>
+
+    <pre class="code-block"><code>class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+dog = Dog()
+
+print(isinstance(dog, Dog))
+print(isinstance(dog, Animal))
+print(issubclass(Dog, Animal))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>True
+True
+True</code></pre>
+
+    <h2>7. Try It Yourself</h2>
+
+    <p>
+        Create a parent class Vehicle and a child class Car.
+        The child class should inherit the vehicle method and
+        define its own car information.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">class Vehicle:
+    def start(self):
+        print("Vehicle is starting")
+
+class Car(Vehicle):
+    def __init__(self, brand):
+        self.brand = brand
+
+    def display(self):
+        print("Car Brand:", self.brand)
+
+my_car = Car("Toyota")
+
+my_car.start()
+my_car.display()</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>8. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Inheritance supports code reuse.</li>
+        <li>A parent class is also called a base class.</li>
+        <li>A child class is also called a derived class.</li>
+        <li>Use super() to access parent class methods.</li>
+        <li>Method overriding allows a child class to change inherited behavior.</li>
+        <li>Python supports single, multiple, multilevel, hierarchical and hybrid inheritance.</li>
+        <li>Python uses MRO to resolve method lookup order.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="classes.html">← Previous: Classes and Objects</a>
+        <a href="iterators.html">Next: Python Iterators →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

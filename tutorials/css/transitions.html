@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transitions - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html" class="active">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / CSS Transitions
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 24: CSS Transitions</h1>
+
+            <p>
+                CSS Transitions allow property changes to happen smoothly
+                over a specified duration instead of changing immediately.
+                They are commonly used for hover effects, buttons, cards
+                and interactive website elements.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand CSS transitions.</li>
+                    <li>Learn transition-property.</li>
+                    <li>Understand transition-duration.</li>
+                    <li>Learn transition-timing-function.</li>
+                    <li>Understand transition-delay.</li>
+                    <li>Use the transition shorthand property.</li>
+                    <li>Create practical hover effects.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is CSS Transition?</h2>
+
+            <p>
+                A transition allows CSS property values to change
+                gradually over time when a property changes.
+            </p>
+
+            <pre><code>.box {
+    background-color: blue;
+    transition: background-color 0.5s ease;
+}
+
+.box:hover {
+    background-color: red;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Hover Over the Box</h3>
+                <div style="width:180px;height:100px;background:#2563eb;color:white;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:background-color .5s ease,transform .5s ease;"
+                     onmouseover="this.style.backgroundColor='#dc2626';this.style.transform='scale(1.08)'"
+                     onmouseout="this.style.backgroundColor='#2563eb';this.style.transform='scale(1)'">
+                    Hover Me
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Transition Property</h2>
+
+            <p>
+                The transition-property specifies which CSS property
+                should have a transition effect.
+            </p>
+
+            <pre><code>.box {
+    transition-property: background-color;
+}</code></pre>
+
+            <h3>Common Examples</h3>
+            <ul>
+                <li>background-color</li>
+                <li>color</li>
+                <li>width</li>
+                <li>height</li>
+                <li>opacity</li>
+                <li>transform</li>
+                <li>border-radius</li>
+                <li>box-shadow</li>
+            </ul>
+
+            <pre><code>.box {
+    transition-property: width, background-color;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Transition Duration</h2>
+
+            <p>
+                The transition-duration property defines how long
+                a transition takes to complete.
+            </p>
+
+            <pre><code>.box {
+    transition-duration: 1s;
+}</code></pre>
+
+            <p>Examples:</p>
+
+            <pre><code>transition-duration: 0.3s;
+transition-duration: 1s;
+transition-duration: 2s;
+transition-duration: 500ms;</code></pre>
+
+            <div class="demo-box">
+                <h3>Duration Examples</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <div style="width:110px;height:65px;background:#2563eb;color:white;display:flex;align-items:center;justify-content:center;transition:transform .2s;"
+                         onmouseover="this.style.transform='scale(1.2)'"
+                         onmouseout="this.style.transform='scale(1)'">
+                        0.2 sec
+                    </div>
+                    <div style="width:110px;height:65px;background:#16a34a;color:white;display:flex;align-items:center;justify-content:center;transition:transform 1s;"
+                         onmouseover="this.style.transform='scale(1.2)'"
+                         onmouseout="this.style.transform='scale(1)'">
+                        1 sec
+                    </div>
+                    <div style="width:110px;height:65px;background:#d97706;color:white;display:flex;align-items:center;justify-content:center;transition:transform 2s;"
+                         onmouseover="this.style.transform='scale(1.2)'"
+                         onmouseout="this.style.transform='scale(1)'">
+                        2 sec
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Transition Timing Function</h2>
+
+            <p>
+                The transition-timing-function controls the speed
+                pattern of the transition.
+            </p>
+
+            <pre><code>.box {
+    transition: transform 1s ease;
+}</code></pre>
+
+            <h3>Common Values</h3>
+
+            <ul>
+                <li><code>ease</code> - Starts slowly, speeds up and slows down.</li>
+                <li><code>linear</code> - Maintains a constant speed.</li>
+                <li><code>ease-in</code> - Starts slowly.</li>
+                <li><code>ease-out</code> - Ends slowly.</li>
+                <li><code>ease-in-out</code> - Starts and ends slowly.</li>
+                <li><code>cubic-bezier()</code> - Defines a custom timing curve.</li>
+            </ul>
+
+            <pre><code>transition-timing-function: linear;
+transition-timing-function: ease;
+transition-timing-function: ease-in;
+transition-timing-function: ease-out;
+transition-timing-function: ease-in-out;</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Transition Delay</h2>
+
+            <p>
+                The transition-delay property specifies how long
+                the browser waits before starting the transition.
+            </p>
+
+            <pre><code>.box {
+    transition-property: transform;
+    transition-duration: 1s;
+    transition-delay: 0.5s;
+}</code></pre>
+
+            <p>
+                In this example, the transition starts after
+                a delay of half a second.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Transition Shorthand</h2>
+
+            <p>
+                We can combine transition properties using
+                the transition shorthand.
+            </p>
+
+            <pre><code>.box {
+    transition: background-color 0.5s ease 0.2s;
+}</code></pre>
+
+            <p>Syntax:</p>
+
+            <pre><code>transition: property duration timing-function delay;</code></pre>
+
+            <p>Example with multiple properties:</p>
+
+            <pre><code>.card {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Button Hover Transition</h2>
+
+            <p>
+                Transitions make buttons feel smoother and more interactive.
+            </p>
+
+            <pre><code>.button {
+    background: blue;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background: darkblue;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Button Example</h3>
+                <button type="button"
+                    style="background:#2563eb;color:white;border:0;padding:14px 28px;border-radius:8px;cursor:pointer;transition:background-color .3s,transform .3s;"
+                    onmouseover="this.style.backgroundColor='#1e40af';this.style.transform='translateY(-3px)'"
+                    onmouseout="this.style.backgroundColor='#2563eb';this.style.transform='translateY(0)'">
+                    Hover Button
+                </button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Card Hover Transition</h2>
+
+            <p>
+                A card can smoothly move upward and display a shadow
+                when the user moves the mouse over it.
+            </p>
+
+            <pre><code>.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Hover Over the Card</h3>
+                <div style="max-width:250px;padding:25px;background:white;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 2px 5px #0001;transition:transform .3s,box-shadow .3s;"
+                     onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 12px 25px #0003'"
+                     onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 2px 5px #0001'">
+                    <h3>CSS Course</h3>
+                    <p>Learn modern CSS with practical projects.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Image Zoom Transition</h2>
+
+            <p>
+                CSS transitions can create a smooth image zoom effect.
+            </p>
+
+            <pre><code>.image {
+    transition: transform 0.5s ease;
+}
+
+.image:hover {
+    transform: scale(1.1);
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Hover Over Image</h3>
+                <div style="width:250px;max-width:100%;overflow:hidden;border-radius:10px;">
+                    <img
+                        src="https://placehold.co/500x300/2563eb/ffffff?text=CSS+Transition"
+                        alt="CSS transition example"
+                        style="width:100%;display:block;transition:transform .5s;"
+                        onmouseover="this.style.transform='scale(1.15)'"
+                        onmouseout="this.style.transform='scale(1)'">
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Transition with Transform</h2>
+
+            <p>
+                Transitions work well with transform properties such
+                as rotate, scale and translate.
+            </p>
+
+            <pre><code>.box {
+    transition: transform 0.5s ease;
+}
+
+.box:hover {
+    transform: rotate(10deg) scale(1.1);
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Hover Over the Box</h3>
+                <div style="width:120px;height:100px;background:#7c3aed;color:white;display:flex;align-items:center;justify-content:center;border-radius:10px;transition:transform .5s;"
+                     onmouseover="this.style.transform='rotate(10deg) scale(1.1)'"
+                     onmouseout="this.style.transform='rotate(0) scale(1)'">
+                    Transform
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. CSS Transition Properties Reference</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>transition-property</td>
+                        <td>Selects the CSS property to animate.</td>
+                    </tr>
+                    <tr>
+                        <td>transition-duration</td>
+                        <td>Sets transition time.</td>
+                    </tr>
+                    <tr>
+                        <td>transition-timing-function</td>
+                        <td>Controls the speed pattern.</td>
+                    </tr>
+                    <tr>
+                        <td>transition-delay</td>
+                        <td>Sets the starting delay.</td>
+                    </tr>
+                    <tr>
+                        <td>transition</td>
+                        <td>Shorthand for transition properties.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Live CSS Transition Editor</h2>
+
+            <p>
+                Modify the transition duration, color and transform.
+                Click Run Code and hover over the box in the output.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+.box {
+    width: 180px;
+    height: 100px;
+    background-color: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+
+    transition:
+        background-color 0.5s ease,
+        transform 0.5s ease,
+        border-radius 0.5s ease;
+}
+
+.box:hover {
+    background-color: #dc2626;
+    transform: scale(1.1) rotate(5deg);
+    border-radius: 25px;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Transition Demo</h2>
+
+<div class="box">
+    Hover Over Me
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS transition live preview"></iframe>
+
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Best Practices</h2>
+
+            <ul>
+                <li>Use transitions for meaningful interactions.</li>
+                <li>Keep transition durations reasonable.</li>
+                <li>Prefer transform and opacity for smooth effects.</li>
+                <li>Avoid applying transitions to every property unnecessarily.</li>
+                <li>Consider reduced-motion preferences.</li>
+            </ul>
+
+            <pre><code>@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. What You Learned</h2>
+
+            <ul>
+                <li>CSS transition fundamentals.</li>
+                <li>Transition property and duration.</li>
+                <li>Timing functions and delays.</li>
+                <li>Transition shorthand.</li>
+                <li>Button and card hover effects.</li>
+                <li>Image zoom and transform transitions.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="responsive.html" class="prev-btn">← Previous Lesson</a>
+            <a href="animations.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

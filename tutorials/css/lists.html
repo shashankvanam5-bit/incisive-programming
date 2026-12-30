@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Lists - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html" class="active">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Lists
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Lists</h1>
+            <p>
+                CSS list properties control the appearance and position
+                of list markers. You can customize bullets, numbers,
+                images and spacing in HTML lists.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:53.33%"></div>
+            </div>
+            <p>Lesson 16 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What are CSS Lists?</h2>
+            <p>
+                HTML provides two common types of lists:
+                unordered lists and ordered lists. CSS styles their
+                markers and layout.
+            </p>
+
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+            <div style="display:flex;gap:50px;flex-wrap:wrap;background:#f8fafc;padding:20px;">
+                <div>
+                    <h3>Unordered List</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ordered List</h3>
+                    <ol>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. list-style-type</h2>
+            <p>
+                The <code>list-style-type</code> property changes the
+                appearance of list markers.
+            </p>
+
+            <h3>Unordered List Markers</h3>
+
+            <pre><code>ul {
+    list-style-type: disc;
+}
+
+.circle {
+    list-style-type: circle;
+}
+
+.square {
+    list-style-type: square;
+}</code></pre>
+
+            <div style="display:flex;gap:40px;flex-wrap:wrap;background:#eff6ff;padding:20px;">
+                <div>
+                    <strong>Disc</strong>
+                    <ul style="list-style-type:disc;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                </div>
+                <div>
+                    <strong>Circle</strong>
+                    <ul style="list-style-type:circle;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                </div>
+                <div>
+                    <strong>Square</strong>
+                    <ul style="list-style-type:square;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Ordered List Markers</h3>
+
+            <pre><code>ol {
+    list-style-type: decimal;
+}
+
+.roman {
+    list-style-type: upper-roman;
+}
+
+.alpha {
+    list-style-type: lower-alpha;
+}</code></pre>
+
+            <div style="display:flex;gap:40px;flex-wrap:wrap;background:#eff6ff;padding:20px;">
+                <div>
+                    <strong>Decimal</strong>
+                    <ol style="list-style-type:decimal;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ol>
+                </div>
+                <div>
+                    <strong>Roman</strong>
+                    <ol style="list-style-type:upper-roman;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ol>
+                </div>
+                <div>
+                    <strong>Alphabet</strong>
+                    <ol style="list-style-type:lower-alpha;">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. list-style-position</h2>
+            <p>
+                The <code>list-style-position</code> property controls
+                whether markers appear inside or outside the list item's
+                content box.
+            </p>
+
+            <pre><code>ul {
+    list-style-position: outside;
+}
+
+.inside {
+    list-style-position: inside;
+}</code></pre>
+
+            <div style="display:flex;gap:30px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:220px;background:#dbeafe;padding:15px;">
+                    <strong>Outside</strong>
+                    <ul style="list-style-position:outside;">
+                        <li>This is a list item with a longer description to show marker placement.</li>
+                        <li>Another list item.</li>
+                    </ul>
+                </div>
+
+                <div style="flex:1;min-width:220px;background:#dcfce7;padding:15px;">
+                    <strong>Inside</strong>
+                    <ul style="list-style-position:inside;">
+                        <li>This is a list item with a longer description to show marker placement.</li>
+                        <li>Another list item.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. list-style-image</h2>
+            <p>
+                The <code>list-style-image</code> property allows you to
+                use an image as the list marker.
+            </p>
+
+            <pre><code>ul {
+    list-style-image: url("star.png");
+}</code></pre>
+
+            <p>
+                The image should be available at the specified URL.
+                For better control over marker size and alignment,
+                consider using a background image or a pseudo-element.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. list-style Shorthand</h2>
+            <p>
+                The <code>list-style</code> property is a shorthand for
+                list-style-type, list-style-position and list-style-image.
+            </p>
+
+            <pre><code>ul {
+    list-style: square inside;
+}
+
+ol {
+    list-style: upper-roman outside;
+}</code></pre>
+
+            <div style="background:#eff6ff;padding:20px;">
+                <ul style="list-style:square inside;">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Remove List Markers</h2>
+            <p>
+                Use <code>list-style-type: none</code> to remove
+                default bullets or numbers.
+            </p>
+
+            <pre><code>ul {
+    list-style-type: none;
+    padding-left: 0;
+}</code></pre>
+
+            <ul style="list-style-type:none;padding-left:0;background:#f1f5f9;padding:15px;">
+                <li>Home</li>
+                <li>About</li>
+                <li>Services</li>
+                <li>Contact</li>
+            </ul>
+
+            <p>
+                Removing markers does not remove the semantic meaning
+                of the HTML list.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Styling List Items</h2>
+            <p>
+                You can style list items with colors, backgrounds,
+                borders, padding and spacing.
+            </p>
+
+            <pre><code>li {
+    padding: 10px;
+    margin-bottom: 5px;
+    background: #dbeafe;
+    border-radius: 5px;
+}</code></pre>
+
+            <ul style="padding-left:25px;">
+                <li style="padding:12px;margin-bottom:8px;background:#dbeafe;border-radius:5px;">
+                    HTML
+                </li>
+                <li style="padding:12px;margin-bottom:8px;background:#dcfce7;border-radius:5px;">
+                    CSS
+                </li>
+                <li style="padding:12px;margin-bottom:8px;background:#fef3c7;border-radius:5px;">
+                    JavaScript
+                </li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Horizontal Navigation List</h2>
+            <p>
+                Lists can be used to build navigation menus.
+                Flexbox is a convenient way to display list items horizontally.
+            </p>
+
+            <pre><code>ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}</code></pre>
+
+            <ul style="list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:15px;background:#0f172a;border-radius:8px;">
+                <li><a href="#list-demo" style="color:white;text-decoration:none;padding:8px;">Home</a></li>
+                <li><a href="#list-demo" style="color:white;text-decoration:none;padding:8px;">About</a></li>
+                <li><a href="#list-demo" style="color:white;text-decoration:none;padding:8px;">Courses</a></li>
+                <li><a href="#list-demo" style="color:white;text-decoration:none;padding:8px;">Contact</a></li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Nested Lists</h2>
+            <p>
+                A list can contain another list inside a list item.
+                This is useful for displaying hierarchical information.
+            </p>
+
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Frontend
+        &lt;ul&gt;
+            &lt;li&gt;HTML&lt;/li&gt;
+            &lt;li&gt;CSS&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Backend&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+            <ul style="background:#eff6ff;padding:20px 40px;">
+                <li>Frontend
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </li>
+                <li>Backend
+                    <ul>
+                        <li>PHP</li>
+                        <li>Python</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. ::marker Pseudo-element</h2>
+            <p>
+                The <code>::marker</code> pseudo-element styles the
+                marker of a list item.
+            </p>
+
+            <pre><code>li::marker {
+    color: #2563eb;
+    font-size: 20px;
+}</code></pre>
+
+            <ul class="marker-demo">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <style>
+                .marker-demo li::marker {
+                    color: #2563eb;
+                    font-size: 22px;
+                }
+            </style>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. CSS List Properties Reference</h2>
+
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>list-style-type</td>
+                    <td>Sets the list marker type.</td>
+                </tr>
+                <tr>
+                    <td>list-style-position</td>
+                    <td>Controls marker position.</td>
+                </tr>
+                <tr>
+                    <td>list-style-image</td>
+                    <td>Uses an image as the marker.</td>
+                </tr>
+                <tr>
+                    <td>list-style</td>
+                    <td>Shorthand for list style properties.</td>
+                </tr>
+                <tr>
+                    <td>::marker</td>
+                    <td>Styles the list marker.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change list marker types, colors and spacing.
+                Click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+ul {
+    list-style-type: square;
+    list-style-position: inside;
+    background: #eff6ff;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+li {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: white;
+    border-radius: 5px;
+}
+
+li::marker {
+    color: #2563eb;
+    font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Lists Example</h2>
+
+<ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+    <li>Python</li>
+</ul>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Lists Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>Unordered and ordered lists.</li>
+                <li>Different list marker types.</li>
+                <li>List marker positioning.</li>
+                <li>List shorthand and image markers.</li>
+                <li>Styling list items and navigation lists.</li>
+                <li>Nested lists and ::marker.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="links.html">← Previous: CSS Links</a>
+            <a href="tables.html">Next: CSS Tables →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

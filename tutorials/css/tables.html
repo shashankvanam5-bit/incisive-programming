@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Tables - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html" class="active">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / CSS Tables
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 17: CSS Tables</h1>
+            <p>
+                CSS Tables properties help us customize the appearance of HTML
+                tables. We can control borders, spacing, alignment, colors,
+                padding and responsive behavior.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand HTML tables and CSS styling.</li>
+                    <li>Learn border and border-collapse.</li>
+                    <li>Understand table width and height.</li>
+                    <li>Style table headers and rows.</li>
+                    <li>Learn hover effects and responsive tables.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is a CSS Table?</h2>
+            <p>
+                An HTML table displays information in rows and columns.
+                CSS makes the table attractive and easier to read.
+            </p>
+
+            <h3>HTML Table Structure</h3>
+
+            <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Course&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Ravi&lt;/td&gt;
+        &lt;td&gt;HTML&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Table Borders</h2>
+            <p>
+                The <code>border</code> property adds borders to table,
+                table headers and table cells.
+            </p>
+
+            <pre><code>table, th, td {
+    border: 1px solid black;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <table class="demo-table">
+                    <tr>
+                        <th>Name</th>
+                        <th>Course</th>
+                    </tr>
+                    <tr>
+                        <td>Ravi</td>
+                        <td>HTML</td>
+                    </tr>
+                    <tr>
+                        <td>Sita</td>
+                        <td>CSS</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Border Collapse</h2>
+            <p>
+                The <code>border-collapse</code> property controls whether
+                adjacent table borders are separate or combined.
+            </p>
+
+            <pre><code>table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 10px;
+}</code></pre>
+
+            <h3>Two Values</h3>
+            <ul>
+                <li><code>collapse</code> - Combines adjacent borders.</li>
+                <li><code>separate</code> - Keeps borders separate (default).</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Table Width and Height</h2>
+            <p>
+                Use width and height to control the size of a table and
+                its cells.
+            </p>
+
+            <pre><code>table {
+    width: 100%;
+}
+
+th {
+    height: 50px;
+}</code></pre>
+
+            <p>
+                A table with <code>width: 100%</code> uses the full width
+                of its available container.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Table Text Alignment</h2>
+            <p>
+                Use <code>text-align</code> for horizontal alignment and
+                <code>vertical-align</code> for vertical alignment.
+            </p>
+
+            <pre><code>th {
+    text-align: left;
+}
+
+td {
+    text-align: center;
+    vertical-align: middle;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Table Padding</h2>
+            <p>
+                Padding creates space between the cell content and its border.
+            </p>
+
+            <pre><code>th, td {
+    padding: 12px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Table Colors</h2>
+            <p>
+                We can add background colors to table headers, rows and cells.
+            </p>
+
+            <pre><code>th {
+    background-color: #2563eb;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f1f5f9;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Hover Effect on Table Rows</h2>
+            <p>
+                The <code>:hover</code> pseudo-class changes the background
+                color when the user moves the mouse over a row.
+            </p>
+
+            <pre><code>tr:hover {
+    background-color: #dbeafe;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Zebra Striped Tables</h2>
+            <p>
+                Zebra striping means applying alternate background colors
+                to table rows.
+            </p>
+
+            <pre><code>tr:nth-child(even) {
+    background-color: #e2e8f0;
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Responsive Tables</h2>
+            <p>
+                On smaller screens, wide tables may overflow. Wrap the table
+                inside a container with horizontal scrolling.
+            </p>
+
+            <pre><code>&lt;div class="table-container"&gt;
+    &lt;table&gt;
+        &lt;!-- Table content --&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+
+            <pre><code>.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    min-width: 500px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Complete CSS Table Example</h2>
+            <p>Try this complete example in the live editor below.</p>
+
+            <div class="demo-box">
+                <h3>Student Information</h3>
+                <div style="overflow-x:auto;">
+                    <table class="demo-table styled-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>101</td>
+                                <td>Ravi</td>
+                                <td>HTML</td>
+                                <td>Completed</td>
+                            </tr>
+                            <tr>
+                                <td>102</td>
+                                <td>Sita</td>
+                                <td>CSS</td>
+                                <td>Learning</td>
+                            </tr>
+                            <tr>
+                                <td>103</td>
+                                <td>Arun</td>
+                                <td>JavaScript</td>
+                                <td>Learning</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <pre><code>table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #2563eb;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+tr:hover {
+    background-color: #dbeafe;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. CSS Table Properties Reference</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>border</td>
+                        <td>Adds borders to table elements.</td>
+                    </tr>
+                    <tr>
+                        <td>border-collapse</td>
+                        <td>Combines or separates adjacent borders.</td>
+                    </tr>
+                    <tr>
+                        <td>border-spacing</td>
+                        <td>Sets space between separate cell borders.</td>
+                    </tr>
+                    <tr>
+                        <td>width</td>
+                        <td>Sets the table width.</td>
+                    </tr>
+                    <tr>
+                        <td>padding</td>
+                        <td>Creates space inside table cells.</td>
+                    </tr>
+                    <tr>
+                        <td>text-align</td>
+                        <td>Aligns text horizontally.</td>
+                    </tr>
+                    <tr>
+                        <td>vertical-align</td>
+                        <td>Aligns content vertically.</td>
+                    </tr>
+                    <tr>
+                        <td>caption-side</td>
+                        <td>Positions the table caption.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Practice: Live CSS Table Editor</h2>
+            <p>
+                Change the CSS properties and click Run Code to see the
+                updated table.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #2563eb;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #e2e8f0;
+}
+
+tr:hover {
+    background-color: #bfdbfe;
+}
+</style>
+</head>
+<body>
+
+<h2>Student Details</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Course</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Ravi</td>
+        <td>HTML</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Sita</td>
+        <td>CSS</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Arun</td>
+        <td>JavaScript</td>
+    </tr>
+</table>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS table live preview"></iframe>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. What You Learned</h2>
+            <ul>
+                <li>HTML table structure.</li>
+                <li>CSS table borders and border collapse.</li>
+                <li>Table width, height and alignment.</li>
+                <li>Table padding and colors.</li>
+                <li>Hover effects and zebra striping.</li>
+                <li>Responsive table design.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="lists.html" class="prev-btn">← Previous Lesson</a>
+            <a href="display.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

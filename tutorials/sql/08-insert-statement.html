@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSERT Statement | Incisive Programming</title>
+<style>
+:root{--primary:#2563eb;--navy:#0f172a;--bg:#f8fafc;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,850px);gap:28px;align-items:start}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:10px}
+.sidebar{padding:20px;position:sticky;top:85px}
+.sidebar h3{color:var(--navy);margin-bottom:12px;font-size:15px}
+.sidebar a{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:13px;margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:bold}
+.sidebar small{display:block;color:#94a3b8}
+.content{padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin:14px 0}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info,.success,.warning{padding:16px;border-radius:7px;margin:18px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary)}
+.success{background:#f0fdf4;border-left:4px solid #16a34a}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b}
+.codebox{background:#0f172a;color:#e2e8f0;padding:20px;border-radius:9px;margin:14px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font:14px Consolas,monospace;padding-top:20px}
+.copy{position:absolute;right:10px;top:8px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.quiz label{display:block;padding:7px;cursor:pointer}
+button.submit,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:15px auto}.sidebar{position:static}.content{padding:23px}h1{font-size:27px}.top-links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+<a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+<nav class="top-links">
+<a href="../../index.html">Home</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="index.html">SQL Course</a>
+</nav>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="02-what-is-a-database.html">02. What is a Database?</a>
+<a href="03-sql-installation-setup.html">03. SQL Installation & Setup</a>
+<a href="04-sql-syntax.html">04. SQL Syntax</a>
+<a href="05-creating-a-database.html">05. Creating a Database</a>
+<a href="06-creating-tables.html">06. Creating Tables</a>
+<a href="07-sql-data-types.html">07. SQL Data Types</a>
+<a class="active" href="08-insert-statement.html"><small>LESSON 08</small>INSERT Statement</a>
+<a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+<div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="index.html">SQL</a> / Lesson 08</div>
+<span class="badge">SQL BEGINNER COURSE · LESSON 08</span>
+<h1>INSERT Statement</h1>
+<p class="subtitle">Learn how to add new records into a database table using SQL INSERT statements.</p>
+
+<div class="info">
+<strong>Learning objectives</strong>
+<ul>
+<li>Understand the INSERT INTO command.</li>
+<li>Insert a single record.</li>
+<li>Insert multiple records.</li>
+<li>Insert values into specific columns.</li>
+<li>Work with NULL and DEFAULT values.</li>
+</ul>
+</div>
+
+<h2 id="intro">1. What is the INSERT Statement?</h2>
+<p>The INSERT statement is used to add new records (rows) into an existing database table.</p>
+<p>For example, a college application can use INSERT to add a new student to its students table.</p>
+
+<h2 id="syntax">2. INSERT INTO Syntax</h2>
+<p>The basic syntax is:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>INSERT INTO table_name
+VALUES (value1, value2, value3);</pre>
+</div>
+<p>The values must follow the order of the columns in the table, and the number of values must match the number of columns.</p>
+
+<h2 id="setup">3. Create a Practice Table</h2>
+<p>Before inserting records, create a database and table for practice.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS college;
+
+USE college;
+
+CREATE TABLE IF NOT EXISTS students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    age INT,
+    city VARCHAR(100)
+);</pre>
+</div>
+
+<h2 id="single">4. Insert a Single Record</h2>
+<p>Use INSERT INTO to add one row to the students table.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>INSERT INTO students
+VALUES (1, 'Ravi', 20, 'Hyderabad');</pre>
+</div>
+<p>After executing the statement, the students table contains one record.</p>
+<div class="table-wrap">
+<table>
+<tr><th>student_id</th><th>student_name</th><th>age</th><th>city</th></tr>
+<tr><td>1</td><td>Ravi</td><td>20</td><td>Hyderabad</td></tr>
+</table>
+</div>
+
+<h2 id="columns">5. Insert Data into Specific Columns</h2>
+<p>You can specify the column names in the INSERT statement. This is recommended because it makes the query easier to understand and maintain.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>INSERT INTO students
+(student_id, student_name, city)
+VALUES (2, 'Priya', 'Khammam');</pre>
+</div>
+<p>The age column is omitted. Since it allows NULL and has no default value, MySQL stores NULL for that column.</p>
+<div class="warning">If a column is NOT NULL and has no default value, you must provide a valid value for it.</div>
+
+<h2 id="multiple">6. Insert Multiple Records</h2>
+<p>You can insert multiple rows using one INSERT statement by separating each row with a comma.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>INSERT INTO students
+(student_id, student_name, age, city)
+VALUES
+(3, 'Arun', 21, 'Warangal'),
+(4, 'Sneha', 19, 'Hyderabad'),
+(5, 'Kiran', 22, 'Vijayawada');</pre>
+</div>
+<p>This statement inserts three student records in one operation.</p>
+
+<h2 id="strings">7. Insert Text, Numbers and Dates</h2>
+<p>Text values are written inside quotes. Numeric values are generally written without quotes. Dates are commonly supplied as quoted strings in YYYY-MM-DD format.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    salary DECIMAL(10,2),
+    joining_date DATE
+);
+
+INSERT INTO employees
+VALUES (101, 'Anil', 35000.00, '2026-01-15');</pre>
+</div>
+
+<h2 id="null">8. Insert NULL Values</h2>
+<p>NULL represents a missing or unknown value. If a column allows NULL, you can insert NULL explicitly.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>INSERT INTO students
+(student_id, student_name, age, city)
+VALUES (6, 'Meena', NULL, 'Khammam');</pre>
+</div>
+<div class="warning">NULL is not the same as zero or an empty string. It represents the absence of a value.</div>
+
+<h2 id="default">9. Insert Default Values</h2>
+<p>If a column has a DEFAULT value, MySQL can use that value when you omit the column from the INSERT statement.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    customer_name VARCHAR(100),
+    status VARCHAR(30) DEFAULT 'Pending'
+);
+
+INSERT INTO orders
+(order_id, customer_name)
+VALUES (1, 'Ravi');</pre>
+</div>
+<p>The status column receives the default value <code>Pending</code>.</p>
+<p>You can also explicitly request the default value:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>INSERT INTO orders
+(order_id, customer_name, status)
+VALUES (2, 'Priya', DEFAULT);</pre>
+</div>
+
+<h2 id="select">10. Verify Inserted Records</h2>
+<p>Use SELECT to check whether your records were inserted successfully. We will learn SELECT in detail in the next lesson.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT * FROM students;</pre>
+</div>
+
+<h2 id="errors">11. Common INSERT Errors</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Error</th><th>Possible reason</th><th>Solution</th></tr>
+<tr><td>Column count doesn't match</td><td>Incorrect number of values</td><td>Match values to the listed columns.</td></tr>
+<tr><td>Duplicate entry</td><td>Primary key or unique value already exists</td><td>Use a unique value.</td></tr>
+<tr><td>Cannot be NULL</td><td>A required column has no value</td><td>Provide a valid value.</td></tr>
+<tr><td>Data too long</td><td>Text exceeds column length</td><td>Use a suitable value or column size.</td></tr>
+<tr><td>Incorrect date value</td><td>Invalid date format or date value</td><td>Use a valid date such as '2026-12-28'.</td></tr>
+</table>
+</div>
+
+<h2 id="practice">12. Practice Exercise</h2>
+<p>Create a table named products and insert at least five products into it.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    price DECIMAL(10,2),
+    quantity INT
+);
+
+INSERT INTO products
+(product_id, product_name, price, quantity)
+VALUES
+(1, 'Laptop', 55000.00, 10),
+(2, 'Mouse', 500.00, 50),
+(3, 'Keyboard', 1200.00, 25),
+(4, 'Monitor', 8500.00, 15),
+(5, 'Headphones', 2000.00, 20);
+
+SELECT * FROM products;</pre>
+</div>
+
+<h2 id="summary">13. Lesson Summary</h2>
+<ul>
+<li>INSERT INTO adds new rows to a table.</li>
+<li>You can insert a single record or multiple records.</li>
+<li>Specifying column names makes INSERT statements clearer.</li>
+<li>NULL represents a missing or unknown value.</li>
+<li>DEFAULT uses a column's configured default value.</li>
+<li>SELECT can verify inserted records.</li>
+</ul>
+
+<h2 id="quiz">14. Knowledge Check</h2>
+<div class="quiz">
+<p><strong>1. Which SQL command inserts a new record?</strong></p>
+<label><input type="radio" name="q1" value="a"> UPDATE</label>
+<label><input type="radio" name="q1" value="b"> INSERT INTO</label>
+<label><input type="radio" name="q1" value="c"> CREATE TABLE</label>
+</div>
+<div class="quiz">
+<p><strong>2. How do you insert multiple rows in one INSERT statement?</strong></p>
+<label><input type="radio" name="q2" value="a"> Separate row value groups with commas</label>
+<label><input type="radio" name="q2" value="b"> Separate rows with a slash</label>
+<label><input type="radio" name="q2" value="c"> Use a separate database for each row</label>
+</div>
+<div class="quiz">
+<p><strong>3. What does NULL represent?</strong></p>
+<label><input type="radio" name="q3" value="a"> The number zero</label>
+<label><input type="radio" name="q3" value="b"> An empty string</label>
+<label><input type="radio" name="q3" value="c"> A missing or unknown value</label>
+</div>
+<button class="submit" onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="07-sql-data-types.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+</main>
+</div>
+
+<footer class="footer">© 2026 Incisive Programming. Learn. Practice. Build.</footer>
+
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText="Copy",1500);
+ }).catch(()=>{button.innerText="Copy failed";});
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c"};
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ });
+ const result=document.getElementById("quizResult");
+ if(answered!==3){
+  result.style.color="#d97706";
+  result.innerText="Please answer all 3 questions.";
+  return;
+ }
+ result.style.color=score===3?"#16a34a":"#dc2626";
+ result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+</body>
+</html>

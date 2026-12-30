@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Function Arguments - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html" class="active">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Function Arguments
+    </div>
+
+    <h1>Python Function Arguments</h1>
+
+    <p>
+        Function arguments are values passed to a function when it is called.
+        They allow functions to work with different inputs instead of fixed values.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> Parameters are names in the function definition.
+        Arguments are the actual values supplied when calling the function.
+    </div>
+
+    <h2>1. What are Function Arguments?</h2>
+
+    <pre class="code-block"><code>def greet(name):
+    print("Hello", name)
+
+greet("Rahul")</code></pre>
+
+    <ul class="learning-list">
+        <li><strong>name:</strong> Parameter in the function definition.</li>
+        <li><strong>"Rahul":</strong> Argument passed during the function call.</li>
+    </ul>
+
+    <h2>2. Positional Arguments</h2>
+
+    <p>
+        Positional arguments are assigned to parameters based on their order.
+    </p>
+
+    <pre class="code-block"><code>def student(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+student("Ravi", 22)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Name: Ravi
+Age: 22</code></pre>
+
+    <h2>3. Keyword Arguments</h2>
+
+    <p>
+        Keyword arguments pass values using parameter names.
+        Their order does not matter when all arguments are provided by keyword.
+    </p>
+
+    <pre class="code-block"><code>def student(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+student(age=22, name="Ravi")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Name: Ravi
+Age: 22</code></pre>
+
+    <h2>4. Default Arguments</h2>
+
+    <p>
+        A default argument has a predefined value.
+        Python uses it when the caller does not provide that argument.
+    </p>
+
+    <pre class="code-block"><code>def greet(name="Guest"):
+    print("Welcome", name)
+
+greet()
+greet("Priya")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Welcome Guest
+Welcome Priya</code></pre>
+
+    <h2>5. Arbitrary Positional Arguments (*args)</h2>
+
+    <p>
+        Use <code>*args</code> when you want a function to accept
+        any number of positional arguments.
+        Python collects them into a tuple.
+    </p>
+
+    <pre class="code-block"><code>def add_numbers(*numbers):
+    total = 0
+
+    for number in numbers:
+        total += number
+
+    print("Total:", total)
+
+add_numbers(10, 20)
+add_numbers(10, 20, 30, 40)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Total: 30
+Total: 100</code></pre>
+
+    <h2>6. Arbitrary Keyword Arguments (**kwargs)</h2>
+
+    <p>
+        Use <code>**kwargs</code> when you want a function to accept
+        any number of keyword arguments.
+        Python collects them into a dictionary.
+    </p>
+
+    <pre class="code-block"><code>def student(**details):
+    print(details)
+
+student(name="Ravi", age=22, city="Hyderabad")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>{'name': 'Ravi', 'age': 22, 'city': 'Hyderabad'}</code></pre>
+
+    <h2>7. Keyword-Only Arguments</h2>
+
+    <p>
+        Parameters written after <code>*</code> must be supplied
+        using their parameter names.
+    </p>
+
+    <pre class="code-block"><code>def employee(name, *, department):
+    print(name, department)
+
+employee("Arun", department="IT")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Arun IT</code></pre>
+
+    <h2>8. Positional-Only Arguments</h2>
+
+    <p>
+        Parameters written before <code>/</code> must be passed
+        positionally, not using keyword names.
+    </p>
+
+    <pre class="code-block"><code>def student(name, /):
+    print("Student:", name)
+
+student("Ravi")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Student: Ravi</code></pre>
+
+    <h2>9. Combining Different Argument Types</h2>
+
+    <p>
+        Python supports combining positional, default, variable positional,
+        keyword-only and variable keyword parameters, subject to its
+        parameter ordering rules.
+    </p>
+
+    <pre class="code-block"><code>def example(name, age=20, *skills, city="Hyderabad", **details):
+    print("Name:", name)
+    print("Age:", age)
+    print("Skills:", skills)
+    print("City:", city)
+    print("Other details:", details)
+
+example(
+    "Ravi",
+    22,
+    "Python",
+    "HTML",
+    city="Khammam",
+    role="Developer"
+)</code></pre>
+
+    <h2>10. Try It Yourself</h2>
+
+    <p>
+        Create a function that accepts a student's name and marks,
+        then calculates the total marks.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">def student_result(name, *marks):
+    total = sum(marks)
+
+    print("Student:", name)
+    print("Total Marks:", total)
+    print("Subjects:", len(marks))
+
+student_result("Ravi", 85, 90, 78, 92)</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>11. Types of Function Arguments</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Argument Type</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Positional</td>
+                <td>Values assigned according to order.</td>
+            </tr>
+            <tr>
+                <td>Keyword</td>
+                <td>Values assigned using parameter names.</td>
+            </tr>
+            <tr>
+                <td>Default</td>
+                <td>Uses a predefined value when omitted.</td>
+            </tr>
+            <tr>
+                <td>*args</td>
+                <td>Accepts multiple positional arguments.</td>
+            </tr>
+            <tr>
+                <td>**kwargs</td>
+                <td>Accepts multiple keyword arguments.</td>
+            </tr>
+            <tr>
+                <td>Keyword-only</td>
+                <td>Must be passed using parameter names.</td>
+            </tr>
+            <tr>
+                <td>Positional-only</td>
+                <td>Must be passed by position.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>12. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Arguments are values passed when calling a function.</li>
+        <li>Positional arguments depend on their order.</li>
+        <li>Keyword arguments use parameter names.</li>
+        <li>Default arguments provide fallback values.</li>
+        <li>*args collects extra positional arguments into a tuple.</li>
+        <li>**kwargs collects extra keyword arguments into a dictionary.</li>
+        <li>Use / for positional-only parameters and * for keyword-only parameters.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="functions.html">← Previous: Python Functions</a>
+        <a href="lambda.html">Next: Lambda Functions →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

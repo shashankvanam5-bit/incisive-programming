@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Colors | Incisive Programming</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">
+        <span class="logo-icon">IP</span>
+        <span>Incisive Programming</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="../../index.html">Home</a>
+        <a href="../tutorials.html">Tutorials</a>
+        <a href="../exercises.html">Exercises</a>
+        <a href="../quizzes.html">Quizzes</a>
+        <a href="../references.html">References</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="sidebar-heading">
+        <span>CSS COURSE</span>
+        <span class="lesson-count">30 Lessons</span>
+    </div>
+
+    <div class="course-progress">
+        <div class="progress-info">
+            <span>Your Progress</span>
+            <span>5 / 30</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width:16.67%"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS FUNDAMENTALS</p>
+        <a href="index.html"><span class="lesson-number">01</span>Introduction to CSS</a>
+        <a href="editors.html"><span class="lesson-number">02</span>CSS Editors</a>
+        <a href="syntax.html"><span class="lesson-number">03</span>CSS Syntax</a>
+        <a href="selectors.html"><span class="lesson-number">04</span>CSS Selectors</a>
+        <a href="colors.html" class="active"><span class="lesson-number">05</span>CSS Colors</a>
+        <a href="backgrounds.html"><span class="lesson-number">06</span>CSS Backgrounds</a>
+        <a href="borders.html"><span class="lesson-number">07</span>CSS Borders</a>
+        <a href="margins.html"><span class="lesson-number">08</span>CSS Margins</a>
+        <a href="padding.html"><span class="lesson-number">09</span>CSS Padding</a>
+        <a href="height-width.html"><span class="lesson-number">10</span>Height and Width</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS STYLING</p>
+        <a href="box-model.html"><span class="lesson-number">11</span>CSS Box Model</a>
+        <a href="text.html"><span class="lesson-number">12</span>CSS Text</a>
+        <a href="fonts.html"><span class="lesson-number">13</span>CSS Fonts</a>
+        <a href="icons.html"><span class="lesson-number">14</span>CSS Icons</a>
+        <a href="links.html"><span class="lesson-number">15</span>CSS Links</a>
+        <a href="lists.html"><span class="lesson-number">16</span>CSS Lists</a>
+        <a href="tables.html"><span class="lesson-number">17</span>CSS Tables</a>
+        <a href="display.html"><span class="lesson-number">18</span>Display Property</a>
+        <a href="position.html"><span class="lesson-number">19</span>CSS Position</a>
+        <a href="overflow.html"><span class="lesson-number">20</span>CSS Overflow</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">ADVANCED CSS</p>
+        <a href="flexbox.html"><span class="lesson-number">21</span>CSS Flexbox</a>
+        <a href="grid.html"><span class="lesson-number">22</span>CSS Grid</a>
+        <a href="responsive.html"><span class="lesson-number">23</span>Responsive Design</a>
+        <a href="transitions.html"><span class="lesson-number">24</span>CSS Transitions</a>
+        <a href="animations.html"><span class="lesson-number">25</span>CSS Animations</a>
+        <a href="transform.html"><span class="lesson-number">26</span>CSS Transform</a>
+        <a href="variables.html"><span class="lesson-number">27</span>CSS Variables</a>
+        <a href="pseudo-classes.html"><span class="lesson-number">28</span>Pseudo Classes</a>
+        <a href="pseudo-elements.html"><span class="lesson-number">29</span>Pseudo Elements</a>
+        <a href="best-practices.html"><span class="lesson-number">30</span>CSS Best Practices</a>
+    </div>
+
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../tutorials.html">Tutorials</a>
+        <span>/</span>
+        <span>CSS</span>
+        <span>/</span>
+        <span>CSS Colors</span>
+    </div>
+
+    <div class="lesson-tag">CSS FUNDAMENTALS · LESSON 05</div>
+
+    <h1>CSS Colors</h1>
+
+    <p class="subtitle">
+        Learn how to add colors to text, backgrounds and borders
+        using different CSS color formats.
+    </p>
+
+    <div class="lesson-meta">
+        <span>📘 Beginner Level</span>
+        <span>⏱ 25 Minutes</span>
+        <span>🎨 Practical Learning</span>
+    </div>
+
+    <section class="lesson-section">
+        <h2>What are CSS Colors?</h2>
+
+        <p>
+            CSS colors define the visual appearance of HTML elements.
+            We can use colors for text, backgrounds, borders and many
+            other design properties.
+        </p>
+
+        <p>
+            Colors help make websites attractive, readable and
+            visually organized.
+        </p>
+
+        <div class="info-box">
+            <strong>Remember:</strong>
+            CSS provides several ways to specify colors, including
+            color names, HEX, RGB, RGBA, HSL and HSLA.
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>1. Color Names</h2>
+
+        <p>
+            CSS supports predefined color names. You can directly
+            use names such as red, blue, green, black and white.
+        </p>
+
+        <div class="code-block">
+<pre><code>h1 {
+    color: red;
+}
+
+p {
+    color: blue;
+}
+
+div {
+    background-color: yellow;
+}</code></pre>
+        </div>
+
+        <div class="styled-demo">
+            <h3 style="color:red;">Red Heading</h3>
+            <p style="color:blue;">Blue Paragraph</p>
+            <p style="background:yellow;color:#111;padding:10px;">
+                Yellow Background
+            </p>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>2. HEX Color Values</h2>
+
+        <p>
+            HEX stands for hexadecimal. A HEX color starts with #
+            followed by six hexadecimal digits.
+        </p>
+
+        <div class="code-block">
+<pre><code>h1 {
+    color: #ff0000;
+}
+
+p {
+    color: #0000ff;
+}
+
+div {
+    background-color: #00ff00;
+}</code></pre>
+        </div>
+
+        <p>Examples:</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px;">
+            <div style="background:#ff0000;color:white;padding:20px;text-align:center;border-radius:8px;">
+                #FF0000<br>Red
+            </div>
+            <div style="background:#00ff00;color:#111;padding:20px;text-align:center;border-radius:8px;">
+                #00FF00<br>Green
+            </div>
+            <div style="background:#0000ff;color:white;padding:20px;text-align:center;border-radius:8px;">
+                #0000FF<br>Blue
+            </div>
+            <div style="background:#000000;color:white;padding:20px;text-align:center;border-radius:8px;">
+                #000000<br>Black
+            </div>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>3. RGB Colors</h2>
+
+        <p>
+            RGB stands for Red, Green and Blue. Each component
+            has a value between 0 and 255.
+        </p>
+
+        <div class="code-block">
+<pre><code>h1 {
+    color: rgb(255, 0, 0);
+}
+
+p {
+    color: rgb(0, 0, 255);
+}
+
+div {
+    background-color: rgb(0, 255, 0);
+}</code></pre>
+        </div>
+
+        <ul class="learning-list">
+            <li>rgb(255, 0, 0) = Red</li>
+            <li>rgb(0, 255, 0) = Green</li>
+            <li>rgb(0, 0, 255) = Blue</li>
+            <li>rgb(0, 0, 0) = Black</li>
+            <li>rgb(255, 255, 255) = White</li>
+        </ul>
+    </section>
+
+    <section class="lesson-section">
+        <h2>4. RGBA Colors</h2>
+
+        <p>
+            RGBA stands for Red, Green, Blue and Alpha.
+            The alpha value controls transparency.
+        </p>
+
+        <p>
+            Alpha ranges from 0 (fully transparent) to 1 (fully opaque).
+        </p>
+
+        <div class="code-block">
+<pre><code>.box {
+    background-color: rgba(255, 0, 0, 0.5);
+}</code></pre>
+        </div>
+
+        <div style="padding:25px;background:#dbeafe;border-radius:10px;">
+            <div style="background:rgba(255,0,0,0.5);padding:25px;text-align:center;border-radius:8px;color:#111;">
+                Red with 50% opacity
+            </div>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>5. HSL Colors</h2>
+
+        <p>
+            HSL stands for Hue, Saturation and Lightness.
+        </p>
+
+        <ul class="learning-list">
+            <li><strong>Hue:</strong> The color angle, from 0 to 360 degrees.</li>
+            <li><strong>Saturation:</strong> The intensity of the color.</li>
+            <li><strong>Lightness:</strong> How light or dark the color is.</li>
+        </ul>
+
+        <div class="code-block">
+<pre><code>h1 {
+    color: hsl(0, 100%, 50%);
+}
+
+p {
+    color: hsl(240, 100%, 50%);
+}
+
+div {
+    background-color: hsl(120, 100%, 50%);
+}</code></pre>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;">
+            <div style="background:hsl(0,100%,50%);color:white;padding:20px;text-align:center;border-radius:8px;">HSL Red</div>
+            <div style="background:hsl(120,100%,50%);color:#111;padding:20px;text-align:center;border-radius:8px;">HSL Green</div>
+            <div style="background:hsl(240,100%,50%);color:white;padding:20px;text-align:center;border-radius:8px;">HSL Blue</div>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>6. HSLA Colors</h2>
+
+        <p>
+            HSLA adds an alpha transparency value to HSL.
+        </p>
+
+        <div class="code-block">
+<pre><code>.box {
+    background-color: hsla(200, 100%, 50%, 0.5);
+}</code></pre>
+        </div>
+
+        <p>
+            Here, the color is blue with 50% opacity.
+        </p>
+    </section>
+
+    <section class="lesson-section">
+        <h2>7. Applying Colors to CSS Properties</h2>
+
+        <p>
+            You can apply colors to different CSS properties.
+        </p>
+
+        <div class="code-block">
+<pre><code>h1 {
+    color: white;
+    background-color: blue;
+}
+
+p {
+    color: #333333;
+}
+
+div {
+    border: 2px solid red;
+}</code></pre>
+        </div>
+
+        <ul class="learning-list">
+            <li><strong>color:</strong> Changes text color.</li>
+            <li><strong>background-color:</strong> Changes background color.</li>
+            <li><strong>border-color:</strong> Changes border color.</li>
+        </ul>
+    </section>
+
+    <section class="lesson-section">
+        <h2>8. CSS Color Picker</h2>
+
+        <p>
+            Use the color picker below to select a color and
+            see its HEX value.
+        </p>
+
+        <div class="type-card">
+            <label for="colorPicker" style="font-weight:700;display:block;margin-bottom:12px;">
+                Select Your Color
+            </label>
+
+            <input
+                type="color"
+                id="colorPicker"
+                value="#2563eb"
+                style="width:100%;height:65px;border:0;background:white;cursor:pointer;"
+            >
+
+            <p>
+                Selected HEX:
+                <strong id="hexValue">#2563EB</strong>
+            </p>
+
+            <div id="colorPreview"
+                style="height:100px;background:#2563eb;border-radius:8px;margin-top:15px;">
+            </div>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>CSS Color Formats Comparison</h2>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                <thead>
+                    <tr style="background:#eff6ff;color:#1e40af;">
+                        <th style="padding:12px;text-align:left;">Format</th>
+                        <th style="padding:12px;text-align:left;">Example</th>
+                        <th style="padding:12px;text-align:left;">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:12px;border-bottom:1px solid #e2e8f0;">Name</td>
+                        <td>red</td>
+                        <td>Named color</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px;border-bottom:1px solid #e2e8f0;">HEX</td>
+                        <td>#FF0000</td>
+                        <td>Hexadecimal value</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px;border-bottom:1px solid #e2e8f0;">RGB</td>
+                        <td>rgb(255,0,0)</td>
+                        <td>Red, Green, Blue</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px;border-bottom:1px solid #e2e8f0;">RGBA</td>
+                        <td>rgba(255,0,0,.5)</td>
+                        <td>RGB with alpha</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px;border-bottom:1px solid #e2e8f0;">HSL</td>
+                        <td>hsl(0,100%,50%)</td>
+                        <td>Hue, Saturation, Lightness</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:12px;">HSLA</td>
+                        <td>hsla(0,100%,50%,.5)</td>
+                        <td>HSL with alpha</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>Try It Yourself – Live CSS Editor</h2>
+
+        <p>
+            Change the color values and click Run Code to see
+            how different color formats work.
+        </p>
+
+        <div class="editor-container">
+
+            <div class="editor-header">
+                <span>HTML + CSS Editor</span>
+                <button id="runBtn">▶ Run Code</button>
+            </div>
+
+            <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+    background-color: #eff6ff;
+}
+
+h1 {
+    color: #2563eb;
+}
+
+.hex-box {
+    background-color: #ff0000;
+    color: white;
+    padding: 15px;
+    margin: 10px;
+}
+
+.rgb-box {
+    background-color: rgb(0, 150, 100);
+    color: white;
+    padding: 15px;
+    margin: 10px;
+}
+
+.rgba-box {
+    background-color: rgba(255, 0, 0, 0.5);
+    padding: 15px;
+    margin: 10px;
+}
+
+.hsl-box {
+    background-color: hsl(240, 100%, 50%);
+    color: white;
+    padding: 15px;
+    margin: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>CSS Color Examples</h1>
+
+<div class="hex-box">HEX Color</div>
+<div class="rgb-box">RGB Color</div>
+<div class="rgba-box">RGBA Color</div>
+<div class="hsl-box">HSL Color</div>
+
+</body>
+</html></textarea>
+
+            <div class="output-heading">LIVE OUTPUT</div>
+
+            <iframe id="outputFrame" title="CSS Colors Output"></iframe>
+
+        </div>
+    </section>
+
+    <section class="lesson-section">
+        <h2>What Did You Learn?</h2>
+
+        <ul class="learning-list">
+            <li>CSS named colors.</li>
+            <li>HEX color values.</li>
+            <li>RGB and RGBA colors.</li>
+            <li>HSL and HSLA colors.</li>
+            <li>Applying colors to text and backgrounds.</li>
+            <li>Using a color picker.</li>
+            <li>Practising colors in a live editor.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <div>
+            <span>LESSON 05</span>
+            <h3>Great work! Keep learning CSS.</h3>
+        </div>
+
+        <a href="selectors.html" class="next-btn">← Previous Lesson</a>
+        <a href="backgrounds.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+    <footer class="footer">
+        © 2026 Incisive Programming. Learn today. Build tomorrow.
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const picker = document.getElementById("colorPicker");
+    const hexValue = document.getElementById("hexValue");
+    const preview = document.getElementById("colorPreview");
+
+    if (picker && hexValue && preview) {
+        picker.addEventListener("input", function () {
+            hexValue.textContent = picker.value.toUpperCase();
+            preview.style.backgroundColor = picker.value;
+        });
+    }
+});
+</script>
+
+</body>
+</html>

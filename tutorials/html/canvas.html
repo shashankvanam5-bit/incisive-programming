@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML Canvas | Incisive Programming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .canvas-box {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .canvas-box canvas {
+            display: block;
+            max-width: 100%;
+        }
+
+        .canvas-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .drawing-area {
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .demo-card {
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">
+        Incisive Programming
+    </a>
+    <span>HTML Tutorial</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html" class="active">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / HTML / Canvas
+        </div>
+
+        <h1>HTML Canvas</h1>
+
+        <p>
+            HTML Canvas is used to draw graphics, shapes,
+            text and animations on webpages using JavaScript.
+        </p>
+
+        <section>
+            <h2>1. What is HTML Canvas?</h2>
+
+            <p>
+                The canvas element creates a rectangular drawing area.
+                JavaScript is used to draw inside this area.
+            </p>
+
+            <pre><code>&lt;canvas id="myCanvas"
+        width="400"
+        height="200"&gt;
+&lt;/canvas&gt;</code></pre>
+
+            <ul>
+                <li>Canvas is an HTML element.</li>
+                <li>JavaScript performs the drawing.</li>
+                <li>Width defines the drawing area width.</li>
+                <li>Height defines the drawing area height.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Canvas Coordinates</h2>
+
+            <p>
+                Canvas coordinates start at the top-left corner.
+                X increases towards the right and Y increases downwards.
+            </p>
+
+            <pre><code>const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");</code></pre>
+
+            <p>
+                The getContext("2d") method provides the 2D
+                drawing context.
+            </p>
+        </section>
+
+        <section>
+            <h2>3. Draw a Rectangle</h2>
+
+            <p>Use fillRect() to draw a filled rectangle.</p>
+
+            <pre><code>ctx.fillStyle = "blue";
+ctx.fillRect(30, 30, 150, 80);</code></pre>
+
+            <div class="canvas-box">
+                <canvas id="rectangleCanvas" width="400" height="150">
+                    Canvas not supported.
+                </canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Draw a Circle</h2>
+
+            <p>Use arc() to draw a circle.</p>
+
+            <pre><code>ctx.beginPath();
+ctx.arc(100, 75, 50, 0, 2 * Math.PI);
+ctx.fillStyle = "green";
+ctx.fill();</code></pre>
+
+            <div class="canvas-box">
+                <canvas id="circleCanvas" width="400" height="150">
+                    Canvas not supported.
+                </canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Draw a Line</h2>
+
+            <p>Use moveTo() and lineTo() to draw a line.</p>
+
+            <pre><code>ctx.beginPath();
+ctx.moveTo(30, 30);
+ctx.lineTo(300, 120);
+ctx.strokeStyle = "red";
+ctx.lineWidth = 4;
+ctx.stroke();</code></pre>
+
+            <div class="canvas-box">
+                <canvas id="lineCanvas" width="400" height="150">
+                    Canvas not supported.
+                </canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Draw Text</h2>
+
+            <p>Use fillText() to display text on canvas.</p>
+
+            <pre><code>ctx.font = "30px Arial";
+ctx.fillStyle = "blue";
+ctx.fillText("Hello Canvas!", 30, 70);</code></pre>
+
+            <div class="canvas-box">
+                <canvas id="textCanvas" width="400" height="150">
+                    Canvas not supported.
+                </canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Canvas Methods</h2>
+
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>fillRect()</td>
+                    <td>Draws a filled rectangle.</td>
+                </tr>
+                <tr>
+                    <td>strokeRect()</td>
+                    <td>Draws a rectangle outline.</td>
+                </tr>
+                <tr>
+                    <td>clearRect()</td>
+                    <td>Clears a rectangular area.</td>
+                </tr>
+                <tr>
+                    <td>arc()</td>
+                    <td>Draws circles and arcs.</td>
+                </tr>
+                <tr>
+                    <td>moveTo()</td>
+                    <td>Moves the drawing position.</td>
+                </tr>
+                <tr>
+                    <td>lineTo()</td>
+                    <td>Creates a line path.</td>
+                </tr>
+                <tr>
+                    <td>fillText()</td>
+                    <td>Draws text.</td>
+                </tr>
+                <tr>
+                    <td>stroke()</td>
+                    <td>Draws a path outline.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>8. Interactive Drawing Board</h2>
+
+            <p>
+                Mouse or touch use chesi canvas meeda drawing cheyyachu.
+            </p>
+
+            <div class="canvas-controls">
+                <label for="drawColor">Drawing Color:</label>
+                <input type="color" id="drawColor" value="#2563eb">
+
+                <button type="button" id="clearCanvas">
+                    Clear Canvas
+                </button>
+            </div>
+
+            <div class="canvas-box">
+                <canvas
+                    id="drawingCanvas"
+                    class="drawing-area"
+                    width="650"
+                    height="300">
+                    Canvas not supported.
+                </canvas>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Live Code Editor</h2>
+
+            <p>
+                Change the code below and click Run Example
+                to see the result.
+            </p>
+
+            <textarea
+                id="codeEditor"
+                class="editor"
+                rows="16"><h2>My First Canvas</h2>
+
+<canvas id="myCanvas"
+        width="400"
+        height="200"
+        style="border:1px solid black;">
+</canvas>
+
+<style>
+    body {
+        font-family: Arial;
+    }
+</style>
+
+<p>Canvas drawing example</p></textarea>
+
+            <button type="button" id="runBtn">
+                Run Example
+            </button>
+
+            <h3>Live Output</h3>
+
+            <iframe
+                id="outputFrame"
+                class="output-frame"
+                title="Canvas live output">
+            </iframe>
+        </section>
+
+        <section>
+            <h2>10. Important Points</h2>
+
+            <ul>
+                <li>Canvas is created using the canvas element.</li>
+                <li>JavaScript is required for drawing.</li>
+                <li>getContext("2d") provides the drawing context.</li>
+                <li>Canvas uses X and Y coordinates.</li>
+                <li>Canvas drawings are pixel-based.</li>
+                <li>Canvas is useful for games, charts and drawing applications.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="input-attributes.html" class="lesson-nav">
+                Previous Lesson
+            </a>
+
+            <a href="svg.html" class="lesson-nav">
+                Next Lesson
+            </a>
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    // Rectangle
+    const rectangleCanvas = document.getElementById("rectangleCanvas");
+    const rectangleCtx = rectangleCanvas.getContext("2d");
+
+    rectangleCtx.fillStyle = "#2563eb";
+    rectangleCtx.fillRect(30, 30, 150, 80);
+
+
+    // Circle
+    const circleCanvas = document.getElementById("circleCanvas");
+    const circleCtx = circleCanvas.getContext("2d");
+
+    circleCtx.beginPath();
+    circleCtx.arc(100, 75, 50, 0, 2 * Math.PI);
+    circleCtx.fillStyle = "#16a34a";
+    circleCtx.fill();
+
+
+    // Line
+    const lineCanvas = document.getElementById("lineCanvas");
+    const lineCtx = lineCanvas.getContext("2d");
+
+    lineCtx.beginPath();
+    lineCtx.moveTo(30, 30);
+    lineCtx.lineTo(300, 120);
+    lineCtx.strokeStyle = "#dc2626";
+    lineCtx.lineWidth = 4;
+    lineCtx.stroke();
+
+
+    // Text
+    const textCanvas = document.getElementById("textCanvas");
+    const textCtx = textCanvas.getContext("2d");
+
+    textCtx.font = "30px Arial";
+    textCtx.fillStyle = "#2563eb";
+    textCtx.fillText("Hello Canvas!", 30, 70);
+
+
+    // Interactive Drawing Board
+    const drawingCanvas = document.getElementById("drawingCanvas");
+    const drawingCtx = drawingCanvas.getContext("2d");
+
+    const drawColor = document.getElementById("drawColor");
+
+    let isDrawing = false;
+
+    function getCanvasPosition(event) {
+        const rect = drawingCanvas.getBoundingClientRect();
+
+        return {
+            x: (event.clientX - rect.left) *
+                drawingCanvas.width / rect.width,
+
+            y: (event.clientY - rect.top) *
+                drawingCanvas.height / rect.height
+        };
+    }
+
+    drawingCanvas.addEventListener("pointerdown", function(event) {
+        isDrawing = true;
+
+        drawingCanvas.setPointerCapture(event.pointerId);
+
+        const position = getCanvasPosition(event);
+
+        drawingCtx.beginPath();
+        drawingCtx.moveTo(position.x, position.y);
+    });
+
+    drawingCanvas.addEventListener("pointermove", function(event) {
+        if (!isDrawing) {
+            return;
+        }
+
+        const position = getCanvasPosition(event);
+
+        drawingCtx.lineWidth = 4;
+        drawingCtx.lineCap = "round";
+        drawingCtx.strokeStyle = drawColor.value;
+
+        drawingCtx.lineTo(position.x, position.y);
+        drawingCtx.stroke();
+    });
+
+    function stopDrawing() {
+        isDrawing = false;
+        drawingCtx.beginPath();
+    }
+
+    drawingCanvas.addEventListener("pointerup", stopDrawing);
+    drawingCanvas.addEventListener("pointercancel", stopDrawing);
+
+    document.getElementById("clearCanvas").addEventListener("click", function() {
+        drawingCtx.clearRect(
+            0,
+            0,
+            drawingCanvas.width,
+            drawingCanvas.height
+        );
+    });
+
+
+    // Live Code Editor
+    const codeEditor = document.getElementById("codeEditor");
+    const outputFrame = document.getElementById("outputFrame");
+    const runButton = document.getElementById("runBtn");
+
+    function runCode() {
+        outputFrame.srcdoc = codeEditor.value;
+    }
+
+    runButton.addEventListener("click", runCode);
+
+    runCode();
+</script>
+
+</body>
+</html>

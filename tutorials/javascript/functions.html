@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Functions - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html" class="active">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Functions
+        </div>
+
+        <h1>JavaScript Functions</h1>
+
+        <p>
+            A JavaScript function is a reusable block of code designed
+            to perform a particular task. You can define a function once
+            and call it whenever you need it.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What is a JavaScript function?</li>
+                <li>Function declaration and calling</li>
+                <li>Function parameters and arguments</li>
+                <li>Return statement</li>
+                <li>Function expressions</li>
+                <li>Arrow functions</li>
+                <li>Local and global scope</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What is a Function?</h2>
+
+            <p>
+                A function is a reusable block of code that executes
+                when it is called.
+            </p>
+
+            <p>Real-world example:</p>
+
+            <ul class="learning-list">
+                <li>A calculator performs calculations.</li>
+                <li>A login function checks user credentials.</li>
+                <li>A payment function processes a payment.</li>
+                <li>A greeting function displays a welcome message.</li>
+            </ul>
+
+            <pre><code>function greet() {
+    console.log("Hello, welcome to JavaScript!");
+}
+
+greet();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Hello, welcome to JavaScript!</div>
+        </section>
+
+        <section>
+            <h2>2. Function Syntax</h2>
+
+            <pre><code>function functionName() {
+    // Code to execute
+}
+
+functionName();</code></pre>
+
+            <p>Function structure:</p>
+
+            <ol class="learning-list">
+                <li><strong>function:</strong> Keyword used to declare a function.</li>
+                <li><strong>functionName:</strong> Name of the function.</li>
+                <li><strong>Parentheses:</strong> Hold parameters if needed.</li>
+                <li><strong>Curly braces:</strong> Contain the function body.</li>
+                <li><strong>Function call:</strong> Executes the function.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>3. Function Declaration</h2>
+
+            <p>
+                A function declaration defines a named function using
+                the function keyword.
+            </p>
+
+            <pre><code>function sayHello() {
+    console.log("Hello!");
+}
+
+sayHello();
+sayHello();
+sayHello();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Hello!<br>
+                Hello!<br>
+                Hello!
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Function with Parameters</h2>
+
+            <p>
+                Parameters are variables listed in the function definition.
+                They receive values when the function is called.
+            </p>
+
+            <pre><code>function greet(name) {
+    console.log("Hello " + name);
+}
+
+greet("Ravi");
+greet("Priya");</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Hello Ravi<br>
+                Hello Priya
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Function with Multiple Parameters</h2>
+
+            <pre><code>function add(a, b) {
+    console.log(a + b);
+}
+
+add(10, 20);
+add(50, 30);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                30<br>
+                80
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Return Statement</h2>
+
+            <p>
+                The return statement sends a value back from a function.
+                The returned value can be stored in a variable or used
+                in another calculation.
+            </p>
+
+            <pre><code>function multiply(a, b) {
+    return a * b;
+}
+
+let result = multiply(5, 4);
+
+console.log(result);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">20</div>
+
+            <div class="js-note">
+                <strong>Remember:</strong>
+                When JavaScript executes return, the function ends
+                immediately and sends the specified value back.
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Function Expression</h2>
+
+            <p>
+                A function expression stores a function inside a variable.
+            </p>
+
+            <pre><code>const greet = function() {
+    console.log("Hello from function expression");
+};
+
+greet();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Hello from function expression</div>
+        </section>
+
+        <section>
+            <h2>8. Arrow Functions</h2>
+
+            <p>
+                Arrow functions provide a shorter way to write function
+                expressions using the arrow symbol (=&gt;).
+            </p>
+
+            <pre><code>const greet = () => {
+    console.log("Hello from arrow function");
+};
+
+greet();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Hello from arrow function</div>
+
+            <h3>Arrow Function with Parameters</h3>
+
+            <pre><code>const add = (a, b) => {
+    return a + b;
+};
+
+console.log(add(10, 20));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">30</div>
+
+            <h3>Short Arrow Function</h3>
+
+            <pre><code>const square = number => number * number;
+
+console.log(square(5));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">25</div>
+        </section>
+
+        <section>
+            <h2>9. Default Parameters</h2>
+
+            <p>
+                Default parameters provide a fallback value when an
+                argument is missing or undefined.
+            </p>
+
+            <pre><code>function greet(name = "Guest") {
+    console.log("Welcome " + name);
+}
+
+greet("Ravi");
+greet();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Welcome Ravi<br>
+                Welcome Guest
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Local and Global Scope</h2>
+
+            <h3>Global Variable</h3>
+
+            <p>
+                A global variable can be accessed from different parts
+                of the code within its scope.
+            </p>
+
+            <pre><code>let website = "Incisive Programming";
+
+function showWebsite() {
+    console.log(website);
+}
+
+showWebsite();
+console.log(website);</code></pre>
+
+            <h3>Local Variable</h3>
+
+            <p>
+                A variable declared inside a function is generally
+                accessible only inside that function.
+            </p>
+
+            <pre><code>function showMessage() {
+    let message = "Learning JavaScript";
+    console.log(message);
+}
+
+showMessage();
+
+// message cannot be accessed here</code></pre>
+        </section>
+
+        <section>
+            <h2>11. Callback Function Introduction</h2>
+
+            <p>
+                A callback is a function passed as an argument to another
+                function. The receiving function can call it when needed.
+            </p>
+
+            <pre><code>function processUser(name, callback) {
+    console.log("User: " + name);
+    callback();
+}
+
+function showMessage() {
+    console.log("Welcome to our website!");
+}
+
+processUser("Ravi", showMessage);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                User: Ravi<br>
+                Welcome to our website!
+            </div>
+        </section>
+
+        <section>
+            <h2>12. Live JavaScript Editor</h2>
+
+            <p>
+                Try changing the values and click Run Code to test
+                your own function.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+let total = calculateTotal(500, 3);
+
+console.log("Total Amount:", total);</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Create a function that prints your name.</li>
+                <li>Create a function that adds two numbers.</li>
+                <li>Create a function that calculates the square of a number.</li>
+                <li>Create a function that checks whether a number is even or odd.</li>
+                <li>Create a function that converts Celsius into Fahrenheit.</li>
+                <li>Create an arrow function that multiplies two numbers.</li>
+                <li>Create a function that returns the largest of two numbers.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>14. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Functions are reusable blocks of code.</li>
+                <li>Function declarations use the function keyword.</li>
+                <li>Parameters receive values from function calls.</li>
+                <li>Return sends a value back from a function.</li>
+                <li>Function expressions store functions in variables.</li>
+                <li>Arrow functions provide shorter syntax.</li>
+                <li>Callbacks are functions passed to other functions.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="while-loop.html" class="prev-btn">← Previous Lesson</a>
+            <a href="parameters.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

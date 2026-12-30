@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Exercises | Incisive Programming</title>
+<meta name="description" content="Practice programming with interactive coding exercises for HTML, CSS, JavaScript, Python and SQL.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+:root {
+    --bg:#080d1b;
+    --surface:#101a2d;
+    --surface2:#142139;
+    --text:#f5f7ff;
+    --muted:#9ba9c2;
+    --blue:#4385ff;
+    --purple:#9b6cff;
+    --border:rgba(255,255,255,.09);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit}
+button,input {font:inherit}
+
+/* Common Header */
+
+.site-header {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    width:100%;
+    background:rgba(8,13,27,.96);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.site-navbar {
+    width:min(1500px,92%);
+    min-height:82px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.site-logo {
+    display:inline-flex;
+    align-items:center;
+    flex-shrink:0;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1.2px;
+    color:#fff;
+}
+
+.site-logo-dot {color:#38bdf8}
+
+.site-nav {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+}
+
+.site-nav a {
+    color:#aebbd0;
+    font-size:13px;
+    font-weight:600;
+    transition:color .25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color:#fff;
+}
+
+.site-nav-cta {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:12px 19px;
+    border-radius:10px;
+    background:linear-gradient(110deg,#347cff,#8558f6);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:transform .25s,box-shadow .25s;
+}
+
+.site-nav-cta:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px #347cff45;
+}
+
+.site-menu-btn {
+    display:none;
+    width:42px;
+    height:42px;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:10px;
+    background:#101a2d;
+    color:#fff;
+    cursor:pointer;
+    font-size:23px;
+}
+
+/* Hero */
+
+.hero {
+    background:linear-gradient(120deg,#101d38,#2457c9,#6447ce);
+    color:white;
+    text-align:center;
+    padding:90px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:before {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#6f8fff;
+    opacity:.16;
+    filter:blur(90px);
+    border-radius:50%;
+    top:-200px;
+    left:10%;
+    animation:float 7s infinite alternate;
+}
+
+.hero h1 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(32px,5vw,55px);
+    margin-bottom:15px;
+    position:relative;
+    line-height:1.2;
+}
+
+.hero p {
+    max-width:680px;
+    margin:auto;
+    color:#dbe6ff;
+    position:relative;
+    font-size:15px;
+}
+
+@keyframes float {
+    to {transform:translate(80px,60px)}
+}
+
+.container {
+    max-width:1200px;
+    width:90%;
+    margin:55px auto;
+}
+
+/* Stats */
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:-25px;
+    position:relative;
+}
+
+.stat-card {
+    background:var(--surface);
+    padding:22px;
+    border-radius:13px;
+    box-shadow:0 8px 30px rgba(0,0,0,.15);
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+.stat-card strong {
+    font-size:27px;
+    color:var(--blue);
+    display:block;
+}
+
+.stat-card span {
+    font-size:13px;
+    color:var(--muted);
+}
+
+/* Section Heading */
+
+.section-heading {margin-bottom:25px}
+
+.section-heading h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:27px;
+    margin-bottom:5px;
+}
+
+.section-heading p {color:var(--muted)}
+
+/* Search and Filters */
+
+.toolbar {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.search {
+    flex:1;
+    min-width:220px;
+    padding:13px 16px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--surface);
+    color:var(--text);
+    outline:none;
+}
+
+.search::placeholder {color:var(--muted)}
+
+.search:focus {border-color:var(--blue)}
+
+.filters {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.filter {
+    padding:10px 15px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--muted);
+    border-radius:8px;
+    cursor:pointer;
+    font-size:13px;
+    transition:.25s;
+}
+
+.filter.active,
+.filter:hover {
+    background:var(--blue);
+    color:white;
+    border-color:var(--blue);
+}
+
+/* Exercise Cards */
+
+.exercise-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.exercise-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:23px;
+    transition:.3s;
+    animation:appear .5s ease both;
+}
+
+.exercise-card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+    border-color:#4385ff;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(15px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.card-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.category {
+    background:#4385ff1c;
+    color:#80aaff;
+    padding:6px 10px;
+    border-radius:6px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.level {
+    font-size:11px;
+    font-weight:700;
+}
+
+.beginner {color:#35d69a}
+.intermediate {color:#f6b84b}
+.advanced {color:#ff737d}
+
+.exercise-card h3 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:18px;
+    margin-bottom:9px;
+}
+
+.exercise-card p {
+    font-size:13px;
+    color:var(--muted);
+    min-height:62px;
+}
+
+.card-bottom {
+    border-top:1px solid var(--border);
+    margin-top:17px;
+    padding-top:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.duration {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.start-btn {
+    background:var(--blue);
+    color:white;
+    padding:9px 14px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:700;
+    border:0;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.start-btn:hover {background:#234ec9}
+
+.empty {
+    display:none;
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+}
+
+/* CTA */
+
+.cta {
+    background:linear-gradient(110deg,#193c89,#6748c8);
+    padding:48px 20px;
+    text-align:center;
+    color:white;
+    border-radius:18px;
+}
+
+.cta h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.cta p {
+    color:#dce4ff;
+    margin-bottom:20px;
+}
+
+.cta a {
+    display:inline-block;
+    background:white;
+    color:#3155bb;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* Footer */
+
+.site-footer {
+    background:#0b1426;
+    color:#aab7cc;
+    padding:35px 5%;
+    font-size:13px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-inner {
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links {
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-links a {color:#aab7cc}
+.footer-links a:hover {color:white}
+
+/* Responsive */
+
+@media(max-width:900px) {
+
+    .site-menu-btn {display:flex}
+
+    .site-nav {
+        display:none;
+        position:absolute;
+        top:82px;
+        left:0;
+        width:100%;
+        padding:22px 5%;
+        background:#080d1b;
+        border-bottom:1px solid rgba(255,255,255,.1);
+        flex-direction:column;
+        align-items:flex-start;
+        gap:0;
+    }
+
+    .site-nav.open {display:flex}
+
+    .site-nav a {
+        width:100%;
+        padding:13px 0;
+        font-size:14px;
+    }
+
+    .site-nav-cta {display:none}
+
+    .exercise-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px) {
+
+    .site-navbar {min-height:72px}
+
+    .site-logo {font-size:23px}
+
+    .site-nav {top:72px}
+
+    .hero {padding:65px 18px}
+
+    .hero h1 {font-size:34px}
+
+    .hero p {font-size:14px}
+
+    .container {margin:40px auto}
+
+    .exercise-grid {grid-template-columns:1fr}
+
+    .stats {gap:8px}
+
+    .stat-card {padding:14px 7px}
+
+    .stat-card strong {font-size:21px}
+
+    .stat-card span {font-size:11px}
+
+    .footer-inner {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Common Website Header -->
+
+<header class="site-header">
+    <div class="site-navbar">
+
+        <a href="../index.html" class="site-logo">
+            INCISIVE<span class="site-logo-dot">.</span>
+        </a>
+
+        <nav class="site-nav" id="siteNav">
+            <a href="../index.html">Home</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="exercises.html" class="active">Exercises</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="references.html">References</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:14px">
+
+            <a href="#exerciseGrid" class="site-nav-cta">
+                Start Learning <span>→</span>
+            </a>
+
+            <button
+                class="site-menu-btn"
+                id="siteMenuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                type="button">
+                ☰
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+
+    <h1>Practice. Improve. Become a Developer.</h1>
+
+    <p>
+        Strengthen your programming skills with practical exercises.
+        Start with the basics and challenge yourself with advanced problems.
+    </p>
+
+</section>
+
+<main class="container">
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <strong>25+</strong>
+            <span>Practice Challenges</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>5</strong>
+            <span>Technology Categories</span>
+        </div>
+
+        <div class="stat-card">
+            <strong>3</strong>
+            <span>Difficulty Levels</span>
+        </div>
+
+    </div>
+
+    <section style="margin-top:65px">
+
+        <div class="section-heading">
+            <h2>Explore Coding Exercises</h2>
+            <p>Choose a topic, select your difficulty and start practicing.</p>
+        </div>
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                class="search"
+                placeholder="Search exercises...">
+
+            <div class="filters">
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="HTML">HTML</button>
+                <button class="filter" data-filter="CSS">CSS</button>
+                <button class="filter" data-filter="JavaScript">JavaScript</button>
+                <button class="filter" data-filter="Python">Python</button>
+                <button class="filter" data-filter="SQL">SQL</button>
+            </div>
+
+        </div>
+
+        <div class="exercise-grid" id="exerciseGrid">
+
+            <article class="exercise-card" data-category="HTML">
+                <div class="card-top">
+                    <span class="category">HTML</span>
+                    <span class="level beginner">Beginner</span>
+                </div>
+                <h3>Create Your First Webpage</h3>
+                <p>Build a simple webpage using HTML document structure and basic elements.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 15 minutes</span>
+                    <button class="start-btn" data-title="Create Your First Webpage">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="HTML">
+                <div class="card-top">
+                    <span class="category">HTML</span>
+                    <span class="level beginner">Beginner</span>
+                </div>
+                <h3>Build a Registration Form</h3>
+                <p>Create a registration form with text fields, email, password and submit button.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 20 minutes</span>
+                    <button class="start-btn" data-title="Build a Registration Form">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="HTML">
+                <div class="card-top">
+                    <span class="category">HTML</span>
+                    <span class="level intermediate">Intermediate</span>
+                </div>
+                <h3>Create a Data Table</h3>
+                <p>Build a structured table with headings, rows, columns and merged cells.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 25 minutes</span>
+                    <button class="start-btn" data-title="Create a Data Table">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="CSS">
+                <div class="card-top">
+                    <span class="category">CSS</span>
+                    <span class="level beginner">Beginner</span>
+                </div>
+                <h3>Style a Profile Card</h3>
+                <p>Use colors, borders, spacing, typography and shadows to style a profile card.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 20 minutes</span>
+                    <button class="start-btn" data-title="Style a Profile Card">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="CSS">
+                <div class="card-top">
+                    <span class="category">CSS</span>
+                    <span class="level intermediate">Intermediate</span>
+                </div>
+                <h3>Create a Flexbox Layout</h3>
+                <p>Arrange multiple content cards using CSS Flexbox properties.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 30 minutes</span>
+                    <button class="start-btn" data-title="Create a Flexbox Layout">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="CSS">
+                <div class="card-top">
+                    <span class="category">CSS</span>
+                    <span class="level advanced">Advanced</span>
+                </div>
+                <h3>Build a Responsive Dashboard</h3>
+                <p>Create a responsive dashboard using CSS Grid and media queries.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 45 minutes</span>
+                    <button class="start-btn" data-title="Build a Responsive Dashboard">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="JavaScript">
+                <div class="card-top">
+                    <span class="category">JavaScript</span>
+                    <span class="level beginner">Beginner</span>
+                </div>
+                <h3>Even or Odd Checker</h3>
+                <p>Write a program that checks whether a given number is even or odd.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 15 minutes</span>
+                    <button class="start-btn" data-title="Even or Odd Checker">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="JavaScript">
+                <div class="card-top">
+                    <span class="category">JavaScript</span>
+                    <span class="level intermediate">Intermediate</span>
+                </div>
+                <h3>Build a Calculator</h3>
+                <p>Create a calculator that performs addition, subtraction, multiplication and division.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 35 minutes</span>
+                    <button class="start-btn" data-title="Build a Calculator">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="JavaScript">
+                <div class="card-top">
+                    <span class="category">JavaScript</span>
+                    <span class="level advanced">Advanced</span>
+                </div>
+                <h3>Build a To-Do App</h3>
+                <p>Create a task manager with add, delete and completion features.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 45 minutes</span>
+                    <button class="start-btn" data-title="Build a To-Do App">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="Python">
+                <div class="card-top">
+                    <span class="category">Python</span>
+                    <span class="level beginner">Beginner</span>
+                </div>
+                <h3>Number Guessing Game</h3>
+                <p>Build a simple number guessing game using conditions and loops.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 20 minutes</span>
+                    <button class="start-btn" data-title="Number Guessing Game">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="Python">
+                <div class="card-top">
+                    <span class="category">Python</span>
+                    <span class="level intermediate">Intermediate</span>
+                </div>
+                <h3>Student Grade Calculator</h3>
+                <p>Calculate grades based on marks using functions and conditional statements.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 25 minutes</span>
+                    <button class="start-btn" data-title="Student Grade Calculator">Start Exercise →</button>
+                </div>
+            </article>
+
+            <article class="exercise-card" data-category="SQL">
+                <div class="card-top">
+                    <span class="category">SQL</span>
+                    <span class="level beginner">Beginner</span>
+                </div>
+                <h3>Basic SELECT Queries</h3>
+                <p>Retrieve records from a database using SELECT, WHERE and ORDER BY.</p>
+                <div class="card-bottom">
+                    <span class="duration">⏱ 20 minutes</span>
+                    <button class="start-btn" data-title="Basic SELECT Queries">Start Exercise →</button>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="empty" id="emptyMessage">
+            <h3>No exercises found</h3>
+            <p>Try another search or category.</p>
+        </div>
+
+    </section>
+
+    <section style="margin-top:75px">
+
+        <div class="cta">
+            <h2>Want to Learn Before Practicing?</h2>
+            <p>Explore our tutorials and build a strong programming foundation.</p>
+            <a href="tutorials.html">Explore Tutorials →</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <p>
+            © <span id="currentYear"></span>
+            Incisive Programming. All Rights Reserved.
+        </p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="references.html">References</a>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* Initialize Icons */
+
+lucide.createIcons();
+
+/* Mobile Navigation */
+
+const siteMenuBtn = document.getElementById("siteMenuBtn");
+const siteNav = document.getElementById("siteNav");
+
+siteMenuBtn.addEventListener("click", () => {
+
+    const isOpen = siteNav.classList.toggle("open");
+
+    siteMenuBtn.innerHTML = isOpen ? "×" : "☰";
+
+    siteMenuBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+siteNav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        siteNav.classList.remove("open");
+
+        siteMenuBtn.innerHTML = "☰";
+
+        siteMenuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+/* Search and Filters */
+
+const searchInput = document.getElementById("searchInput");
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".exercise-card");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let selectedCategory = "all";
+
+function filterExercises() {
+
+    const searchTerm = searchInput.value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const category = card.dataset.category;
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category === selectedCategory;
+
+        const matchesSearch =
+            card.textContent.toLowerCase().includes(searchTerm);
+
+        const show = matchesCategory && matchesSearch;
+
+        card.style.display = show ? "" : "none";
+
+        if (show) visibleCount++;
+
+    });
+
+    emptyMessage.style.display =
+        visibleCount ? "none" : "block";
+
+}
+
+/* Filter Buttons */
+
+filters.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filters.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.filter;
+
+        filterExercises();
+
+    });
+
+});
+
+/* Search */
+
+searchInput.addEventListener("input", filterExercises);
+
+/* Exercise Selection */
+
+document.querySelectorAll(".start-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const title = button.dataset.title;
+
+        alert(
+            title +
+            "\n\nExercise instructions and interactive code editor will be added in the next development step."
+        );
+
+    });
+
+});
+
+/* Current Year */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

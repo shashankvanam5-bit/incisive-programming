@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Arrays - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html" class="active">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Python Arrays
+    </div>
+
+    <h1>Python Arrays</h1>
+
+    <p>
+        An array is a collection of items stored under one variable name.
+        Python provides the built-in <code>array</code> module for creating
+        arrays that store elements of a specified type.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> Python lists can store different data types.
+        Arrays from the array module generally store elements of one specified
+        type, making them useful for numeric collections.
+    </div>
+
+    <h2>1. What is an Array?</h2>
+
+    <p>
+        An array stores multiple values in an ordered collection.
+        Each item has an index, starting from zero.
+    </p>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 30, 40])
+
+print(numbers)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>array('i', [10, 20, 30, 40])</code></pre>
+
+    <h2>2. Importing the Array Module</h2>
+
+    <p>
+        First, import the array class from Python's built-in array module.
+    </p>
+
+    <pre class="code-block"><code>from array import array</code></pre>
+
+    <h2>3. Creating an Array</h2>
+
+    <p>
+        Use <code>array(typecode, values)</code> to create an array.
+        The typecode determines the type of elements stored in the array.
+    </p>
+
+    <pre class="code-block"><code>from array import array
+
+marks = array('i', [85, 90, 75, 95])
+
+print(marks)</code></pre>
+
+    <h2>4. Accessing Array Elements</h2>
+
+    <p>
+        Use an index to access an individual element.
+        Array indexing starts at zero.
+    </p>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 30, 40])
+
+print(numbers[0])
+print(numbers[2])</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>10
+30</code></pre>
+
+    <h2>5. Changing Array Elements</h2>
+
+    <p>
+        You can update an element by assigning a new value to its index.
+    </p>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 30])
+
+numbers[1] = 100
+
+print(numbers)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>array('i', [10, 100, 30])</code></pre>
+
+    <h2>6. Adding Elements to an Array</h2>
+
+    <p>Use append() to add one element at the end.</p>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 30])
+
+numbers.append(40)
+
+print(numbers)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>array('i', [10, 20, 30, 40])</code></pre>
+
+    <h2>7. Inserting Elements</h2>
+
+    <p>
+        Use insert(index, value) to add an element at a particular position.
+    </p>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 40])
+
+numbers.insert(2, 30)
+
+print(numbers)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>array('i', [10, 20, 30, 40])</code></pre>
+
+    <h2>8. Removing Array Elements</h2>
+
+    <p>
+        Use remove() to remove the first matching value.
+        Use pop() to remove and return an element by index.
+    </p>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 30, 40])
+
+numbers.remove(20)
+print(numbers)
+
+removed = numbers.pop()
+print("Removed:", removed)
+print(numbers)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>array('i', [10, 30, 40])
+Removed: 40
+array('i', [10, 30])</code></pre>
+
+    <h2>9. Loop Through an Array</h2>
+
+    <p>Use a for loop to access every element.</p>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 30, 40])
+
+for number in numbers:
+    print(number)</code></pre>
+
+    <h2>10. Useful Array Operations</h2>
+
+    <pre class="code-block"><code>from array import array
+
+numbers = array('i', [10, 20, 30, 40])
+
+print("Length:", len(numbers))
+print("Index of 30:", numbers.index(30))
+print("Count of 20:", numbers.count(20))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Length: 4
+Index of 30: 2
+Count of 20: 1</code></pre>
+
+    <h2>11. Common Array Typecodes</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Typecode</th>
+                <th>Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>'b'</td>
+                <td>Signed integer</td>
+            </tr>
+            <tr>
+                <td>'B'</td>
+                <td>Unsigned integer</td>
+            </tr>
+            <tr>
+                <td>'i'</td>
+                <td>Signed integer</td>
+            </tr>
+            <tr>
+                <td>'I'</td>
+                <td>Unsigned integer</td>
+            </tr>
+            <tr>
+                <td>'f'</td>
+                <td>Floating-point number</td>
+            </tr>
+            <tr>
+                <td>'d'</td>
+                <td>Double-precision floating-point number</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        Exact sizes and supported typecodes can depend on the platform.
+        Check <code>array.itemsize</code> to see the size of an element.
+    </p>
+
+    <h2>12. Array vs List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Array</th>
+                <th>List</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Uses the array module.</td>
+                <td>Built into Python.</td>
+            </tr>
+            <tr>
+                <td>Stores elements of a specified type.</td>
+                <td>Can store different data types.</td>
+            </tr>
+            <tr>
+                <td>Useful for typed numeric collections.</td>
+                <td>Useful for general-purpose collections.</td>
+            </tr>
+            <tr>
+                <td>Requires importing array.</td>
+                <td>No import required.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>13. Try It Yourself</h2>
+
+    <p>
+        Create an integer array, add a new number, and calculate
+        the total of all elements.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">from array import array
+
+numbers = array('i', [10, 20, 30, 40])
+
+numbers.append(50)
+
+total = sum(numbers)
+
+print("Array:", numbers)
+print("Total:", total)
+print("Number of elements:", len(numbers))</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>14. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Import array from the built-in array module.</li>
+        <li>Use a typecode when creating an array.</li>
+        <li>Array indexing starts at zero.</li>
+        <li>Use append() and insert() to add elements.</li>
+        <li>Use remove() and pop() to delete elements.</li>
+        <li>Use len() to find the number of elements.</li>
+        <li>Use arrays when you need a collection of values with a specified type.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="lambda.html">← Previous: Lambda Functions</a>
+        <a href="classes.html">Next: Classes and Objects →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

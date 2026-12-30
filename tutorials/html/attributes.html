@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Attributes - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <a href="../../index.html" class="home-link">Home</a>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html" class="active">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">Home / HTML Tutorial / HTML Attributes</div>
+
+        <h1>HTML Attributes</h1>
+        <p class="subtitle">Learn how HTML attributes provide additional information about elements.</p>
+
+        <div class="lesson-nav">
+            <span>Lesson 11</span>
+            <span>Beginner Level</span>
+        </div>
+
+        <section>
+            <h2>What are HTML Attributes?</h2>
+            <p>HTML attributes provide additional information about HTML elements.</p>
+            <p>Attributes are written inside the opening tag and usually contain a name and a value.</p>
+
+            <pre><code>&lt;a href="https://www.example.com"&gt;
+    Visit Example
+&lt;/a&gt;</code></pre>
+
+            <p>Here, <code>href</code> is the attribute name and the URL is its value.</p>
+        </section>
+
+        <section>
+            <h2>Common HTML Attributes</h2>
+
+            <div class="example-card">
+                <p><strong>href:</strong> Specifies a link destination.</p>
+                <p><strong>src:</strong> Specifies the source of an image or other embedded resource.</p>
+                <p><strong>alt:</strong> Provides alternative text for an image.</p>
+                <p><strong>width:</strong> Specifies an element's width where supported.</p>
+                <p><strong>height:</strong> Specifies an element's height where supported.</p>
+                <p><strong>id:</strong> Provides a unique identifier for an element.</p>
+                <p><strong>class:</strong> Assigns one or more class names to an element.</p>
+                <p><strong>style:</strong> Adds inline CSS styles.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>1. The href Attribute</h2>
+            <p>The <code>href</code> attribute specifies the destination of a hyperlink.</p>
+
+            <pre><code>&lt;a href="https://www.example.com"&gt;
+    Visit Example
+&lt;/a&gt;</code></pre>
+
+            <div class="output-box">
+                <a href="https://www.example.com" target="_blank" rel="noopener noreferrer">Visit Example</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. The src Attribute</h2>
+            <p>The <code>src</code> attribute specifies the path or URL of an embedded resource.</p>
+
+            <pre><code>&lt;img src="photo.jpg" alt="Sample photo"&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>3. The alt Attribute</h2>
+            <p>The <code>alt</code> attribute provides alternative text for images.</p>
+
+            <pre><code>&lt;img src="flower.jpg"
+     alt="A beautiful red flower"&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>4. Width and Height Attributes</h2>
+            <p>These attributes specify the dimensions of an image.</p>
+
+            <pre><code>&lt;img src="photo.jpg"
+     alt="Sample photo"
+     width="300"
+     height="200"&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>5. The id Attribute</h2>
+            <p>The <code>id</code> attribute gives an element a unique identifier within the document.</p>
+
+            <pre><code>&lt;h2 id="about"&gt;About Us&lt;/h2&gt;</code></pre>
+
+            <p>You can use this ID to link directly to the section:</p>
+
+            <pre><code>&lt;a href="#about"&gt;Go to About Us&lt;/a&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>6. The class Attribute</h2>
+            <p>The <code>class</code> attribute assigns a class name that can be used by CSS and JavaScript.</p>
+
+            <pre><code>&lt;p class="highlight"&gt;
+    Welcome to HTML.
+&lt;/p&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>7. The style Attribute</h2>
+            <p>The <code>style</code> attribute adds inline CSS to an element.</p>
+
+            <pre><code>&lt;p style="color: blue;"&gt;
+    This is a blue paragraph.
+&lt;/p&gt;</code></pre>
+
+            <div class="output-box">
+                <p style="color: blue;">This is a blue paragraph.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Boolean Attributes</h2>
+            <p>Boolean attributes are enabled by their presence on an element. They generally do not need a value.</p>
+
+            <pre><code>&lt;input type="text" disabled&gt;
+&lt;input type="text" required&gt;
+&lt;input type="checkbox" checked&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>Important Points</h2>
+            <ul class="learning-list">
+                <li>Attributes provide extra information about HTML elements.</li>
+                <li>Attributes are written in the opening tag.</li>
+                <li>Most attribute values are written inside quotation marks.</li>
+                <li>Elements can have multiple attributes.</li>
+                <li>Some attributes are global, while others are element-specific.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="elements.html" class="previous-btn">← Previous Lesson</a>
+            <a href="formatting.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML SEO & Best Practices - Incisive Programming</title>
+
+    <meta name="description"
+        content="Learn HTML SEO, accessibility, semantic HTML and professional HTML best practices with Incisive Programming.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .example-box {
+            background: #f8fafc;
+            border: 1px solid #dbe3ed;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .code-example {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre;
+        }
+
+        .editor {
+            width: 100%;
+            min-height: 350px;
+            padding: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        .demo-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .demo-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .output-frame {
+            width: 100%;
+            height: 300px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .check-list li {
+            margin-bottom: 12px;
+        }
+
+        .lesson-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .lesson-footer a {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 700px) {
+            .lesson-footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <a href="../../index.html">Incisive Programming</a>
+    </div>
+
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">HTML Tutorial</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html" class="active">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / HTML Tutorial / HTML Best Practices
+        </div>
+
+        <h1>HTML SEO, Accessibility & Best Practices</h1>
+
+        <p>
+            In this lesson, you will learn how to write professional,
+            accessible, search-engine-friendly HTML code.
+        </p>
+
+        <div class="info-box">
+            <strong>What you will learn:</strong>
+            Semantic HTML, SEO basics, accessibility, heading hierarchy,
+            image alt text, form labels and professional coding practices.
+        </div>
+
+        <!-- SECTION 1 -->
+
+        <section id="semantic">
+            <h2>1. Use Semantic HTML</h2>
+
+            <p>
+                Semantic HTML means using HTML elements that clearly
+                describe the purpose of their content.
+            </p>
+
+            <p>Important semantic elements:</p>
+
+            <ul>
+                <li><strong>header</strong> - Website or section header.</li>
+                <li><strong>nav</strong> - Navigation links.</li>
+                <li><strong>main</strong> - Main page content.</li>
+                <li><strong>section</strong> - A thematic section.</li>
+                <li><strong>article</strong> - Independent content.</li>
+                <li><strong>aside</strong> - Related side content.</li>
+                <li><strong>footer</strong> - Footer information.</li>
+            </ul>
+
+            <h3>Example</h3>
+
+            <pre class="code-example">&lt;header&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+    &lt;a href="index.html"&gt;Home&lt;/a&gt;
+    &lt;a href="about.html"&gt;About&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+    &lt;article&gt;
+        &lt;h2&gt;Welcome&lt;/h2&gt;
+        &lt;p&gt;This is my website.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;Copyright 2026&lt;/p&gt;
+&lt;/footer&gt;</pre>
+        </section>
+
+        <!-- SECTION 2 -->
+
+        <section id="seo">
+            <h2>2. HTML SEO Basics</h2>
+
+            <p>
+                SEO means Search Engine Optimization.
+                It helps search engines understand the content of a webpage.
+            </p>
+
+            <h3>Important SEO elements</h3>
+
+            <ul>
+                <li>Meaningful page title.</li>
+                <li>Unique meta description.</li>
+                <li>Proper heading structure.</li>
+                <li>Descriptive URLs.</li>
+                <li>Meaningful image alt text.</li>
+                <li>Useful internal links.</li>
+                <li>Mobile-friendly page design.</li>
+            </ul>
+
+            <h3>Title Tag</h3>
+
+            <pre class="code-example">&lt;title&gt;Learn HTML - Incisive Programming&lt;/title&gt;</pre>
+
+            <h3>Meta Description</h3>
+
+            <pre class="code-example">&lt;meta name="description"
+content="Learn HTML with practical examples and tutorials."&gt;</pre>
+
+            <div class="info-box">
+                <strong>Important:</strong>
+                SEO-friendly HTML helps search engines understand your page,
+                but it does not guarantee a higher search ranking.
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+
+        <section id="headings">
+            <h2>3. Use Proper Heading Hierarchy</h2>
+
+            <p>
+                HTML provides six heading levels from h1 to h6.
+                Use headings in a logical order.
+            </p>
+
+            <pre class="code-example">&lt;h1&gt;HTML Tutorial&lt;/h1&gt;
+
+&lt;h2&gt;HTML Basics&lt;/h2&gt;
+
+&lt;h3&gt;HTML Elements&lt;/h3&gt;
+
+&lt;h2&gt;HTML Forms&lt;/h2&gt;</pre>
+
+            <ul>
+                <li>Use a clear main page heading.</li>
+                <li>Use h2 for major sections.</li>
+                <li>Use h3 for subsections.</li>
+                <li>Do not select headings only for their visual size.</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 4 -->
+
+        <section id="accessibility">
+            <h2>4. HTML Accessibility</h2>
+
+            <p>
+                Accessibility means designing websites so that people
+                with different abilities can use them.
+            </p>
+
+            <h3>Important accessibility practices</h3>
+
+            <ul>
+                <li>Provide alternative text for meaningful images.</li>
+                <li>Use labels for form inputs.</li>
+                <li>Make links descriptive.</li>
+                <li>Ensure keyboard navigation works.</li>
+                <li>Use sufficient text and background contrast.</li>
+                <li>Use semantic HTML elements.</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 5 -->
+
+        <section id="alt">
+            <h2>5. Image Alt Attributes</h2>
+
+            <p>
+                The alt attribute provides alternative text for an image.
+                Screen readers can use this text to describe the image.
+            </p>
+
+            <h3>Example</h3>
+
+            <pre class="code-example">&lt;img
+    src="student.jpg"
+    alt="Student learning HTML on a laptop"
+&gt;</pre>
+
+            <p>
+                For decorative images that do not add meaningful information,
+                use an empty alt attribute.
+            </p>
+
+            <pre class="code-example">&lt;img src="decoration.png" alt=""&gt;</pre>
+        </section>
+
+        <!-- SECTION 6 -->
+
+        <section id="forms">
+            <h2>6. Accessible HTML Forms</h2>
+
+            <p>
+                Always connect form labels to their input fields.
+            </p>
+
+            <pre class="code-example">&lt;label for="email"&gt;Email Address&lt;/label&gt;
+
+&lt;input
+    type="email"
+    id="email"
+    name="email"
+    required
+&gt;</pre>
+
+            <div class="example-box">
+
+                <h3>Try This Form</h3>
+
+                <form id="demoForm">
+
+                    <label for="demoName">Your Name:</label>
+
+                    <input
+                        type="text"
+                        id="demoName"
+                        name="name"
+                        required
+                    >
+
+                    <br><br>
+
+                    <label for="demoEmail">Email Address:</label>
+
+                    <input
+                        type="email"
+                        id="demoEmail"
+                        name="email"
+                        required
+                    >
+
+                    <br><br>
+
+                    <button class="demo-btn" type="submit">
+                        Submit
+                    </button>
+
+                </form>
+
+                <p id="formMessage"></p>
+
+            </div>
+        </section>
+
+        <!-- SECTION 7 -->
+
+        <section id="keyboard">
+            <h2>7. Keyboard Accessibility</h2>
+
+            <p>
+                Users should be able to navigate important website
+                controls using a keyboard.
+            </p>
+
+            <p>Important keyboard keys:</p>
+
+            <ul>
+                <li><strong>Tab</strong> - Move to the next focusable element.</li>
+                <li><strong>Shift + Tab</strong> - Move to the previous element.</li>
+                <li><strong>Enter</strong> - Activate links and buttons.</li>
+                <li><strong>Space</strong> - Activate buttons and controls.</li>
+            </ul>
+
+            <p>
+                Do not remove visible keyboard focus styles without
+                providing a clear alternative.
+            </p>
+
+            <pre class="code-example">button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}</pre>
+        </section>
+
+        <!-- SECTION 8 -->
+
+        <section id="best-practices">
+            <h2>8. Professional HTML Best Practices</h2>
+
+            <ul class="check-list">
+                <li>Always declare the HTML5 doctype.</li>
+                <li>Use lowercase HTML element names.</li>
+                <li>Use double quotes for attribute values.</li>
+                <li>Close elements correctly.</li>
+                <li>Use meaningful class and ID names.</li>
+                <li>Keep HTML, CSS and JavaScript organized.</li>
+                <li>Use UTF-8 character encoding.</li>
+                <li>Include the responsive viewport meta tag.</li>
+                <li>Avoid obsolete HTML elements.</li>
+                <li>Validate HTML code.</li>
+                <li>Test pages on mobile and desktop devices.</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 9 -->
+
+        <section id="complete-example">
+            <h2>9. Complete Professional HTML Structure</h2>
+
+            <p>
+                This example combines semantic HTML, SEO metadata
+                and accessible page structure.
+            </p>
+
+            <pre class="code-example">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+
+    &lt;meta name="viewport"
+          content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;title&gt;My Website&lt;/title&gt;
+
+    &lt;meta name="description"
+          content="Welcome to my professional website."&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;My Website&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;nav aria-label="Main navigation"&gt;
+        &lt;a href="index.html"&gt;Home&lt;/a&gt;
+        &lt;a href="about.html"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+
+        &lt;section&gt;
+            &lt;h2&gt;About Us&lt;/h2&gt;
+
+            &lt;p&gt;
+                Welcome to our website.
+            &lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section&gt;
+            &lt;h2&gt;Contact Us&lt;/h2&gt;
+
+            &lt;label for="contactEmail"&gt;Email:&lt;/label&gt;
+
+            &lt;input
+                type="email"
+                id="contactEmail"
+                name="email"
+            &gt;
+        &lt;/section&gt;
+
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;Copyright 2026 My Website&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+        </section>
+
+        <!-- SECTION 10 -->
+
+        <section id="live-editor">
+
+            <h2>10. Live Code Editor - Practice</h2>
+
+            <p>
+                Try editing the HTML code below.
+                Click Run Example to see your output.
+            </p>
+
+            <textarea
+                id="bestEditor"
+                class="editor"
+                spellcheck="false"
+                aria-label="HTML code editor"
+            ><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My First Website</title>
+</head>
+<body>
+
+    <header>
+        <h1>Incisive Programming</h1>
+    </header>
+
+    <main>
+        <h2>Welcome Students!</h2>
+
+        <p>
+            Learn HTML, CSS and JavaScript
+            with practical examples.
+        </p>
+
+        <button onclick="showMessage()">
+            Click Me
+        </button>
+
+        <p id="message"></p>
+    </main>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").textContent =
+                "Great! Your HTML and JavaScript are working!";
+        }
+    </script>
+
+</body>
+</html></textarea>
+
+            <button class="demo-btn" id="runBestExample">
+                Run Example
+            </button>
+
+            <h3>Output Preview</h3>
+
+            <iframe
+                id="bestOutput"
+                class="output-frame"
+                title="HTML best practices code preview"
+                sandbox="allow-scripts">
+            </iframe>
+
+        </section>
+
+        <!-- SECTION 11 -->
+
+        <section id="summary">
+
+            <h2>11. HTML Course Summary</h2>
+
+            <p>
+                Congratulations! You have completed all 30 HTML lessons.
+            </p>
+
+            <ul>
+                <li>HTML Introduction and Basics</li>
+                <li>HTML Elements and Attributes</li>
+                <li>HTML Text Formatting</li>
+                <li>HTML Links and Images</li>
+                <li>HTML Tables and Forms</li>
+                <li>Semantic HTML</li>
+                <li>HTML Media and Iframes</li>
+                <li>HTML Canvas and SVG</li>
+                <li>HTML APIs</li>
+                <li>SEO, Accessibility and Best Practices</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Next Step:</strong>
+                Practice HTML exercises, complete small projects
+                and then move to CSS.
+            </div>
+
+        </section>
+
+        <div class="lesson-footer">
+
+            <a href="html-apis.html">
+                ← Previous Lesson
+            </a>
+
+            <a href="../../index.html">
+                Back to Home →
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+    // ACCESSIBLE FORM DEMO
+
+    const demoForm = document.getElementById("demoForm");
+
+    demoForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("demoName").value;
+
+        document.getElementById("formMessage").textContent =
+            "Thank you, " + name + "! Demo form submitted successfully.";
+
+    });
+
+
+    // LIVE HTML EDITOR
+
+    const bestEditor = document.getElementById("bestEditor");
+    const bestOutput = document.getElementById("bestOutput");
+    const runBestExample = document.getElementById("runBestExample");
+
+    function runBestCode() {
+
+        const code = bestEditor.value;
+
+        bestOutput.srcdoc = code;
+
+    }
+
+    runBestExample.addEventListener("click", runBestCode);
+
+    runBestCode();
+
+</script>
+
+</body>
+</html>

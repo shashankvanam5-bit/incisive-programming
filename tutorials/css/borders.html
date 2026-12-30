@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Borders - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html" class="active">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Borders
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Borders</h1>
+            <p>
+                CSS Borders allow you to create visible boundaries around HTML
+                elements. You can customize their color, thickness, style and shape.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:23.33%"></div>
+            </div>
+            <p>Lesson 07 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What are CSS Borders?</h2>
+            <p>
+                A border is a line drawn around an HTML element. Borders help
+                separate content and improve the visual appearance of a webpage.
+            </p>
+
+            <div class="demo-box" style="border:3px solid #2563eb;">
+                This element has a solid blue border.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. CSS Border Properties</h2>
+            <p>CSS provides several properties to control borders:</p>
+
+            <ul class="learning-list">
+                <li><strong>border-style:</strong> Defines the border appearance.</li>
+                <li><strong>border-width:</strong> Sets the border thickness.</li>
+                <li><strong>border-color:</strong> Sets the border color.</li>
+                <li><strong>border-radius:</strong> Creates rounded corners.</li>
+                <li><strong>border:</strong> Shorthand property for borders.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Border Styles</h2>
+            <p>Different border styles create different appearances.</p>
+
+            <div class="demo-box" style="border:3px solid #2563eb;">
+                Solid Border
+            </div>
+
+            <div class="demo-box" style="border:3px dashed #16a34a;">
+                Dashed Border
+            </div>
+
+            <div class="demo-box" style="border:3px dotted #dc2626;">
+                Dotted Border
+            </div>
+
+            <div class="demo-box" style="border:5px double #9333ea;">
+                Double Border
+            </div>
+
+            <div class="demo-box" style="border:4px groove #64748b;">
+                Groove Border
+            </div>
+
+            <div class="demo-box" style="border:4px ridge #64748b;">
+                Ridge Border
+            </div>
+
+            <div class="demo-box" style="border:4px inset #64748b;">
+                Inset Border
+            </div>
+
+            <div class="demo-box" style="border:4px outset #64748b;">
+                Outset Border
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Border Width</h2>
+            <p>
+                The <code>border-width</code> property controls the thickness
+                of the border.
+            </p>
+
+            <div class="demo-box" style="border:1px solid #2563eb;">
+                1px Border
+            </div>
+
+            <div class="demo-box" style="border:3px solid #2563eb;">
+                3px Border
+            </div>
+
+            <div class="demo-box" style="border:6px solid #2563eb;">
+                6px Border
+            </div>
+
+            <pre><code>.box {
+    border-style: solid;
+    border-width: 5px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Border Color</h2>
+            <p>
+                Use <code>border-color</code> to change the color of a border.
+            </p>
+
+            <pre><code>.box {
+    border-style: solid;
+    border-width: 3px;
+    border-color: red;
+}</code></pre>
+
+            <div class="demo-box" style="border:3px solid red;">
+                Red Border
+            </div>
+
+            <div class="demo-box" style="border:3px solid green;">
+                Green Border
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Individual Borders</h2>
+            <p>
+                You can style each side of an element independently.
+            </p>
+
+            <pre><code>.box {
+    border-top: 4px solid red;
+    border-right: 4px dashed blue;
+    border-bottom: 4px dotted green;
+    border-left: 4px double purple;
+}</code></pre>
+
+            <div class="demo-box"
+                 style="border-top:4px solid red;
+                        border-right:4px dashed blue;
+                        border-bottom:4px dotted green;
+                        border-left:4px double purple;">
+                Different border styles on each side.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Border Radius</h2>
+            <p>
+                The <code>border-radius</code> property creates rounded corners.
+            </p>
+
+            <div class="demo-box" style="border:3px solid #2563eb;border-radius:5px;">
+                5px Rounded Border
+            </div>
+
+            <div class="demo-box" style="border:3px solid #2563eb;border-radius:15px;">
+                15px Rounded Border
+            </div>
+
+            <div class="demo-box" style="border:3px solid #2563eb;border-radius:30px;">
+                30px Rounded Border
+            </div>
+
+            <div class="demo-box"
+                 style="border:3px solid #2563eb;border-radius:50%;width:120px;height:120px;display:flex;align-items:center;justify-content:center;">
+                Circle
+            </div>
+
+            <pre><code>.box {
+    border: 3px solid blue;
+    border-radius: 15px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Border Shorthand</h2>
+            <p>
+                Instead of writing three separate properties, use the
+                <code>border</code> shorthand.
+            </p>
+
+            <pre><code>.box {
+    border: 3px solid blue;
+}</code></pre>
+
+            <p>Its general syntax is:</p>
+            <pre><code>border: width style color;</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Border Comparison</h2>
+
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Purpose</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>border-style</td>
+                    <td>Border appearance</td>
+                    <td>solid</td>
+                </tr>
+                <tr>
+                    <td>border-width</td>
+                    <td>Border thickness</td>
+                    <td>3px</td>
+                </tr>
+                <tr>
+                    <td>border-color</td>
+                    <td>Border color</td>
+                    <td>blue</td>
+                </tr>
+                <tr>
+                    <td>border-radius</td>
+                    <td>Rounded corners</td>
+                    <td>10px</td>
+                </tr>
+                <tr>
+                    <td>border</td>
+                    <td>Shorthand property</td>
+                    <td>3px solid red</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Edit the CSS below and click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+.box {
+    width: 250px;
+    padding: 25px;
+    margin: 30px auto;
+    text-align: center;
+
+    border: 5px solid #2563eb;
+    border-radius: 15px;
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    CSS Borders!
+</div>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Borders Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>What CSS borders are.</li>
+                <li>Different border styles.</li>
+                <li>Border width and color.</li>
+                <li>Individual border sides.</li>
+                <li>Rounded corners using border-radius.</li>
+                <li>Border shorthand property.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="backgrounds.html">← Previous: Backgrounds</a>
+            <a href="margins.html">Next: Margins →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

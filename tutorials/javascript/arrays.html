@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html" class="active">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Arrays
+        </div>
+
+        <h1>JavaScript Arrays</h1>
+
+        <p>
+            A JavaScript array is a special object used to store multiple
+            values in a single variable. Arrays are useful for managing
+            collections of related data.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What are JavaScript arrays?</li>
+                <li>Creating and accessing arrays</li>
+                <li>Array indexing and length</li>
+                <li>Adding, updating and removing elements</li>
+                <li>Looping through arrays</li>
+                <li>Multidimensional arrays</li>
+                <li>Array destructuring and spread operator</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What is an Array?</h2>
+
+            <p>
+                An array stores multiple values in an ordered collection.
+                Each value has a position called an index.
+            </p>
+
+            <h3>Without an Array</h3>
+
+            <pre><code>let subject1 = "HTML";
+let subject2 = "CSS";
+let subject3 = "JavaScript";</code></pre>
+
+            <h3>With an Array</h3>
+
+            <pre><code>let subjects = ["HTML", "CSS", "JavaScript"];
+
+console.log(subjects);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["HTML", "CSS", "JavaScript"]</div>
+        </section>
+
+        <section>
+            <h2>2. Creating an Array</h2>
+
+            <p>
+                The simplest way to create an array is using square brackets.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Banana", "Mango"]</div>
+
+            <h3>Using the Array Constructor</h3>
+
+            <pre><code>const numbers = new Array(10, 20, 30);
+
+console.log(numbers);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[10, 20, 30]</div>
+
+            <div class="js-note">
+                <strong>Best practice:</strong>
+                Use square bracket syntax [] for normal array creation.
+                It is simpler and avoids constructor-related confusion.
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Array Indexing</h2>
+
+            <p>
+                Array indexes start from zero, not one.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits[0]);
+console.log(fruits[1]);
+console.log(fruits[2]);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Apple<br>
+                Banana<br>
+                Mango
+            </div>
+
+            <ul class="learning-list">
+                <li>Index 0 → Apple</li>
+                <li>Index 1 → Banana</li>
+                <li>Index 2 → Mango</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Array Length</h2>
+
+            <p>
+                The length property returns the number of elements in an array.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.length);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">3</div>
+        </section>
+
+        <section>
+            <h2>5. Accessing the Last Array Element</h2>
+
+            <p>
+                Use array.length - 1 to access the last element.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+let lastFruit = fruits[fruits.length - 1];
+
+console.log(lastFruit);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Mango</div>
+        </section>
+
+        <section>
+            <h2>6. Updating Array Elements</h2>
+
+            <p>
+                You can update an element by assigning a new value
+                to its index.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+fruits[1] = "Orange";
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Orange", "Mango"]</div>
+        </section>
+
+        <section>
+            <h2>7. Adding Elements to an Array</h2>
+
+            <h3>Using push()</h3>
+            <p>Adds an element to the end of the array.</p>
+
+            <pre><code>const fruits = ["Apple", "Banana"];
+
+fruits.push("Mango");
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Banana", "Mango"]</div>
+
+            <h3>Using unshift()</h3>
+            <p>Adds an element to the beginning of the array.</p>
+
+            <pre><code>const fruits = ["Apple", "Banana"];
+
+fruits.unshift("Mango");
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Mango", "Apple", "Banana"]</div>
+        </section>
+
+        <section>
+            <h2>8. Removing Elements from an Array</h2>
+
+            <h3>Using pop()</h3>
+            <p>Removes the last element.</p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+fruits.pop();
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Apple", "Banana"]</div>
+
+            <h3>Using shift()</h3>
+            <p>Removes the first element.</p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+fruits.shift();
+
+console.log(fruits);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Banana", "Mango"]</div>
+        </section>
+
+        <section>
+            <h2>9. Checking Whether a Value is an Array</h2>
+
+            <p>
+                Use Array.isArray() to check whether a value is an array.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana"];
+const name = "Ravi";
+
+console.log(Array.isArray(fruits));
+console.log(Array.isArray(name));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                true<br>
+                false
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Looping Through an Array</h2>
+
+            <h3>Using a For Loop</h3>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+for (let i = 0; i < fruits.length; i++) {
+    console.log(fruits[i]);
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Apple<br>
+                Banana<br>
+                Mango
+            </div>
+
+            <h3>Using for...of</h3>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+for (const fruit of fruits) {
+    console.log(fruit);
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Apple<br>
+                Banana<br>
+                Mango
+            </div>
+        </section>
+
+        <section>
+            <h2>11. Multidimensional Arrays</h2>
+
+            <p>
+                An array can contain other arrays. This structure is
+                commonly used for rows and columns of data.
+            </p>
+
+            <pre><code>const students = [
+    ["Ravi", 22],
+    ["Priya", 21],
+    ["Arun", 23]
+];
+
+console.log(students[0][0]);
+console.log(students[1][0]);
+console.log(students[2][1]);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Ravi<br>
+                Priya<br>
+                23
+            </div>
+        </section>
+
+        <section>
+            <h2>12. Array Destructuring</h2>
+
+            <p>
+                Destructuring allows you to extract array elements
+                into separate variables.
+            </p>
+
+            <pre><code>const colors = ["Red", "Green", "Blue"];
+
+const [first, second, third] = colors;
+
+console.log(first);
+console.log(second);
+console.log(third);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Red<br>
+                Green<br>
+                Blue
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Spread Operator with Arrays</h2>
+
+            <p>
+                The spread operator (...) expands array elements.
+                It can be used to create a shallow copy or combine arrays.
+            </p>
+
+            <pre><code>const first = [1, 2, 3];
+const second = [4, 5, 6];
+
+const combined = [...first, ...second];
+
+console.log(combined);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">[1, 2, 3, 4, 5, 6]</div>
+        </section>
+
+        <section>
+            <h2>14. Array Includes</h2>
+
+            <p>
+                includes() checks whether an array contains a specific value.
+            </p>
+
+            <pre><code>const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.includes("Banana"));
+console.log(fruits.includes("Orange"));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                true<br>
+                false
+            </div>
+        </section>
+
+        <section>
+            <h2>15. Live JavaScript Editor</h2>
+
+            <p>
+                Try adding, updating and accessing array elements.
+                Click Run Code to see the output.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">const fruits = ["Apple", "Banana", "Mango"];
+
+console.log("Original:", fruits);
+
+fruits.push("Orange");
+console.log("After push:", fruits);
+
+fruits[1] = "Grapes";
+console.log("After update:", fruits);
+
+fruits.pop();
+console.log("After pop:", fruits);
+
+console.log("First fruit:", fruits[0]);
+console.log("Total fruits:", fruits.length);</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>16. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Create an array containing five fruits.</li>
+                <li>Print the first and last elements.</li>
+                <li>Find the total number of elements.</li>
+                <li>Add a new element using push().</li>
+                <li>Remove an element using pop().</li>
+                <li>Print all array values using a for loop.</li>
+                <li>Create an array of student names and display them.</li>
+                <li>Combine two arrays using the spread operator.</li>
+                <li>Check whether an array contains a particular value.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>17. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Arrays store multiple values in one variable.</li>
+                <li>Array indexes start at zero.</li>
+                <li>Use length to get the number of elements.</li>
+                <li>push() and unshift() add elements.</li>
+                <li>pop() and shift() remove elements.</li>
+                <li>Use loops to process array elements.</li>
+                <li>Destructuring extracts array values.</li>
+                <li>Spread syntax can copy and combine arrays.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="objects.html" class="prev-btn">← Previous Lesson</a>
+            <a href="array-methods.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

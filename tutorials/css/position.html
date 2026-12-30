@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Position - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html" class="active">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / CSS Position
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 19: CSS Position</h1>
+
+            <p>
+                The CSS position property controls how an HTML element
+                is positioned on a webpage. It determines how an element
+                is placed relative to its normal position, parent element,
+                or viewport.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand the CSS position property.</li>
+                    <li>Learn static positioning.</li>
+                    <li>Understand relative and absolute positioning.</li>
+                    <li>Learn fixed and sticky positioning.</li>
+                    <li>Understand top, right, bottom and left.</li>
+                    <li>Learn the z-index property.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is CSS Position?</h2>
+
+            <p>
+                The position property specifies the positioning method
+                used for an element.
+            </p>
+
+            <pre><code>selector {
+    position: value;
+    top: 10px;
+    right: 20px;
+    bottom: 10px;
+    left: 20px;
+}</code></pre>
+
+            <h3>Main Position Values</h3>
+            <ul>
+                <li>static</li>
+                <li>relative</li>
+                <li>absolute</li>
+                <li>fixed</li>
+                <li>sticky</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Position: Static</h2>
+
+            <p>
+                Static is the default positioning method for HTML elements.
+                Elements appear in the normal document flow.
+            </p>
+
+            <pre><code>.box {
+    position: static;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="background:#bfdbfe;padding:15px;margin-bottom:8px;">
+                    Static Box 1
+                </div>
+                <div style="background:#bbf7d0;padding:15px;">
+                    Static Box 2
+                </div>
+            </div>
+
+            <div class="info-box">
+                For static elements, top, right, bottom and left do not
+                reposition the element.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Position: Relative</h2>
+
+            <p>
+                Relative positioning moves an element from its original
+                position. The original space remains reserved in the layout.
+            </p>
+
+            <pre><code>.box {
+    position: relative;
+    top: 20px;
+    left: 30px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+
+                <div style="background:#e2e8f0;padding:15px;margin-bottom:10px;">
+                    Normal Box
+                </div>
+
+                <div style="position:relative;top:15px;left:20px;background:#bfdbfe;padding:15px;">
+                    Relative Box
+                </div>
+
+                <div style="background:#bbf7d0;padding:15px;margin-top:25px;">
+                    Another Box
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Position: Absolute</h2>
+
+            <p>
+                Absolute positioning places an element relative to its
+                nearest positioned ancestor. If there is no positioned
+                ancestor, it is positioned relative to the initial
+                containing block.
+            </p>
+
+            <pre><code>.parent {
+    position: relative;
+    height: 180px;
+}
+
+.child {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+
+                <div style="position:relative;height:150px;background:#e2e8f0;border:2px dashed #64748b;padding:10px;">
+                    Parent Container
+
+                    <div style="position:absolute;top:20px;right:20px;background:#2563eb;color:white;padding:15px;border-radius:6px;">
+                        Absolute Box
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Important:</strong>
+                An absolutely positioned element is removed from the
+                normal document flow. Other elements behave as if it
+                does not occupy its original space.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Position: Fixed</h2>
+
+            <p>
+                Fixed positioning places an element relative to the
+                browser viewport. It stays in the same position even
+                when the page is scrolled.
+            </p>
+
+            <pre><code>.fixed-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: blue;
+    color: white;
+    padding: 12px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Common Use Cases</h3>
+                <ul>
+                    <li>Floating action buttons.</li>
+                    <li>Fixed chat buttons.</li>
+                    <li>Back-to-top buttons.</li>
+                    <li>Fixed navigation elements.</li>
+                </ul>
+            </div>
+
+            <p>
+                The example below is a fixed button. It stays near the
+                bottom-right corner of your browser window.
+            </p>
+
+            <button
+                type="button"
+                onclick="window.scrollTo({top:0,behavior:'smooth'})"
+                style="position:fixed;right:20px;bottom:20px;z-index:9999;background:#2563eb;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;">
+                Back to Top ↑
+            </button>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Position: Sticky</h2>
+
+            <p>
+                Sticky positioning behaves like relative positioning
+                until the element reaches a specified scroll position.
+                Then it sticks within its scrolling container.
+            </p>
+
+            <pre><code>.sticky-heading {
+    position: sticky;
+    top: 0;
+    background-color: #2563eb;
+    color: white;
+    padding: 15px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+
+                <div style="height:180px;overflow-y:auto;border:1px solid #cbd5e1;">
+                    <div style="position:sticky;top:0;background:#2563eb;color:white;padding:12px;">
+                        Sticky Header
+                    </div>
+                    <div style="padding:15px;">
+                        <p>Scroll inside this box to see sticky positioning.</p>
+                        <p>Content Section 1</p>
+                        <p>Content Section 2</p>
+                        <p>Content Section 3</p>
+                        <p>Content Section 4</p>
+                        <p>Content Section 5</p>
+                        <p>Content Section 6</p>
+                        <p>Content Section 7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Top, Right, Bottom and Left</h2>
+
+            <p>
+                These properties control the position of an element
+                when its position value supports offsets.
+            </p>
+
+            <pre><code>.box {
+    position: relative;
+    top: 10px;
+    right: 15px;
+    bottom: 20px;
+    left: 25px;
+}</code></pre>
+
+            <ul>
+                <li><strong>top:</strong> Sets the offset from the top.</li>
+                <li><strong>right:</strong> Sets the offset from the right.</li>
+                <li><strong>bottom:</strong> Sets the offset from the bottom.</li>
+                <li><strong>left:</strong> Sets the offset from the left.</li>
+            </ul>
+
+            <p>
+                Usually, you choose the offsets needed for the layout
+                rather than setting all four properties together.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Z-Index Property</h2>
+
+            <p>
+                The z-index property controls the stacking order of
+                positioned elements. An element with a higher z-index
+                is generally displayed in front of an element with
+                a lower z-index in the same stacking context.
+            </p>
+
+            <pre><code>.box-one {
+    position: absolute;
+    z-index: 1;
+}
+
+.box-two {
+    position: absolute;
+    z-index: 2;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+
+                <div style="position:relative;height:150px;">
+                    <div style="position:absolute;top:15px;left:20px;width:130px;height:90px;background:#2563eb;color:white;padding:10px;z-index:1;">
+                        Z-Index: 1
+                    </div>
+
+                    <div style="position:absolute;top:45px;left:100px;width:130px;height:90px;background:#f59e0b;color:#111827;padding:10px;z-index:2;">
+                        Z-Index: 2
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Position Property Comparison</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Position</th>
+                        <th>Behavior</th>
+                    </tr>
+                    <tr>
+                        <td>static</td>
+                        <td>Default normal document flow.</td>
+                    </tr>
+                    <tr>
+                        <td>relative</td>
+                        <td>Moves relative to its original position.</td>
+                    </tr>
+                    <tr>
+                        <td>absolute</td>
+                        <td>Positioned relative to its containing block.</td>
+                    </tr>
+                    <tr>
+                        <td>fixed</td>
+                        <td>Positioned relative to the viewport.</td>
+                    </tr>
+                    <tr>
+                        <td>sticky</td>
+                        <td>Switches between normal flow and sticking.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Practical Example: Positioning Cards</h2>
+
+            <p>
+                A common use of absolute positioning is displaying a
+                badge inside a card.
+            </p>
+
+            <pre><code>.card {
+    position: relative;
+    padding: 30px;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}</code></pre>
+
+            <div class="demo-box">
+                <div style="position:relative;border:1px solid #cbd5e1;border-radius:10px;padding:30px;background:#f8fafc;">
+                    <span style="position:absolute;top:10px;right:10px;background:#16a34a;color:white;padding:5px 10px;border-radius:20px;font-size:12px;">
+                        NEW
+                    </span>
+                    <h3>CSS Course</h3>
+                    <p>Learn CSS positioning with practical examples.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Live CSS Position Editor</h2>
+
+            <p>
+                Change the position values and click Run Code
+                to understand how positioning works.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    position: relative;
+    height: 220px;
+    background: #e2e8f0;
+    border: 2px dashed #64748b;
+    padding: 10px;
+}
+
+.box {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    background: #2563eb;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Position Example</h2>
+
+<div class="container">
+    Parent Container
+
+    <div class="box">
+        Absolute Box
+    </div>
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS position live preview"></iframe>
+
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. What You Learned</h2>
+
+            <ul>
+                <li>CSS position property.</li>
+                <li>Static positioning.</li>
+                <li>Relative positioning.</li>
+                <li>Absolute positioning.</li>
+                <li>Fixed positioning.</li>
+                <li>Sticky positioning.</li>
+                <li>Top, right, bottom and left properties.</li>
+                <li>Z-index and stacking order.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="display.html" class="prev-btn">← Previous Lesson</a>
+            <a href="overflow.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

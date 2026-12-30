@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript If Else Conditions - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html" class="active">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / If Else Conditions
+        </div>
+
+        <h1>JavaScript If Else Conditions</h1>
+
+        <p>
+            JavaScript conditional statements are used to perform different
+            actions based on different conditions.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What are conditional statements?</li>
+                <li>How to use if statement</li>
+                <li>How to use if else statement</li>
+                <li>How to use else if statement</li>
+                <li>Nested if conditions</li>
+                <li>Real-world examples</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What are Conditional Statements?</h2>
+
+            <p>
+                Conditional statements allow JavaScript to make decisions.
+                A block of code executes only when its condition is true.
+            </p>
+
+            <p>Example from real life:</p>
+
+            <ul class="learning-list">
+                <li>If it rains, take an umbrella.</li>
+                <li>If the age is 18 or above, allow registration.</li>
+                <li>Otherwise, show an age restriction message.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. JavaScript if Statement</h2>
+
+            <p>
+                The <code>if</code> statement executes code only when the
+                specified condition is true.
+            </p>
+
+            <pre><code>if (condition) {
+    // Code executes when condition is true
+}</code></pre>
+
+            <h3>Example</h3>
+
+            <pre><code>let age = 20;
+
+if (age >= 18) {
+    console.log("You are eligible to vote.");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                You are eligible to vote.
+            </div>
+        </section>
+
+        <section>
+            <h2>3. JavaScript if else Statement</h2>
+
+            <p>
+                The <code>if else</code> statement executes one block when
+                the condition is true and another block when it is false.
+            </p>
+
+            <pre><code>if (condition) {
+    // Executes when true
+} else {
+    // Executes when false
+}</code></pre>
+
+            <h3>Example</h3>
+
+            <pre><code>let age = 16;
+
+if (age >= 18) {
+    console.log("You are eligible.");
+} else {
+    console.log("You are not eligible.");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                You are not eligible.
+            </div>
+        </section>
+
+        <section>
+            <h2>4. JavaScript else if Statement</h2>
+
+            <p>
+                Use <code>else if</code> when you need to check multiple
+                conditions.
+            </p>
+
+            <pre><code>if (condition1) {
+    // First condition
+} else if (condition2) {
+    // Second condition
+} else {
+    // If no condition is true
+}</code></pre>
+
+            <h3>Example: Student Grade</h3>
+
+            <pre><code>let marks = 85;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 75) {
+    console.log("Grade B");
+} else if (marks >= 50) {
+    console.log("Grade C");
+} else {
+    console.log("Fail");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Grade B</div>
+        </section>
+
+        <section>
+            <h2>5. Nested if Statement</h2>
+
+            <p>
+                An <code>if</code> statement inside another
+                <code>if</code> statement is called a nested if.
+            </p>
+
+            <h3>Example</h3>
+
+            <pre><code>let age = 25;
+let hasLicense = true;
+
+if (age >= 18) {
+    if (hasLicense === true) {
+        console.log("You can drive.");
+    } else {
+        console.log("You need a driving license.");
+    }
+} else {
+    console.log("You are too young to drive.");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">You can drive.</div>
+        </section>
+
+        <section>
+            <h2>6. Using Logical Operators in Conditions</h2>
+
+            <p>
+                You can combine multiple conditions using logical operators.
+            </p>
+
+            <h3>Example: Login Validation</h3>
+
+            <pre><code>let username = "admin";
+let password = "12345";
+
+if (username === "admin" && password === "12345") {
+    console.log("Login successful");
+} else {
+    console.log("Invalid username or password");
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Login successful</div>
+
+            <div class="js-note">
+                <strong>Remember:</strong>
+                <ul>
+                    <li><code>&&</code> means AND – both conditions must be true.</li>
+                    <li><code>||</code> means OR – at least one condition must be true.</li>
+                    <li><code>!</code> means NOT – reverses a Boolean value.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Live JavaScript Editor</h2>
+
+            <p>
+                Change the age value and click Run Code to see how
+                conditional statements work.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">let age = 20;
+
+if (age >= 18) {
+    console.log("You are eligible to vote.");
+} else {
+    console.log("You are not eligible to vote.");
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Write an if statement to check whether a number is positive.</li>
+                <li>Check whether a person is eligible to vote.</li>
+                <li>Check whether a number is even or odd.</li>
+                <li>Write a program to calculate student grades.</li>
+                <li>Check whether a user entered the correct password.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>9. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li><code>if</code> checks a condition.</li>
+                <li><code>else</code> executes when the if condition is false.</li>
+                <li><code>else if</code> checks additional conditions.</li>
+                <li>Nested if means an if statement inside another if statement.</li>
+                <li>Logical operators combine multiple conditions.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="booleans.html" class="prev-btn">← Previous Lesson</a>
+            <a href="switch.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html" class="active">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / CSS Grid
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 22: CSS Grid</h1>
+
+            <p>
+                CSS Grid is a two-dimensional layout system.
+                It helps developers arrange elements into rows
+                and columns. It is useful for building complex
+                webpage layouts and responsive designs.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand CSS Grid fundamentals.</li>
+                    <li>Learn grid containers and grid items.</li>
+                    <li>Understand columns and rows.</li>
+                    <li>Learn gaps and grid lines.</li>
+                    <li>Understand grid-template-areas.</li>
+                    <li>Learn responsive CSS Grid layouts.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is CSS Grid?</h2>
+
+            <p>
+                CSS Grid creates a grid-based layout using rows
+                and columns. To create a grid container, use
+                <code>display: grid;</code>.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+}</code></pre>
+
+            <p>
+                The parent element becomes a grid container.
+                Its direct children become grid items.
+            </p>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                    <div style="background:#bfdbfe;padding:20px;text-align:center;">Item 1</div>
+                    <div style="background:#bbf7d0;padding:20px;text-align:center;">Item 2</div>
+                    <div style="background:#fde68a;padding:20px;text-align:center;">Item 3</div>
+                    <div style="background:#ddd6fe;padding:20px;text-align:center;">Item 4</div>
+                    <div style="background:#fecdd3;padding:20px;text-align:center;">Item 5</div>
+                    <div style="background:#bae6fd;padding:20px;text-align:center;">Item 6</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Grid Template Columns</h2>
+
+            <p>
+                The grid-template-columns property defines
+                the number and size of columns.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: 200px 200px 200px;
+}</code></pre>
+
+            <h3>Using Fraction Units (fr)</h3>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+}</code></pre>
+
+            <p>
+                The fr unit distributes available space in
+                fractional portions.
+            </p>
+
+            <div class="demo-box">
+                <h3>Three Equal Columns</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                    <div style="background:#bfdbfe;padding:20px;text-align:center;">1fr</div>
+                    <div style="background:#bbf7d0;padding:20px;text-align:center;">1fr</div>
+                    <div style="background:#fde68a;padding:20px;text-align:center;">1fr</div>
+                </div>
+
+                <h3>Different Column Sizes</h3>
+                <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;">
+                    <div style="background:#bfdbfe;padding:20px;text-align:center;">1fr</div>
+                    <div style="background:#bbf7d0;padding:20px;text-align:center;">2fr</div>
+                    <div style="background:#fde68a;padding:20px;text-align:center;">1fr</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Grid Template Rows</h2>
+
+            <p>
+                The grid-template-rows property defines the size
+                of grid rows.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-rows: 100px 150px 100px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:grid;grid-template-rows:60px 100px 60px;gap:8px;">
+                    <div style="background:#bfdbfe;padding:15px;">Row 1</div>
+                    <div style="background:#bbf7d0;padding:15px;">Row 2</div>
+                    <div style="background:#fde68a;padding:15px;">Row 3</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Grid Gap</h2>
+
+            <p>
+                The gap property creates space between grid rows
+                and columns.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    gap: 20px;
+}</code></pre>
+
+            <p>You can also define row and column gaps separately.</p>
+
+            <pre><code>.container {
+    row-gap: 20px;
+    column-gap: 30px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Repeat Function</h2>
+
+            <p>
+                The repeat() function makes it easier to define
+                repeated rows or columns.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}</code></pre>
+
+            <p>
+                This creates three equal-width columns.
+            </p>
+
+            <pre><code>grid-template-columns: repeat(4, 150px);</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Grid Column</h2>
+
+            <p>
+                The grid-column property controls how many columns
+                an item occupies or which grid lines it spans.
+            </p>
+
+            <pre><code>.item {
+    grid-column: 1 / 3;
+}</code></pre>
+
+            <p>
+                This makes the item start at column line 1
+                and end at column line 3.
+            </p>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                    <div style="grid-column:1 / 3;background:#2563eb;color:white;padding:20px;text-align:center;">Spans Two Columns</div>
+                    <div style="background:#fde68a;padding:20px;text-align:center;">Item 2</div>
+                    <div style="background:#bbf7d0;padding:20px;text-align:center;">Item 3</div>
+                    <div style="background:#ddd6fe;padding:20px;text-align:center;">Item 4</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Grid Row</h2>
+
+            <p>
+                The grid-row property controls how many rows
+                a grid item occupies.
+            </p>
+
+            <pre><code>.item {
+    grid-row: 1 / 3;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Output</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:70px 70px;gap:8px;">
+                    <div style="grid-row:1 / 3;background:#2563eb;color:white;padding:15px;">Spans Two Rows</div>
+                    <div style="background:#bbf7d0;padding:15px;">Item 2</div>
+                    <div style="background:#fde68a;padding:15px;">Item 3</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Grid Template Areas</h2>
+
+            <p>
+                The grid-template-areas property allows us to name
+                different areas of a grid and place items into them.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-areas:
+        "header header"
+        "sidebar content"
+        "footer footer";
+    gap: 10px;
+}
+
+.header {
+    grid-area: header;
+}
+
+.sidebar {
+    grid-area: sidebar;
+}
+
+.content {
+    grid-area: content;
+}
+
+.footer {
+    grid-area: footer;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Example Layout</h3>
+                <div style="display:grid;grid-template-columns:1fr 3fr;grid-template-areas:'header header' 'sidebar content' 'footer footer';gap:8px;">
+                    <div style="grid-area:header;background:#2563eb;color:white;padding:15px;">Header</div>
+                    <div style="grid-area:sidebar;background:#bfdbfe;padding:15px;">Sidebar</div>
+                    <div style="grid-area:content;background:#bbf7d0;padding:15px;">Main Content</div>
+                    <div style="grid-area:footer;background:#334155;color:white;padding:15px;">Footer</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Justify Items and Align Items</h2>
+
+            <p>
+                These properties control how grid items are aligned
+                inside their grid cells.
+            </p>
+
+            <h3>Justify Items</h3>
+            <pre><code>.container {
+    justify-items: center;
+}</code></pre>
+
+            <h3>Align Items</h3>
+            <pre><code>.container {
+    align-items: center;
+}</code></pre>
+
+            <h3>Place Items</h3>
+            <pre><code>.container {
+    place-items: center;
+}</code></pre>
+
+            <p>
+                place-items is shorthand for align-items and justify-items.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Justify Content and Align Content</h2>
+
+            <p>
+                These properties control the position of the entire
+                grid within its container when there is extra space.
+            </p>
+
+            <pre><code>.container {
+    justify-content: center;
+    align-content: center;
+}</code></pre>
+
+            <p>
+                Common values include start, end, center,
+                space-between, space-around and space-evenly.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Auto Fit and Auto Fill</h2>
+
+            <p>
+                auto-fit and auto-fill are useful for creating
+                responsive grid columns.
+            </p>
+
+            <h3>Auto Fit</h3>
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}</code></pre>
+
+            <h3>Auto Fill</h3>
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}</code></pre>
+
+            <p>
+                Auto-fill tries to create as many tracks as fit.
+                Auto-fit also creates tracks but collapses empty
+                tracks when there are fewer items.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Minmax Function</h2>
+
+            <p>
+                The minmax() function defines a minimum and maximum
+                size for a grid track.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+}</code></pre>
+
+            <p>
+                This allows each column to be at least 150px wide
+                while also allowing it to grow.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Practical Example: Responsive Course Grid</h2>
+
+            <p>
+                CSS Grid is useful for creating responsive card layouts.
+            </p>
+
+            <pre><code>.courses {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.course {
+    padding: 20px;
+    border-radius: 10px;
+    background: #eff6ff;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Course Cards</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
+                    <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:18px;border-radius:8px;">
+                        <h3>HTML</h3>
+                        <p>Structure webpages.</p>
+                    </div>
+                    <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:18px;border-radius:8px;">
+                        <h3>CSS</h3>
+                        <p>Style webpages.</p>
+                    </div>
+                    <div style="background:#fffbeb;border:1px solid #fde68a;padding:18px;border-radius:8px;">
+                        <h3>JavaScript</h3>
+                        <p>Add interactions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. CSS Grid vs Flexbox</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>CSS Grid</th>
+                        <th>CSS Flexbox</th>
+                    </tr>
+                    <tr>
+                        <td>Two-dimensional layout.</td>
+                        <td>One-dimensional layout.</td>
+                    </tr>
+                    <tr>
+                        <td>Controls rows and columns.</td>
+                        <td>Controls one main axis at a time.</td>
+                    </tr>
+                    <tr>
+                        <td>Useful for page layouts.</td>
+                        <td>Useful for navigation and alignment.</td>
+                    </tr>
+                    <tr>
+                        <td>Uses grid tracks and areas.</td>
+                        <td>Uses flex items and axes.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>15. CSS Grid Properties Reference</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Property</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td>display: grid</td>
+                        <td>Creates a grid container.</td>
+                    </tr>
+                    <tr>
+                        <td>grid-template-columns</td>
+                        <td>Defines column sizes.</td>
+                    </tr>
+                    <tr>
+                        <td>grid-template-rows</td>
+                        <td>Defines row sizes.</td>
+                    </tr>
+                    <tr>
+                        <td>gap</td>
+                        <td>Sets spacing between grid tracks.</td>
+                    </tr>
+                    <tr>
+                        <td>grid-column</td>
+                        <td>Controls column placement and span.</td>
+                    </tr>
+                    <tr>
+                        <td>grid-row</td>
+                        <td>Controls row placement and span.</td>
+                    </tr>
+                    <tr>
+                        <td>grid-area</td>
+                        <td>Assigns an item to a named area.</td>
+                    </tr>
+                    <tr>
+                        <td>justify-items</td>
+                        <td>Aligns items horizontally in cells.</td>
+                    </tr>
+                    <tr>
+                        <td>align-items</td>
+                        <td>Aligns items vertically in cells.</td>
+                    </tr>
+                    <tr>
+                        <td>grid-template-areas</td>
+                        <td>Defines named grid areas.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>16. Live CSS Grid Editor</h2>
+
+            <p>
+                Change the number of columns, gap and alignment.
+                Click Run Code to see the result.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.item {
+    background: #2563eb;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Grid Example</h2>
+
+<div class="container">
+    <div class="item">HTML</div>
+    <div class="item">CSS</div>
+    <div class="item">JavaScript</div>
+    <div class="item">Python</div>
+    <div class="item">PHP</div>
+    <div class="item">React</div>
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS Grid live preview"></iframe>
+
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>17. What You Learned</h2>
+
+            <ul>
+                <li>CSS Grid fundamentals.</li>
+                <li>Grid columns and rows.</li>
+                <li>Fraction units and repeat function.</li>
+                <li>Grid gaps and item placement.</li>
+                <li>Grid template areas.</li>
+                <li>Auto-fit, auto-fill and minmax.</li>
+                <li>Responsive layouts using CSS Grid.</li>
+                <li>Difference between Grid and Flexbox.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="flexbox.html" class="prev-btn">← Previous Lesson</a>
+            <a href="responsive.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

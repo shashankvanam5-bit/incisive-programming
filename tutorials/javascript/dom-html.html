@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM HTML - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. Statements</a>
+    <a href="variables.html">05. Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. Strings</a>
+    <a href="numbers.html">14. Numbers</a>
+    <a href="booleans.html">15. Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="while-loop.html">20. While Loop</a>
+    <a href="functions.html">21. Functions</a>
+    <a href="parameters.html">22. Function Parameters</a>
+    <a href="objects.html">23. Objects</a>
+    <a href="arrays.html">24. Arrays</a>
+    <a href="array-methods.html">25. Array Methods</a>
+    <a href="events.html">26. JavaScript Events</a>
+    <a href="dom.html">27. HTML DOM</a>
+    <a href="dom-elements.html">28. DOM Elements</a>
+    <a href="dom-html.html" class="active">29. DOM HTML</a>
+    <a href="dom-css.html">30. DOM CSS</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="index.html">JavaScript</a> /
+        DOM HTML
+    </div>
+
+    <h1>JavaScript DOM HTML</h1>
+
+    <p>
+        JavaScript DOM HTML allows us to change the HTML content
+        and attributes of elements dynamically. We can read,
+        update and replace content without reloading the page.
+    </p>
+
+    <div class="js-note">
+        <strong>What is DOM HTML?</strong>
+        <p>
+            DOM HTML refers to using JavaScript DOM properties
+            and methods to access or modify the HTML content
+            of a web page.
+        </p>
+    </div>
+
+    <h2>1. Changing HTML Content Using innerHTML</h2>
+
+    <p>
+        The <code>innerHTML</code> property gets or sets the HTML
+        markup inside an element.
+    </p>
+
+    <pre><code>document.getElementById("demo").innerHTML =
+    "&lt;strong&gt;Hello JavaScript!&lt;/strong&gt;";</code></pre>
+
+    <div class="js-demo">
+        <div id="innerHtmlDemo">
+            <p>Original HTML content.</p>
+        </div>
+
+        <button onclick="changeInnerHTML()">Change HTML Content</button>
+    </div>
+
+    <h2>2. Changing Text Using textContent</h2>
+
+    <p>
+        The <code>textContent</code> property gets or sets the
+        text content of an element. HTML tags are treated as plain text.
+    </p>
+
+    <pre><code>document.getElementById("message").textContent =
+    "Welcome to JavaScript DOM!";</code></pre>
+
+    <div class="js-demo">
+        <p id="textContentDemo">Original text content.</p>
+        <button onclick="changeTextContent()">Change Text</button>
+    </div>
+
+    <h2>3. Difference Between innerHTML and textContent</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>innerHTML</th>
+                    <th>textContent</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Reads or changes HTML markup.</td>
+                    <td>Reads or changes text content.</td>
+                </tr>
+                <tr>
+                    <td>HTML tags are interpreted.</td>
+                    <td>HTML tags are displayed as text.</td>
+                </tr>
+                <tr>
+                    <td>Can create HTML elements.</td>
+                    <td>Does not create HTML elements.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>4. Reading HTML Content</h2>
+
+    <p>
+        We can read the HTML content of an element using
+        <code>innerHTML</code>.
+    </p>
+
+    <pre><code>const content = document.getElementById("readDemo").innerHTML;
+
+console.log(content);</code></pre>
+
+    <div class="js-demo">
+        <div id="readDemo">
+            <h3>JavaScript</h3>
+            <p>Learn HTML DOM step by step.</p>
+        </div>
+
+        <button onclick="readHTML()">Read HTML Content</button>
+        <pre id="readOutput">Output will appear here.</pre>
+    </div>
+
+    <h2>5. Changing HTML Attributes</h2>
+
+    <p>
+        JavaScript can change attributes such as src, href, alt,
+        title and value.
+    </p>
+
+    <pre><code>const link = document.getElementById("myLink");
+
+link.setAttribute("href", "https://www.example.com");
+
+link.textContent = "Visit Example";</code></pre>
+
+    <div class="js-demo">
+        <a id="demoLink" href="https://example.com" target="_blank">
+            Original Link
+        </a>
+
+        <br><br>
+        <button onclick="changeLink()">Change Link Text and URL</button>
+    </div>
+
+    <h2>6. Replacing Existing HTML</h2>
+
+    <p>
+        We can replace the HTML content of an element by assigning
+        a new value to its <code>innerHTML</code> property.
+    </p>
+
+    <div class="js-demo">
+        <div id="replaceDemo">
+            <p>This is the original content.</p>
+        </div>
+
+        <button onclick="replaceHTML()">Replace HTML</button>
+    </div>
+
+    <h2>7. Adding HTML Content</h2>
+
+    <p>
+        We can add new HTML content by combining existing content
+        with new markup.
+    </p>
+
+    <pre><code>const container = document.getElementById("container");
+
+container.innerHTML += "&lt;p&gt;New paragraph&lt;/p&gt;";</code></pre>
+
+    <div class="js-demo">
+        <div id="appendHTMLDemo">
+            <p>First paragraph.</p>
+        </div>
+
+        <button onclick="appendHTML()">Add HTML Content</button>
+    </div>
+
+    <h2>8. Changing Form Input Values</h2>
+
+    <p>
+        The <code>value</code> property can read or change the
+        current value of an input field.
+    </p>
+
+    <pre><code>const input = document.getElementById("username");
+
+input.value = "JavaScript Student";</code></pre>
+
+    <div class="js-demo">
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Enter your name">
+
+        <br><br>
+        <button onclick="changeInputValue()">Set Input Value</button>
+    </div>
+
+    <h2>9. DOM HTML Security</h2>
+
+    <div class="js-note">
+        <strong>Important Security Note</strong>
+        <p>
+            Avoid inserting untrusted user input directly using
+            <code>innerHTML</code>. It can create Cross-Site Scripting
+            (XSS) vulnerabilities. Use <code>textContent</code> when
+            displaying plain text from users.
+        </p>
+    </div>
+
+    <pre><code>// Safer way to display user-provided text
+const userInput = "&lt;script&gt;alert('Hello')&lt;/script&gt;";
+
+document.getElementById("safeOutput").textContent = userInput;</code></pre>
+
+    <div class="js-demo">
+        <input type="text" id="safeInput" placeholder="Enter some text">
+        <button onclick="showSafeText()">Display Safely</button>
+        <p id="safeOutput"></p>
+    </div>
+
+    <h2>10. JavaScript DOM HTML Practice Editor</h2>
+
+    <p>
+        Practice changing HTML content, text, links and input values.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>JavaScript DOM HTML Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false"><h2 id="heading">Welcome!</h2>
+
+<p id="description">Learn JavaScript DOM HTML.</p>
+
+<button onclick="updatePage()">Update Page</button>
+
+<script>
+function updatePage() {
+    document.getElementById("heading").innerHTML =
+        "<span style='color:blue'>HTML Updated!</span>";
+
+    document.getElementById("description").textContent =
+        "Content changed using JavaScript.";
+}
+</script></textarea>
+
+        <h3>Output</h3>
+
+        <iframe
+            id="outputFrame"
+            title="DOM HTML Output"
+            sandbox="allow-scripts">
+        </iframe>
+    </div>
+
+    <h2>11. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>Changing HTML using innerHTML.</li>
+        <li>Changing text using textContent.</li>
+        <li>Understanding innerHTML vs textContent.</li>
+        <li>Reading HTML content.</li>
+        <li>Changing HTML attributes.</li>
+        <li>Replacing and adding HTML content.</li>
+        <li>Changing input values.</li>
+        <li>Understanding basic DOM security.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="dom-elements.html">← Previous: DOM Elements</a>
+        <a href="dom-css.html">Next: DOM CSS →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script>
+function changeInnerHTML() {
+    document.getElementById("innerHtmlDemo").innerHTML =
+        "<h3 style='color:#2563eb'>HTML Content Updated!</h3>" +
+        "<p>New HTML elements were added.</p>";
+}
+
+function changeTextContent() {
+    document.getElementById("textContentDemo").textContent =
+        "Text successfully changed using textContent!";
+}
+
+function readHTML() {
+    const content = document.getElementById("readDemo").innerHTML;
+
+    document.getElementById("readOutput").textContent = content;
+}
+
+function changeLink() {
+    const link = document.getElementById("demoLink");
+
+    link.setAttribute("href", "https://developer.mozilla.org/");
+    link.textContent = "Visit MDN Web Docs";
+}
+
+function replaceHTML() {
+    document.getElementById("replaceDemo").innerHTML =
+        "<h3 style='color:#2563eb'>New Content</h3>" +
+        "<p>The original HTML has been replaced.</p>";
+}
+
+function appendHTML() {
+    document.getElementById("appendHTMLDemo").innerHTML +=
+        "<p>A new paragraph was added!</p>";
+}
+
+function changeInputValue() {
+    document.getElementById("username").value =
+        "JavaScript Student";
+}
+
+function showSafeText() {
+    const userInput = document.getElementById("safeInput").value;
+
+    document.getElementById("safeOutput").textContent = userInput;
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Responsive Design - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html" class="active">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / Responsive Design
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 23: CSS Responsive Design</h1>
+
+            <p>
+                Responsive Web Design is an approach to building websites
+                that adapt to different screen sizes and devices.
+                A responsive website works on desktops, laptops,
+                tablets and mobile phones.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand responsive web design.</li>
+                    <li>Learn the viewport meta tag.</li>
+                    <li>Understand CSS media queries.</li>
+                    <li>Learn mobile-first design.</li>
+                    <li>Understand responsive images and typography.</li>
+                    <li>Build a responsive website layout.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is Responsive Web Design?</h2>
+
+            <p>
+                Responsive design allows a website to adjust its layout,
+                images, text and navigation according to the available
+                screen width.
+            </p>
+
+            <h3>Why Responsive Design?</h3>
+            <ul>
+                <li>Better mobile user experience.</li>
+                <li>Works on different screen sizes.</li>
+                <li>Improves readability.</li>
+                <li>Prevents unwanted horizontal scrolling.</li>
+                <li>Makes website maintenance easier.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Viewport Meta Tag</h2>
+
+            <p>
+                The viewport meta tag tells the browser how to control
+                the page dimensions and scaling on mobile devices.
+            </p>
+
+            <pre><code>&lt;meta name="viewport"
+content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+            <p>
+                This tag is essential for responsive pages.
+                It makes the viewport width match the device width.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Flexible Layouts</h2>
+
+            <p>
+                Use percentages, flexible units and CSS layout systems
+                instead of relying only on fixed pixel widths.
+            </p>
+
+            <pre><code>.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.column {
+    width: 50%;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Flexible Container</h3>
+                <div style="width:90%;max-width:500px;margin:auto;background:#dbeafe;padding:20px;text-align:center;">
+                    Flexible width container (90%)
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. CSS Media Queries</h2>
+
+            <p>
+                Media queries allow CSS rules to apply only when
+                certain conditions are true, such as a screen
+                being narrower than a specified width.
+            </p>
+
+            <pre><code>@media (max-width: 768px) {
+    body {
+        background-color: lightblue;
+    }
+}</code></pre>
+
+            <p>
+                The example applies the background color when the
+                viewport width is 768px or less.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Common Responsive Breakpoints</h2>
+
+            <p>
+                Breakpoints are viewport widths where the layout
+                changes to provide a better user experience.
+            </p>
+
+            <pre><code>/* Small devices */
+@media (max-width: 480px) {
+    /* Mobile styles */
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    /* Tablet styles */
+}
+
+/* Laptops */
+@media (max-width: 1024px) {
+    /* Laptop styles */
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+    /* Desktop styles */
+}</code></pre>
+
+            <div class="info-box">
+                These are common starting points, not strict rules.
+                Choose breakpoints based on where your actual content
+                needs a layout change.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Mobile First Design</h2>
+
+            <p>
+                Mobile-first design means writing the base CSS
+                for smaller screens first and then adding styles
+                for larger screens using min-width media queries.
+            </p>
+
+            <pre><code>/* Mobile first */
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+/* Tablets and larger */
+@media (min-width: 768px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Responsive Images</h2>
+
+            <p>
+                Images should resize within their containers
+                without overflowing the layout.
+            </p>
+
+            <pre><code>img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}</code></pre>
+
+            <p>
+                max-width: 100% prevents an image from becoming wider
+                than its parent container.
+            </p>
+
+            <div class="demo-box">
+                <h3>Responsive Image Example</h3>
+                <div style="max-width:400px;">
+                    <img
+                        src="https://placehold.co/800x400/2563eb/ffffff?text=Responsive+Image"
+                        alt="Responsive image demonstration"
+                        style="max-width:100%;height:auto;display:block;border-radius:8px;">
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Responsive Typography</h2>
+
+            <p>
+                Text should remain readable across different screen sizes.
+                The clamp() function allows font sizes to grow and shrink
+                within defined limits.
+            </p>
+
+            <pre><code>h1 {
+    font-size: clamp(28px, 5vw, 56px);
+}
+
+p {
+    font-size: clamp(14px, 2vw, 18px);
+}</code></pre>
+
+            <p>
+                clamp() takes a minimum, preferred and maximum value.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Responsive Navigation</h2>
+
+            <p>
+                A navigation menu may display horizontally on desktop
+                and vertically on smaller screens.
+            </p>
+
+            <pre><code>.navigation {
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .navigation {
+        flex-direction: column;
+        gap: 10px;
+    }
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Navigation Example</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;background:#0f172a;padding:15px;border-radius:8px;">
+                    <span style="color:white;padding:8px 12px;">Home</span>
+                    <span style="color:white;padding:8px 12px;">About</span>
+                    <span style="color:white;padding:8px 12px;">Courses</span>
+                    <span style="color:white;padding:8px 12px;">Contact</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Responsive CSS Grid</h2>
+
+            <p>
+                CSS Grid can automatically adjust the number of columns
+                depending on available space.
+            </p>
+
+            <pre><code>.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Responsive Grid Example</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">
+                    <div style="background:#bfdbfe;padding:20px;text-align:center;">HTML</div>
+                    <div style="background:#bbf7d0;padding:20px;text-align:center;">CSS</div>
+                    <div style="background:#fde68a;padding:20px;text-align:center;">JavaScript</div>
+                    <div style="background:#ddd6fe;padding:20px;text-align:center;">Python</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Responsive Flexbox</h2>
+
+            <p>
+                Flexbox can wrap items or change their direction
+                depending on the screen size.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.item {
+    flex: 1 1 200px;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Responsive Units</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Unit</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>%</td>
+                        <td>Relative to a containing dimension.</td>
+                    </tr>
+                    <tr>
+                        <td>vw</td>
+                        <td>1% of viewport width.</td>
+                    </tr>
+                    <tr>
+                        <td>vh</td>
+                        <td>1% of viewport height.</td>
+                    </tr>
+                    <tr>
+                        <td>rem</td>
+                        <td>Relative to the root font size.</td>
+                    </tr>
+                    <tr>
+                        <td>em</td>
+                        <td>Relative to the element's font size context.</td>
+                    </tr>
+                    <tr>
+                        <td>fr</td>
+                        <td>Fraction of available space in CSS Grid.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Practical Example: Responsive Website</h2>
+
+            <p>
+                The following example creates a layout with a header,
+                content area, sidebar and footer. It changes into
+                a single-column layout on smaller screens.
+            </p>
+
+            <pre><code>.page {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 700px) {
+    .page {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Responsive Layout Preview</h3>
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">
+                    <div style="grid-column:1 / -1;background:#2563eb;color:white;padding:20px;">Header</div>
+                    <div style="background:#bfdbfe;padding:25px;">Main Content</div>
+                    <div style="background:#bbf7d0;padding:25px;">Sidebar</div>
+                    <div style="grid-column:1 / -1;background:#334155;color:white;padding:15px;">Footer</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. Live Responsive Design Editor</h2>
+
+            <p>
+                Change the browser width to test the responsive layout.
+                Use your browser's developer tools to simulate mobile devices.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: #2563eb;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<h2>Responsive Course Cards</h2>
+
+<div class="container">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+    <div class="card">Python</div>
+    <div class="card">PHP</div>
+    <div class="card">React</div>
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe
+                    id="outputFrame"
+                    title="Responsive design live preview"
+                    style="width:100%;min-height:350px;">
+                </iframe>
+
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>15. Responsive Design Best Practices</h2>
+
+            <ul>
+                <li>Always include the viewport meta tag.</li>
+                <li>Use flexible layouts and relative units.</li>
+                <li>Use media queries when the layout needs changes.</li>
+                <li>Optimize images for different devices.</li>
+                <li>Keep text readable on mobile screens.</li>
+                <li>Test using browser developer tools.</li>
+                <li>Avoid unnecessary horizontal scrolling.</li>
+                <li>Prefer mobile-first development.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>16. What You Learned</h2>
+
+            <ul>
+                <li>Responsive web design fundamentals.</li>
+                <li>Viewport meta tag.</li>
+                <li>CSS media queries and breakpoints.</li>
+                <li>Mobile-first design.</li>
+                <li>Responsive images and typography.</li>
+                <li>Responsive Flexbox and Grid layouts.</li>
+                <li>Responsive design best practices.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="grid.html" class="prev-btn">← Previous Lesson</a>
+            <a href="transitions.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

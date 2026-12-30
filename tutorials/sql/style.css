@@ -1,0 +1,838 @@
+
+/* =====================================================
+   INCISIVE PROGRAMMING - SQL COURSE
+   Main Stylesheet
+===================================================== */
+
+:root {
+    --bg: #080d1c;
+    --bg2: #0d1530;
+    --surface: #101a30;
+    --surface2: #14213c;
+
+    --blue: #4f7cff;
+    --cyan: #36d9f5;
+    --purple: #9564ff;
+
+    --white: #f7f9ff;
+    --muted: #a6b0ca;
+
+    --card: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.10);
+
+    --shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+/* =====================================================
+   HEADER / NAVIGATION
+===================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,13,27,.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-navbar {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.site-logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -.6px;
+    white-space: nowrap;
+}
+
+.site-logo span {
+    color: var(--cyan);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.site-nav a {
+    color: #c6cee3;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--cyan);
+}
+
+.site-nav .site-nav-cta {
+    padding: 12px 19px;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(110deg, var(--blue), var(--purple));
+    transition: .3s;
+}
+
+.site-nav .site-nav-cta:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79,124,255,.25);
+}
+
+.site-menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 0 90px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(120,75,255,.2),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 10% 80%,
+            rgba(30,160,255,.13),
+            transparent 40%
+        ),
+        linear-gradient(
+            130deg,
+            #080d1c,
+            #101b3d
+        );
+}
+
+.hero::before {
+    content: "SQL DATABASE TABLE QUERY";
+    position: absolute;
+    top: 45px;
+    left: 3%;
+    color: rgba(255,255,255,.025);
+    font-size: clamp(35px,6vw,75px);
+    font-weight: 900;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 9px 15px;
+
+    border: 1px solid rgba(54,217,245,.25);
+    background: rgba(54,217,245,.08);
+
+    color: var(--cyan);
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,5vw,65px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg,
+        #50dafa,
+        #758bff,
+        #b47aff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 570px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+/* HERO BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 22px;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    transition: .3s;
+}
+
+.primary-btn {
+    background: linear-gradient(
+        110deg,
+        #477dff,
+        #895cff
+    );
+
+    color: white;
+    box-shadow: 0 10px 30px rgba(79,124,255,.2);
+}
+
+.secondary-btn {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.05);
+    color: white;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   SQL CODE VISUAL
+===================================================== */
+
+.sql-visual {
+    position: relative;
+    min-height: 320px;
+
+    display: grid;
+    place-items: center;
+}
+
+.sql-visual::before {
+    content: "";
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    border-radius: 50%;
+    background: rgba(93,91,255,.2);
+
+    filter: blur(70px);
+}
+
+.sql-window {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 27px;
+
+    border: 1px solid rgba(120,140,255,.3);
+    border-radius: 18px;
+
+    background: rgba(12,20,43,.9);
+
+    box-shadow: 0 25px 70px rgba(0,0,0,.3);
+
+    transform: rotate(2deg);
+
+    transition: .4s;
+}
+
+.sql-window:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.window-top {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 25px;
+}
+
+.window-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.sql-window pre {
+    white-space: pre-wrap;
+    color: #a9c5ff;
+    font-size: 13px;
+    line-height: 2;
+    font-family: Consolas, monospace;
+}
+
+.sql-keyword {
+    color: #c49bff;
+}
+
+.sql-string {
+    color: #68e6ad;
+}
+
+.sql-comment {
+    color: #7c8ca9;
+}
+
+/* =====================================================
+   STATS SECTION
+===================================================== */
+
+.stats {
+    background: #0d1530;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    padding: 30px 0;
+}
+
+.stat {
+    text-align: center;
+    border-right: 1px solid var(--border);
+}
+
+.stat:last-child {
+    border: 0;
+}
+
+.stat h2 {
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+.stat p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =====================================================
+   GENERAL SECTIONS
+===================================================== */
+
+.section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 42px;
+}
+
+.section-tag {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px,4vw,40px);
+    margin: 13px 0;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   LEARNING CARDS
+===================================================== */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.learning-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    background: var(--card);
+
+    transition: .3s;
+}
+
+.learning-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(54,217,245,.4);
+    background: rgba(255,255,255,.08);
+}
+
+.learning-icon {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.learning-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.learning-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   LESSONS SECTION
+===================================================== */
+
+.lessons-section {
+    background: linear-gradient(
+        180deg,
+        #0b1125,
+        #080d1c
+    );
+}
+
+.lesson-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.lesson-tools h2 {
+    font-size: 23px;
+}
+
+.search-box {
+    width: min(340px,100%);
+
+    padding: 13px 16px;
+
+    color: white;
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    outline: none;
+
+    transition: .3s;
+}
+
+.search-box::placeholder {
+    color: #7886a5;
+}
+
+.search-box:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(54,217,245,.08);
+}
+
+/* LESSON LIST */
+
+.lesson-list {
+    display: grid;
+    gap: 11px;
+}
+
+.lesson-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 17px 20px;
+
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.035);
+
+    border-radius: 11px;
+
+    transition: .3s;
+}
+
+.lesson-item:hover {
+    border-color: rgba(54,217,245,.4);
+    background: rgba(54,217,245,.045);
+    transform: translateX(4px);
+}
+
+.lesson-number {
+    flex-shrink: 0;
+
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: rgba(79,124,255,.15);
+    color: #8eacff;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.lesson-info {
+    flex: 1;
+}
+
+.lesson-info h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.lesson-info p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.lesson-arrow {
+    color: var(--cyan);
+    font-size: 18px;
+    transition: .3s;
+}
+
+.lesson-item:hover .lesson-arrow {
+    transform: translateX(5px);
+}
+
+.no-results {
+    display: none;
+    color: var(--muted);
+    text-align: center;
+    padding: 30px;
+}
+
+/* =====================================================
+   CTA SECTION
+===================================================== */
+
+.cta-section {
+    padding: 70px 0;
+}
+
+.cta-box {
+    position: relative;
+    overflow: hidden;
+
+    text-align: center;
+    padding: 60px 25px;
+
+    border: 1px solid rgba(130,130,255,.3);
+    border-radius: 20px;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(54,217,245,.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(149,100,255,.2),
+            transparent 35%
+        ),
+        #101a3a;
+}
+
+.cta-box h2 {
+    font-size: clamp(27px,4vw,40px);
+    margin: 15px 0;
+}
+
+.cta-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    padding: 35px 0;
+    background: #060a16;
+    border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.footer-inner p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content,
+.sql-window {
+    animation: fadeUp .8s ease both;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media(max-width:850px) {
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sql-visual {
+        min-height: 260px;
+    }
+
+    .learning-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+
+@media(max-width:650px) {
+
+    .site-navbar {
+        min-height: 70px;
+    }
+
+    .site-logo {
+        font-size: 15px;
+    }
+
+    .site-menu-btn {
+        display: block;
+    }
+
+    .site-nav {
+        display: none;
+
+        position: absolute;
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 23px 5%;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 20px;
+
+        background: #0c142b;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .site-nav.open {
+        display: flex;
+    }
+
+    .site-nav a {
+        padding: 5px 0;
+    }
+
+    .site-nav .site-nav-cta {
+        text-align: center;
+    }
+
+    .hero {
+        padding: 75px 0 55px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 25px 0;
+    }
+
+    .stat:nth-child(2) {
+        border: 0;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .lesson-tools {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .lesson-item {
+        padding: 13px;
+        gap: 11px;
+    }
+
+    .lesson-info h3 {
+        font-size: 12px;
+    }
+
+    .lesson-info p {
+        font-size: 10px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}

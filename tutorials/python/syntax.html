@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Syntax - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html" class="active">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        Python Syntax
+    </div>
+
+    <h1>Python Syntax</h1>
+
+    <p>
+        Python syntax refers to the rules used to write Python programs.
+        These rules define how statements, expressions, variables and
+        code blocks should be structured.
+    </p>
+
+    <div class="js-note">
+        <strong>Why is Python Syntax Important?</strong>
+        <p>
+            Correct syntax helps Python understand your instructions.
+            Incorrect syntax can produce a SyntaxError and prevent
+            the program from running.
+        </p>
+    </div>
+
+    <h2>1. Your First Python Statement</h2>
+
+    <p>
+        The print() function displays information on the screen.
+    </p>
+
+    <pre><code>print("Hello, World!")</code></pre>
+
+    <h3>Output</h3>
+
+    <pre><code>Hello, World!</code></pre>
+
+    <h2>2. Python Indentation</h2>
+
+    <p>
+        Indentation means spaces at the beginning of a code line.
+        Python uses indentation to define code blocks.
+    </p>
+
+    <pre><code>if 10 > 5:
+    print("10 is greater than 5")
+    print("This line belongs to the if block")
+
+print("This line is outside the if block")</code></pre>
+
+    <div class="js-note">
+        <strong>Important Rule</strong>
+        <p>
+            Python commonly uses four spaces for each indentation level.
+            Indentation is required after statements such as if, for,
+            while, class and def.
+        </p>
+    </div>
+
+    <h2>3. Incorrect Indentation</h2>
+
+    <p>Incorrect indentation produces an error.</p>
+
+    <pre><code>if 10 > 5:
+print("Hello")</code></pre>
+
+    <p>Correct version:</p>
+
+    <pre><code>if 10 > 5:
+    print("Hello")</code></pre>
+
+    <h2>4. Python is Case-Sensitive</h2>
+
+    <p>
+        Python treats uppercase and lowercase letters differently.
+    </p>
+
+    <pre><code>name = "Python"
+
+print(name)
+
+# This is different:
+# print(Name)</code></pre>
+
+    <div class="js-demo">
+        <h3>Example</h3>
+        <p><strong>name</strong> and <strong>Name</strong> are two different identifiers.</p>
+    </div>
+
+    <h2>5. Python Statements</h2>
+
+    <p>
+        A statement is an instruction that Python executes.
+    </p>
+
+    <pre><code>name = "Student"
+age = 21
+
+print(name)
+print(age)</code></pre>
+
+    <h2>6. Multiple Statements</h2>
+
+    <p>
+        Normally, each Python statement is written on a separate line.
+    </p>
+
+    <pre><code>first_name = "John"
+last_name = "Smith"
+
+print(first_name)
+print(last_name)</code></pre>
+
+    <p>
+        Python also allows multiple simple statements on one line
+        using semicolons, but separate lines are easier to read.
+    </p>
+
+    <pre><code>x = 10; y = 20; print(x + y)</code></pre>
+
+    <h2>7. Python Variables in Syntax</h2>
+
+    <p>
+        Variables store values that can be used later in a program.
+    </p>
+
+    <pre><code>student = "Alex"
+marks = 95
+
+print(student)
+print(marks)</code></pre>
+
+    <h2>8. Python Expressions</h2>
+
+    <p>
+        An expression is a combination of values, variables and
+        operators that produces a result.
+    </p>
+
+    <pre><code>a = 10
+b = 5
+
+result = a + b
+
+print(result)</code></pre>
+
+    <h2>9. Python Code Blocks</h2>
+
+    <p>
+        A code block is a group of statements that belong together.
+        Indentation identifies the block.
+    </p>
+
+    <pre><code>age = 20
+
+if age >= 18:
+    print("You are an adult")
+    print("You can register")
+
+print("Program completed")</code></pre>
+
+    <h2>10. Python Syntax Practice Editor</h2>
+
+    <p>
+        Try the examples below. Change the values and run the code
+        to understand Python syntax.
+    </p>
+
+    <div class="editor-container">
+
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">name = "Incisive Programming"
+age = 20
+
+if age >= 18:
+    print("Welcome", name)
+    print("You are eligible")
+
+print("Python Syntax Practice")</textarea>
+
+        <h3>Output</h3>
+
+        <pre id="pythonOutput">Your output will appear here.</pre>
+
+    </div>
+
+    <h2>11. Common Python Syntax Errors</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Error</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SyntaxError</td>
+                    <td>Python statement has invalid syntax.</td>
+                </tr>
+                <tr>
+                    <td>IndentationError</td>
+                    <td>Code block indentation is incorrect.</td>
+                </tr>
+                <tr>
+                    <td>NameError</td>
+                    <td>An undefined variable or name is used.</td>
+                </tr>
+                <tr>
+                    <td>TypeError</td>
+                    <td>An operation uses incompatible types.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>12. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>Basic Python syntax.</li>
+        <li>How to use print().</li>
+        <li>Python indentation rules.</li>
+        <li>Case-sensitive identifiers.</li>
+        <li>Python statements and expressions.</li>
+        <li>How Python code blocks work.</li>
+        <li>Common syntax errors.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="installation.html">← Previous: Installation</a>
+        <a href="comments.html">Next: Python Comments →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

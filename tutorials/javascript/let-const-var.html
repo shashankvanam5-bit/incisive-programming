@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Let, Const and Var - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html" class="active">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Let, Const and Var
+    </div>
+
+    <h1>JavaScript Let, Const and Var</h1>
+
+    <p>
+        JavaScript provides three keywords to declare variables:
+        <strong>var, let and const.</strong>
+        Each keyword has different rules for reassignment and scope.
+    </p>
+
+    <section>
+        <h2>1. The var Keyword</h2>
+
+        <p>
+            The var keyword is used to declare a variable.
+            Variables declared with var can be reassigned and redeclared
+            within the same scope.
+        </p>
+
+        <pre><code>var name = "Ravi";
+
+console.log(name);
+
+name = "Kiran";
+
+console.log(name);
+
+var name = "Arun";
+
+console.log(name);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Ravi
+Kiran
+Arun</code></pre>
+    </section>
+
+    <section>
+        <h2>2. The let Keyword</h2>
+
+        <p>
+            The let keyword declares a block-scoped variable.
+            You can change its value, but you cannot redeclare the
+            same variable in the same scope.
+        </p>
+
+        <pre><code>let age = 25;
+
+console.log(age);
+
+age = 30;
+
+console.log(age);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>25
+30</code></pre>
+
+        <div class="js-note">
+            <strong>Remember:</strong> let allows reassignment,
+            but not redeclaration in the same scope.
+        </div>
+    </section>
+
+    <section>
+        <h2>3. The const Keyword</h2>
+
+        <p>
+            The const keyword declares a block-scoped variable
+            that cannot be reassigned after initialization.
+            It must be given a value when declared.
+        </p>
+
+        <pre><code>const country = "India";
+
+console.log(country);
+
+// This would cause an error:
+// country = "USA";</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>India</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Difference Between var, let and const</h2>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>var</th>
+                        <th>let</th>
+                        <th>const</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Reassignment</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>Redeclaration in same scope</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>Block scope</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Must initialize when declared</td>
+                        <td>No</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Understanding Block Scope</h2>
+
+        <p>
+            Variables declared with let and const are available only
+            inside the block where they are declared.
+        </p>
+
+        <pre><code>{
+    let city = "Hyderabad";
+    const country = "India";
+
+    console.log(city);
+    console.log(country);
+}
+
+// city and country are not accessible here.</code></pre>
+
+        <p>Output inside the block:</p>
+
+        <pre><code>Hyderabad
+India</code></pre>
+    </section>
+
+    <section>
+        <h2>6. const with Objects</h2>
+
+        <p>
+            A const object cannot be reassigned to another object,
+            but its properties can be changed.
+        </p>
+
+        <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+student.age = 23;
+
+console.log(student.name);
+console.log(student.age);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Ravi
+23</code></pre>
+    </section>
+
+    <section>
+        <h2>7. Try It Yourself</h2>
+
+        <p>
+            Run the code and change the values to understand
+            var, let and const.
+        </p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">var employee = "Ravi";
+let age = 25;
+const company = "Incisive Programming";
+
+console.log("Employee:", employee);
+console.log("Age:", age);
+console.log("Company:", company);
+
+age = 26;
+employee = "Kiran";
+
+console.log("Updated Employee:", employee);
+console.log("Updated Age:", age);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>8. Best Practices</h2>
+
+        <ul class="learning-list">
+            <li>Prefer const when a variable does not need reassignment.</li>
+            <li>Use let when a variable needs reassignment.</li>
+            <li>Avoid using var in modern JavaScript code.</li>
+            <li>Use meaningful variable names.</li>
+            <li>Remember that let and const are block-scoped.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>9. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>var can be reassigned and redeclared.</li>
+            <li>let can be reassigned but not redeclared in the same scope.</li>
+            <li>const cannot be reassigned.</li>
+            <li>let and const have block scope.</li>
+            <li>const objects can have their properties modified.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="variables.html" class="prev-btn">← Previous Lesson</a>
+        <a href="data-types.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

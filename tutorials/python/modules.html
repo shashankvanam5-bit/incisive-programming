@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Modules - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html" class="active">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Python Modules
+    </div>
+
+    <h1>Python Modules</h1>
+
+    <p>
+        A Python module is a file containing Python code such as functions,
+        variables and classes. Modules help organize code and allow you
+        to reuse functionality across programs.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> Python modules can be built-in modules,
+        your own modules, or third-party modules installed separately.
+    </div>
+
+    <h2>1. What is a Module?</h2>
+
+    <p>
+        A module is a Python file with the <code>.py</code> extension.
+        You can import it into another Python program and use its code.
+    </p>
+
+    <pre class="code-block"><code># Example: math module
+
+import math
+
+print(math.sqrt(25))
+print(math.pi)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>5.0
+3.141592653589793</code></pre>
+
+    <h2>2. Importing a Module</h2>
+
+    <p>
+        Use the import keyword to load a module.
+        Access its functions and variables using dot notation.
+    </p>
+
+    <pre class="code-block"><code>import math
+
+result = math.factorial(5)
+
+print(result)</code></pre>
+
+    <p><strong>Output:</strong> 120</p>
+
+    <h2>3. Importing Specific Functions</h2>
+
+    <p>
+        Use from and import to import only the required function
+        or variable from a module.
+    </p>
+
+    <pre class="code-block"><code>from math import sqrt, pow
+
+print(sqrt(64))
+print(pow(2, 3))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>8.0
+8.0</code></pre>
+
+    <h2>4. Using an Alias</h2>
+
+    <p>
+        You can give a module a shorter name using the as keyword.
+    </p>
+
+    <pre class="code-block"><code>import math as m
+
+print(m.sqrt(81))
+print(m.pi)</code></pre>
+
+    <h2>5. Python Built-in Modules</h2>
+
+    <p>
+        Python includes many modules that provide ready-to-use functionality.
+    </p>
+
+    <h3>Math Module</h3>
+
+    <pre class="code-block"><code>import math
+
+print(math.sqrt(36))
+print(math.ceil(4.2))
+print(math.floor(4.8))</code></pre>
+
+    <h3>Random Module</h3>
+
+    <pre class="code-block"><code>import random
+
+print(random.randint(1, 10))
+print(random.choice(["Red", "Blue", "Green"]))</code></pre>
+
+    <h3>Datetime Module</h3>
+
+    <pre class="code-block"><code>import datetime
+
+today = datetime.date.today()
+
+print(today)</code></pre>
+
+    <h3>Platform Module</h3>
+
+    <pre class="code-block"><code>import platform
+
+print(platform.python_version())
+print(platform.system())</code></pre>
+
+    <h2>6. Creating Your Own Module</h2>
+
+    <p>
+        You can create a Python file and import it into another file.
+    </p>
+
+    <p><strong>Step 1:</strong> Create a file named <code>calculator.py</code>.</p>
+
+    <pre class="code-block"><code>def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b</code></pre>
+
+    <p><strong>Step 2:</strong> Create another file named <code>main.py</code>.</p>
+
+    <pre class="code-block"><code>import calculator
+
+print(calculator.add(10, 20))
+print(calculator.subtract(20, 5))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>30
+15</code></pre>
+
+    <div class="js-note">
+        <strong>Important:</strong> The two files should be in the same directory
+        for this simple import example to work without additional package setup.
+    </div>
+
+    <h2>7. The dir() Function</h2>
+
+    <p>
+        The dir() function lists names defined in a module or available
+        on an object.
+    </p>
+
+    <pre class="code-block"><code>import math
+
+print(dir(math))</code></pre>
+
+    <h2>8. The __name__ Variable</h2>
+
+    <p>
+        Python sets the special variable <code>__name__</code> to
+        <code>"__main__"</code> when a file is run directly.
+        This is useful for separating reusable code from code that
+        should run only when the file is executed directly.
+    </p>
+
+    <pre class="code-block"><code>def greet():
+    print("Hello Python")
+
+if __name__ == "__main__":
+    greet()</code></pre>
+
+    <h2>9. Installing Third-Party Modules</h2>
+
+    <p>
+        Third-party packages can be installed using pip, Python's
+        package installer.
+    </p>
+
+    <pre class="code-block"><code>python -m pip install requests</code></pre>
+
+    <p>
+        After installation, you can import the package in your Python program.
+    </p>
+
+    <pre class="code-block"><code>import requests
+
+print("Requests package imported")</code></pre>
+
+    <div class="js-note">
+        <strong>Note:</strong> The browser-based Python editor on this website
+        may not support installing packages with pip. Run installation
+        commands in your local terminal.
+    </div>
+
+    <h2>10. Try It Yourself</h2>
+
+    <p>
+        Use the math module to calculate square roots, powers
+        and factorials.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">import math
+
+number = 49
+
+print("Square Root:", math.sqrt(number))
+print("Power:", math.pow(2, 3))
+print("Factorial:", math.factorial(5))</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>11. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>A module is a Python file containing reusable code.</li>
+        <li>Use import to load a module.</li>
+        <li>Use from and import to load specific items.</li>
+        <li>Use as to create an alias.</li>
+        <li>Python provides many built-in modules.</li>
+        <li>You can create your own modules.</li>
+        <li>Use pip to install third-party packages.</li>
+        <li>Use __name__ to identify direct execution of a Python file.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="iterators.html">← Previous: Python Iterators</a>
+        <a href="dates.html">Next: Python Dates →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

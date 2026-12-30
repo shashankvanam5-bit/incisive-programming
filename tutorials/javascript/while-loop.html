@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript While Loop - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html" class="active">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / While Loop
+        </div>
+
+        <h1>JavaScript While Loop</h1>
+
+        <p>
+            The JavaScript while loop repeatedly executes a block of code
+            as long as a specified condition is true.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What is a while loop?</li>
+                <li>While loop syntax and execution</li>
+                <li>Do while loop</li>
+                <li>Difference between while and do while</li>
+                <li>Break and continue statements</li>
+                <li>Real-world examples and practice</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What is a While Loop?</h2>
+
+            <p>
+                A while loop checks a condition before executing its code.
+                If the condition is true, the code runs. This process
+                repeats until the condition becomes false.
+            </p>
+
+            <pre><code>while (condition) {
+    // Code to execute
+}</code></pre>
+
+            <p>Example:</p>
+
+            <pre><code>let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                1<br>2<br>3<br>4<br>5
+            </div>
+        </section>
+
+        <section>
+            <h2>2. How Does a While Loop Work?</h2>
+
+            <ol class="learning-list">
+                <li>Initialize a variable.</li>
+                <li>Check the condition.</li>
+                <li>If true, execute the loop body.</li>
+                <li>Update the variable.</li>
+                <li>Check the condition again.</li>
+                <li>Stop when the condition becomes false.</li>
+            </ol>
+
+            <pre><code>let count = 1;
+
+while (count <= 3) {
+    console.log("Count:", count);
+    count++;
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Count: 1<br>
+                Count: 2<br>
+                Count: 3
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Print Numbers from 1 to 10</h2>
+
+            <pre><code>let number = 1;
+
+while (number <= 10) {
+    console.log(number);
+    number++;
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Reverse Counting</h2>
+
+            <p>
+                We can use a while loop to print numbers in reverse order.
+            </p>
+
+            <pre><code>let number = 10;
+
+while (number >= 1) {
+    console.log(number);
+    number--;
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Sum of Numbers Using While Loop</h2>
+
+            <pre><code>let number = 1;
+let sum = 0;
+
+while (number <= 10) {
+    sum = sum + number;
+    number++;
+}
+
+console.log("Total:", sum);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Total: 55</div>
+        </section>
+
+        <section>
+            <h2>6. JavaScript Do While Loop</h2>
+
+            <p>
+                The do while loop executes its code block first and
+                checks the condition afterward. Therefore, it always
+                executes at least once.
+            </p>
+
+            <pre><code>do {
+    // Code to execute
+} while (condition);</code></pre>
+
+            <h3>Example</h3>
+
+            <pre><code>let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                1<br>2<br>3<br>4<br>5
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Do While Executes at Least Once</h2>
+
+            <p>
+                Even when the condition is initially false, the do while
+                loop executes once before checking it.
+            </p>
+
+            <pre><code>let number = 10;
+
+do {
+    console.log("Hello JavaScript");
+} while (number < 5);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Hello JavaScript</div>
+        </section>
+
+        <section>
+            <h2>8. While Loop vs Do While Loop</h2>
+
+            | While Loop | Do While Loop |
+            |---|---|
+            | Checks condition first | Executes code first |
+            | May execute zero times | Executes at least once |
+            | Condition is at the beginning | Condition is at the end |
+            | No semicolon after the while block | Semicolon after while condition |
+
+        </section>
+
+        <section>
+            <h2>9. Break Statement in While Loop</h2>
+
+            <p>
+                The break statement immediately terminates the loop.
+            </p>
+
+            <pre><code>let i = 1;
+
+while (i <= 10) {
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+    i++;
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">1, 2, 3, 4</div>
+        </section>
+
+        <section>
+            <h2>10. Continue Statement in While Loop</h2>
+
+            <p>
+                The continue statement skips the current iteration.
+                Make sure the loop variable is updated before continuing,
+                otherwise the loop may never finish.
+            </p>
+
+            <pre><code>let i = 0;
+
+while (i < 5) {
+    i++;
+
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">1, 2, 4, 5</div>
+        </section>
+
+        <section>
+            <h2>11. Infinite While Loop</h2>
+
+            <p>
+                A while loop becomes infinite when its condition never
+                becomes false.
+            </p>
+
+            <pre><code>// Do not run this example.
+
+while (true) {
+    console.log("Running...");
+}</code></pre>
+
+            <div class="js-note">
+                <strong>Important:</strong>
+                Always update the variable or provide a valid stopping
+                condition. An infinite loop can make the browser unresponsive.
+            </div>
+        </section>
+
+        <section>
+            <h2>12. Live JavaScript Editor</h2>
+
+            <p>
+                Try changing the starting number and condition.
+                Click Run Code to see the result.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">let number = 1;
+
+while (number <= 5) {
+    console.log("Number:", number);
+    number++;
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Print numbers from 1 to 20 using a while loop.</li>
+                <li>Print numbers from 20 to 1.</li>
+                <li>Print even numbers from 1 to 50.</li>
+                <li>Calculate the sum of numbers from 1 to 100.</li>
+                <li>Print the multiplication table of 8.</li>
+                <li>Use do while to print a message five times.</li>
+                <li>Use break to stop when the number reaches 6.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>14. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>While checks the condition before executing.</li>
+                <li>Do while executes at least once.</li>
+                <li>Update loop variables to avoid infinite loops.</li>
+                <li>Break stops the loop immediately.</li>
+                <li>Continue skips the current iteration.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="for-loop.html" class="prev-btn">← Previous Lesson</a>
+            <a href="functions.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

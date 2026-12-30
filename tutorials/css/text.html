@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Text - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html" class="active">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Text
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Text</h1>
+            <p>
+                CSS Text properties control the appearance, alignment,
+                spacing and decoration of text on a webpage.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:40%"></div>
+            </div>
+            <p>Lesson 12 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What are CSS Text Properties?</h2>
+            <p>
+                CSS provides text properties to make content readable,
+                attractive and properly aligned.
+            </p>
+
+            <ul class="learning-list">
+                <li>Text color</li>
+                <li>Text alignment</li>
+                <li>Text decoration</li>
+                <li>Text transformation</li>
+                <li>Text indentation</li>
+                <li>Letter and word spacing</li>
+                <li>Line height</li>
+                <li>Text shadow</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Text Color</h2>
+            <p>
+                The <code>color</code> property changes the color of text.
+            </p>
+
+            <pre><code>h1 {
+    color: blue;
+}
+
+p {
+    color: #334155;
+}</code></pre>
+
+            <div style="padding:20px;background:#f8fafc;">
+                <h3 style="color:blue;">Blue Heading</h3>
+                <p style="color:#334155;">This paragraph uses dark slate text.</p>
+                <p style="color:#dc2626;">This paragraph uses red text.</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Text Alignment</h2>
+            <p>
+                The <code>text-align</code> property controls horizontal
+                alignment of inline content inside an element.
+            </p>
+
+            <pre><code>.left {
+    text-align: left;
+}
+
+.center {
+    text-align: center;
+}
+
+.right {
+    text-align: right;
+}
+
+.justify {
+    text-align: justify;
+}</code></pre>
+
+            <div style="background:#eff6ff;padding:15px;border-radius:8px;">
+                <p style="text-align:left;">This text is left aligned.</p>
+                <p style="text-align:center;">This text is center aligned.</p>
+                <p style="text-align:right;">This text is right aligned.</p>
+                <p style="text-align:justify;">
+                    This paragraph demonstrates justified text alignment.
+                    The browser adjusts spacing between words so that the
+                    lines align with both the left and right edges.
+                </p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Text Decoration</h2>
+            <p>
+                The <code>text-decoration</code> property adds or removes
+                decorative lines on text.
+            </p>
+
+            <pre><code>.underline {
+    text-decoration: underline;
+}
+
+.overline {
+    text-decoration: overline;
+}
+
+.line-through {
+    text-decoration: line-through;
+}
+
+.none {
+    text-decoration: none;
+}</code></pre>
+
+            <div style="padding:15px;background:#f8fafc;">
+                <p style="text-decoration:underline;">Underlined Text</p>
+                <p style="text-decoration:overline;">Overlined Text</p>
+                <p style="text-decoration:line-through;">Line Through Text</p>
+                <p style="text-decoration:none;">Text without decoration</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Text Decoration Color and Style</h2>
+            <p>
+                You can customize the decoration line's color, style and thickness.
+            </p>
+
+            <pre><code>.example {
+    text-decoration-line: underline;
+    text-decoration-color: red;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 3px;
+}</code></pre>
+
+            <p style="text-decoration:underline wavy red 3px;">
+                Wavy red underline example
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Text Transformation</h2>
+            <p>
+                The <code>text-transform</code> property changes the capitalization
+                displayed by the browser.
+            </p>
+
+            <pre><code>.uppercase {
+    text-transform: uppercase;
+}
+
+.lowercase {
+    text-transform: lowercase;
+}
+
+.capitalize {
+    text-transform: capitalize;
+}</code></pre>
+
+            <div style="padding:15px;background:#eff6ff;">
+                <p style="text-transform:uppercase;">welcome to css</p>
+                <p style="text-transform:lowercase;">WELCOME TO CSS</p>
+                <p style="text-transform:capitalize;">welcome to css tutorial</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Text Indentation</h2>
+            <p>
+                The <code>text-indent</code> property sets the indentation
+                of the first line of a text block.
+            </p>
+
+            <pre><code>p {
+    text-indent: 40px;
+}</code></pre>
+
+            <p style="text-indent:40px;background:#f1f5f9;padding:15px;">
+                This paragraph has a 40px first-line indentation.
+                The following lines start at the normal left edge of
+                the paragraph content area.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Letter Spacing</h2>
+            <p>
+                The <code>letter-spacing</code> property controls the
+                space between characters.
+            </p>
+
+            <pre><code>.normal {
+    letter-spacing: normal;
+}
+
+.wide {
+    letter-spacing: 5px;
+}
+
+.tight {
+    letter-spacing: -1px;
+}</code></pre>
+
+            <div style="padding:15px;background:#f8fafc;">
+                <p style="letter-spacing:normal;">Normal Letter Spacing</p>
+                <p style="letter-spacing:5px;">Wide Letter Spacing</p>
+                <p style="letter-spacing:-1px;">Tight Letter Spacing</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Word Spacing</h2>
+            <p>
+                The <code>word-spacing</code> property controls the distance
+                between words.
+            </p>
+
+            <pre><code>p {
+    word-spacing: 10px;
+}</code></pre>
+
+            <p style="word-spacing:10px;background:#eff6ff;padding:15px;">
+                Learn CSS text properties with practical examples.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Line Height</h2>
+            <p>
+                The <code>line-height</code> property controls the distance
+                between lines of text.
+            </p>
+
+            <pre><code>.paragraph {
+    line-height: 1.8;
+}</code></pre>
+
+            <div style="background:#eff6ff;padding:15px;">
+                <p style="line-height:1.8;">
+                    CSS makes webpages attractive and readable.
+                    Line height provides comfortable vertical spacing
+                    between lines of a paragraph. It is useful for
+                    articles, tutorials and long-form content.
+                </p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Text Shadow</h2>
+            <p>
+                The <code>text-shadow</code> property adds a shadow behind text.
+            </p>
+
+            <pre><code>h2 {
+    text-shadow: 2px 2px 4px gray;
+}</code></pre>
+
+            <h2 style="text-shadow:2px 2px 4px #94a3b8;color:#2563eb;">
+                CSS Text Shadow
+            </h2>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Text Direction</h2>
+            <p>
+                The <code>direction</code> property sets the direction
+                of text flow.
+            </p>
+
+            <pre><code>.ltr {
+    direction: ltr;
+}
+
+.rtl {
+    direction: rtl;
+}</code></pre>
+
+            <p style="direction:ltr;">Left to Right text direction.</p>
+            <p style="direction:rtl;">Right to Left text direction.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. White Space</h2>
+            <p>
+                The <code>white-space</code> property controls how spaces
+                and line breaks are handled.
+            </p>
+
+            <pre><code>.normal {
+    white-space: normal;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.pre {
+    white-space: pre;
+}</code></pre>
+
+            <div style="padding:15px;background:#eff6ff;">
+                <p style="white-space:normal;">
+                    Normal white space allows text to wrap automatically
+                    according to the available width.
+                </p>
+                <p style="white-space:nowrap;overflow:auto;">
+                    No wrapping: this text stays on one line.
+                </p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>14. Text Overflow</h2>
+            <p>
+                The <code>text-overflow</code> property controls how hidden
+                overflowing inline text is represented.
+            </p>
+
+            <pre><code>.text {
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}</code></pre>
+
+            <div style="width:250px;max-width:100%;white-space:nowrap;
+                        overflow:hidden;text-overflow:ellipsis;
+                        background:#dbeafe;padding:15px;">
+                This is a long text example demonstrating text overflow with ellipsis.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>15. CSS Text Properties Reference</h2>
+
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr><td>color</td><td>Changes text color</td></tr>
+                <tr><td>text-align</td><td>Aligns text horizontally</td></tr>
+                <tr><td>text-decoration</td><td>Adds decorative lines</td></tr>
+                <tr><td>text-transform</td><td>Changes capitalization</td></tr>
+                <tr><td>text-indent</td><td>Indents the first line</td></tr>
+                <tr><td>letter-spacing</td><td>Controls character spacing</td></tr>
+                <tr><td>word-spacing</td><td>Controls word spacing</td></tr>
+                <tr><td>line-height</td><td>Controls line spacing</td></tr>
+                <tr><td>text-shadow</td><td>Adds a text shadow</td></tr>
+                <tr><td>white-space</td><td>Controls whitespace handling</td></tr>
+                <tr><td>text-overflow</td><td>Controls overflowing text display</td></tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>16. Try It Yourself - Live CSS Editor</h2>
+            <p>Change the CSS properties and click Run Code.</p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    color: #2563eb;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 3px #cbd5e1;
+}
+
+p {
+    color: #334155;
+    line-height: 1.8;
+    word-spacing: 3px;
+    text-align: justify;
+    text-indent: 30px;
+}
+
+.highlight {
+    text-decoration: underline wavy red 2px;
+}
+</style>
+</head>
+<body>
+
+<h1>CSS Text Properties</h1>
+
+<p>
+    CSS provides many properties to control text appearance.
+    You can change alignment, color, spacing, decoration and
+    other visual characteristics.
+</p>
+
+<p class="highlight">
+    Practice CSS text properties to improve your web design skills.
+</p>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Text Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>Text color and alignment.</li>
+                <li>Text decoration and transformation.</li>
+                <li>Text indentation and spacing.</li>
+                <li>Line height and text shadow.</li>
+                <li>Text direction and white-space.</li>
+                <li>Text overflow handling.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="box-model.html">← Previous: CSS Box Model</a>
+            <a href="fonts.html">Next: CSS Fonts →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Functions - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html" class="active">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Python Functions
+    </div>
+
+    <h1>Python Functions</h1>
+
+    <p>
+        A function is a reusable block of code that performs a particular task.
+        Functions help organize programs, reduce repeated code, and make
+        applications easier to maintain.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> Write the function once and call it whenever
+        you need to execute its code.
+    </div>
+
+    <h2>1. What is a Function?</h2>
+
+    <p>
+        A function is a group of statements that performs a specific operation.
+        Python provides built-in functions such as print(), len() and type().
+        You can also create your own functions.
+    </p>
+
+    <h2>2. Function Syntax</h2>
+
+    <pre class="code-block"><code>def function_name():
+    # Function body</code></pre>
+
+    <ul class="learning-list">
+        <li><strong>def:</strong> Keyword used to define a function.</li>
+        <li><strong>function_name:</strong> Name given to the function.</li>
+        <li><strong>Parentheses:</strong> Used to hold parameters.</li>
+        <li><strong>Colon:</strong> Marks the beginning of the function body.</li>
+        <li><strong>Indentation:</strong> Defines the statements inside the function.</li>
+    </ul>
+
+    <h2>3. Creating a Function</h2>
+
+    <p>Let's create a simple function that displays a welcome message.</p>
+
+    <pre class="code-block"><code>def welcome():
+    print("Welcome to Python!")
+
+welcome()</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Welcome to Python!</code></pre>
+
+    <h2>4. Calling a Function</h2>
+
+    <p>
+        Defining a function does not execute its code.
+        You must call the function using its name followed by parentheses.
+    </p>
+
+    <pre class="code-block"><code>def greet():
+    print("Hello!")
+
+greet()
+greet()
+greet()</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Hello!
+Hello!
+Hello!</code></pre>
+
+    <h2>5. Function with Parameters</h2>
+
+    <p>
+        Parameters are variables listed in a function definition.
+        They allow you to pass information into a function.
+    </p>
+
+    <pre class="code-block"><code>def greet(name):
+    print("Hello", name)
+
+greet("Rahul")
+greet("Priya")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Hello Rahul
+Hello Priya</code></pre>
+
+    <h2>6. Function with Return Statement</h2>
+
+    <p>
+        The return statement sends a result back to the code that called
+        the function.
+    </p>
+
+    <pre class="code-block"><code>def add():
+    return 10 + 20
+
+result = add()
+print(result)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>30</code></pre>
+
+    <h2>7. Function with Multiple Parameters</h2>
+
+    <pre class="code-block"><code>def add(a, b):
+    result = a + b
+    print("Sum:", result)
+
+add(10, 20)
+add(50, 30)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Sum: 30
+Sum: 80</code></pre>
+
+    <h2>8. Default Parameter Value</h2>
+
+    <p>
+        You can assign a default value to a parameter.
+        If the caller does not provide that argument, Python uses the default.
+    </p>
+
+    <pre class="code-block"><code>def greet(name="Guest"):
+    print("Welcome", name)
+
+greet()
+greet("Arun")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Welcome Guest
+Welcome Arun</code></pre>
+
+    <h2>9. The pass Statement</h2>
+
+    <p>
+        The pass statement is used when a function is defined but
+        its implementation is not ready yet.
+    </p>
+
+    <pre class="code-block"><code>def my_function():
+    pass
+
+print("Program continues")</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Program continues</code></pre>
+
+    <h2>10. Local Variables in Functions</h2>
+
+    <p>
+        A variable created inside a function is generally local to that
+        function. It cannot normally be accessed outside the function.
+    </p>
+
+    <pre class="code-block"><code>def calculate():
+    total = 100
+    print("Total:", total)
+
+calculate()</code></pre>
+
+    <p><strong>Output:</strong> Total: 100</p>
+
+    <h2>11. Try It Yourself</h2>
+
+    <p>
+        Create a function that calculates the square of a number.
+        Change the value of number and run the program.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">def square(number):
+    return number * number
+
+result = square(5)
+
+print("Square:", result)</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>12. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Use the def keyword to create a function.</li>
+        <li>Call a function using its name and parentheses.</li>
+        <li>Parameters receive values passed to a function.</li>
+        <li>Use return to send a result back.</li>
+        <li>Default values make parameters optional.</li>
+        <li>Indentation is required inside a function.</li>
+        <li>Functions help reuse code and organize programs.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="for-loop.html">← Previous: For Loop</a>
+        <a href="arguments.html">Next: Function Arguments →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

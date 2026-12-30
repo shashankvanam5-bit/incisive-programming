@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Editors - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+
+        <a href="index.html">01. Introduction to JavaScript</a>
+        <a href="editors.html" class="active">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. JavaScript Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="break-continue.html">19. Break and Continue</a>
+        <a href="functions.html">20. JavaScript Functions</a>
+        <a href="parameters.html">21. Function Parameters</a>
+        <a href="arrow-functions.html">22. Arrow Functions</a>
+        <a href="arrays.html">23. JavaScript Arrays</a>
+        <a href="array-methods.html">24. Array Methods</a>
+        <a href="objects.html">25. JavaScript Objects</a>
+        <a href="object-methods.html">26. Object Methods</a>
+        <a href="events.html">27. JavaScript Events</a>
+        <a href="dom.html">28. JavaScript DOM</a>
+        <a href="dom-manipulation.html">29. DOM Manipulation</a>
+        <a href="best-practices.html">30. JavaScript Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / Tutorials / JavaScript / Editors
+        </div>
+
+        <h1>Lesson 02: JavaScript Editors</h1>
+
+        <p>
+            A JavaScript editor is a software tool used to write,
+            edit, debug, and execute JavaScript programs.
+            Developers use code editors and development environments
+            to build websites and applications.
+        </p>
+
+        <div class="js-note">
+            <strong>Learning Goal:</strong>
+            Understand different JavaScript editors and learn
+            how to write and execute JavaScript using VS Code
+            and browser developer tools.
+        </div>
+
+        <section id="what-is-editor">
+            <h2>1. What is a JavaScript Editor?</h2>
+
+            <p>
+                A code editor provides an environment where developers
+                can write and manage programming code.
+            </p>
+
+            <p>Common editor features include:</p>
+
+            <ul class="learning-list">
+                <li>Syntax highlighting.</li>
+                <li>Code suggestions and autocomplete.</li>
+                <li>Automatic indentation.</li>
+                <li>Error detection.</li>
+                <li>Code formatting.</li>
+                <li>Debugging support.</li>
+                <li>Extensions and plugins.</li>
+            </ul>
+        </section>
+
+        <section id="vscode">
+            <h2>2. Visual Studio Code (VS Code)</h2>
+
+            <p>
+                <strong>Visual Studio Code</strong> is a free code editor
+                developed by Microsoft. It supports JavaScript,
+                HTML, CSS, Python, PHP, and many other languages.
+            </p>
+
+            <h3>Features of VS Code</h3>
+
+            <ul class="learning-list">
+                <li>IntelliSense code completion.</li>
+                <li>Syntax highlighting.</li>
+                <li>Integrated terminal.</li>
+                <li>Extensions marketplace.</li>
+                <li>Git integration.</li>
+                <li>Debugging tools.</li>
+            </ul>
+
+            <h3>How to create a JavaScript file</h3>
+
+            <ol class="learning-list">
+                <li>Open Visual Studio Code.</li>
+                <li>Open your project folder.</li>
+                <li>Create a new file named <code>script.js</code>.</li>
+                <li>Write your JavaScript code.</li>
+                <li>Save the file using Ctrl + S.</li>
+            </ol>
+
+            <pre><code>console.log("Hello from VS Code!");</code></pre>
+
+            <div class="js-note">
+                <strong>Tip:</strong>
+                A file ending in <code>.js</code> is a JavaScript file.
+            </div>
+        </section>
+
+        <section id="browser">
+            <h2>3. Browser Developer Console</h2>
+
+            <p>
+                Modern browsers provide developer tools that allow
+                developers to execute JavaScript directly.
+            </p>
+
+            <h3>How to open Chrome Console</h3>
+
+            <ol class="learning-list">
+                <li>Open Google Chrome.</li>
+                <li>Open any webpage.</li>
+                <li>Press F12.</li>
+                <li>Select the Console tab.</li>
+                <li>Type JavaScript code and press Enter.</li>
+            </ol>
+
+            <pre><code>console.log("Hello World!");
+
+2 + 3
+
+alert("Welcome to JavaScript!");</code></pre>
+
+            <div class="js-demo">
+                <h3>Try Browser Console Example</h3>
+
+                <button class="demo-button"
+                        onclick="consoleExample()">
+                    Run Console Example
+                </button>
+
+                <p>Open browser Developer Tools → Console to see output.</p>
+            </div>
+        </section>
+
+        <section id="node">
+            <h2>4. Node.js Environment</h2>
+
+            <p>
+                Node.js is a JavaScript runtime environment that allows
+                JavaScript code to run outside a web browser.
+            </p>
+
+            <h3>Check Node.js installation</h3>
+
+            <p>Open the VS Code terminal or PowerShell:</p>
+
+            <pre><code>node -v</code></pre>
+
+            <p>Check npm version:</p>
+
+            <pre><code>npm -v</code></pre>
+
+            <h3>Create a JavaScript file</h3>
+
+            <p>Create a file named <code>app.js</code>.</p>
+
+            <pre><code>console.log("Hello from Node.js!");
+
+let a = 10;
+let b = 20;
+
+console.log("Total:", a + b);</code></pre>
+
+            <h3>Run the JavaScript file</h3>
+
+            <pre><code>node app.js</code></pre>
+
+            <div class="js-note">
+                Node.js is useful for backend development,
+                APIs, automation, and server-side applications.
+            </div>
+        </section>
+
+        <section id="online-editors">
+            <h2>5. Online JavaScript Editors</h2>
+
+            <p>
+                Online editors allow you to write and test
+                JavaScript without installing a local editor.
+            </p>
+
+            <ul class="learning-list">
+                <li>
+                    <strong>CodePen:</strong>
+                    <a href="https://codepen.io/" target="_blank" rel="noopener">
+                        Open CodePen
+                    </a>
+                </li>
+                <li>
+                    <strong>JSFiddle:</strong>
+                    <a href="https://jsfiddle.net/" target="_blank" rel="noopener">
+                        Open JSFiddle
+                    </a>
+                </li>
+                <li>
+                    <strong>PlayCode:</strong>
+                    <a href="https://playcode.io/" target="_blank" rel="noopener">
+                        Open PlayCode
+                    </a>
+                </li>
+                <li>
+                    <strong>StackBlitz:</strong>
+                    <a href="https://stackblitz.com/" target="_blank" rel="noopener">
+                        Open StackBlitz
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section id="html-connection">
+            <h2>6. Connect JavaScript with HTML</h2>
+
+            <p>
+                JavaScript can be connected to an HTML document
+                using the script tag.
+            </p>
+
+            <h3>HTML file: index.html</h3>
+
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;title&gt;JavaScript Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;My First JavaScript Page&lt;/h1&gt;
+
+    &lt;script src="script.js" defer&gt;&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h3>JavaScript file: script.js</h3>
+
+            <pre><code>console.log("JavaScript connected successfully!");
+
+alert("Welcome to JavaScript!");</code></pre>
+
+            <p>
+                The <code>defer</code> attribute tells the browser
+                to execute the external script after the HTML has
+                been parsed.
+            </p>
+        </section>
+
+        <section id="first-program">
+            <h2>7. Write Your First Program in VS Code</h2>
+
+            <p>
+                Follow these steps to run a JavaScript program
+                using VS Code and Node.js.
+            </p>
+
+            <ol class="learning-list">
+                <li>Open VS Code.</li>
+                <li>Create a folder named JavaScript-Practice.</li>
+                <li>Create a file named app.js.</li>
+                <li>Write the JavaScript program.</li>
+                <li>Save the file.</li>
+                <li>Open the integrated terminal.</li>
+                <li>Execute <code>node app.js</code>.</li>
+            </ol>
+
+            <pre><code>console.log("My First Program");
+
+let name = "Student";
+
+console.log("Hello " + name);</code></pre>
+        </section>
+
+        <section id="editor-practice">
+            <h2>8. Try It Yourself – JavaScript Editor</h2>
+
+            <p>
+                Write JavaScript code and click Run Code.
+                Your output will appear in the preview below.
+            </p>
+
+            <div class="editor-container">
+
+                <textarea id="codeEditor"
+                          class="editor"
+                          spellcheck="false">console.log("Hello World!");
+
+let name = "Incisive Programming";
+
+console.log("Welcome to " + name);
+
+let a = 10;
+let b = 20;
+
+console.log("Total:", a + b);
+
+document.getElementById("result").textContent =
+    "JavaScript is working successfully!";</textarea>
+
+                <button id="runBtn" type="button">
+                    Run Code
+                </button>
+
+                <iframe id="outputFrame"
+                        title="JavaScript editor output"
+                        sandbox="allow-scripts"></iframe>
+            </div>
+        </section>
+
+        <section id="summary">
+            <h2>9. Lesson Summary</h2>
+
+            <ul class="learning-list">
+                <li>Code editors are used to write programming code.</li>
+                <li>VS Code supports JavaScript development.</li>
+                <li>Browser Console can execute JavaScript directly.</li>
+                <li>Node.js runs JavaScript outside the browser.</li>
+                <li>Online editors help test code without local installation.</li>
+                <li>External JavaScript files connect to HTML using script tags.</li>
+            </ul>
+        </section>
+
+        <section id="practice">
+            <h2>10. Practice Questions</h2>
+
+            <ol class="learning-list">
+                <li>What is a JavaScript editor?</li>
+                <li>What is Visual Studio Code?</li>
+                <li>How do you create a JavaScript file?</li>
+                <li>How do you open the Chrome Developer Console?</li>
+                <li>What is Node.js?</li>
+                <li>How do you execute a JavaScript file using Node.js?</li>
+                <li>What is the purpose of the script tag?</li>
+            </ol>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="index.html">← Previous Lesson</a>
+            <a href="syntax.html">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function consoleExample() {
+        console.log("JavaScript Console is working!");
+        console.log("10 + 20 =", 10 + 20);
+        console.warn("This is an example warning.");
+    }
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

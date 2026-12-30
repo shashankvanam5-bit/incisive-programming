@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html" class="active">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Box Model
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Box Model</h1>
+            <p>
+                The CSS Box Model describes how every HTML element is represented
+                as a rectangular box. It consists of content, padding, border
+                and margin.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:36.66%"></div>
+            </div>
+            <p>Lesson 11 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is the CSS Box Model?</h2>
+            <p>
+                Every HTML element can be understood as a box. The box model
+                explains how its size and surrounding space are calculated.
+            </p>
+
+            <ul class="learning-list">
+                <li><strong>Content:</strong> Text, images or other content.</li>
+                <li><strong>Padding:</strong> Space between content and border.</li>
+                <li><strong>Border:</strong> Line surrounding padding and content.</li>
+                <li><strong>Margin:</strong> Space outside the border.</li>
+            </ul>
+
+            <div style="background:#fef3c7;padding:25px;text-align:center;border:2px solid #d97706;">
+                <strong>Margin</strong>
+                <div style="background:#dcfce7;padding:20px;margin-top:12px;border:2px solid #16a34a;">
+                    <strong>Border</strong>
+                    <div style="background:#dbeafe;padding:20px;margin-top:12px;border:2px solid #2563eb;">
+                        <strong>Padding</strong>
+                        <div style="background:#2563eb;color:white;padding:20px;margin-top:12px;">
+                            Content
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Content Area</h2>
+            <p>
+                The content area contains the actual information inside an
+                element, such as text, images or videos.
+            </p>
+
+            <pre><code>.box {
+    width: 250px;
+    height: 100px;
+}</code></pre>
+
+            <div style="width:250px;height:100px;max-width:100%;background:#2563eb;color:white;display:flex;align-items:center;justify-content:center;">
+                Content Area
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Padding</h2>
+            <p>
+                Padding creates space between the content and the border.
+                The background color extends into the padding area.
+            </p>
+
+            <pre><code>.box {
+    padding: 20px;
+    background: lightblue;
+}</code></pre>
+
+            <div style="background:#dbeafe;padding:25px;border:2px solid #2563eb;">
+                Content with 25px padding
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Border</h2>
+            <p>
+                A border surrounds the content and padding.
+                You can customize its style, width and color.
+            </p>
+
+            <pre><code>.box {
+    border: 5px solid blue;
+}</code></pre>
+
+            <div style="padding:20px;border:5px solid #2563eb;">
+                Element with a 5px solid border
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Margin</h2>
+            <p>
+                Margin creates space outside an element's border.
+                It separates the element from nearby elements.
+            </p>
+
+            <pre><code>.box {
+    margin: 30px;
+}</code></pre>
+
+            <div style="background:#dbeafe;padding:10px;">
+                <div style="background:#2563eb;color:white;padding:20px;margin:30px;">
+                    Element with 30px margin
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Calculating Total Width</h2>
+            <p>
+                With the default <code>content-box</code> model,
+                the total width includes content, left and right padding,
+                and left and right borders.
+            </p>
+
+            <pre><code>.box {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid blue;
+    margin: 10px;
+}</code></pre>
+
+            <table>
+                <tr>
+                    <th>Part</th>
+                    <th>Size</th>
+                </tr>
+                <tr>
+                    <td>Content width</td>
+                    <td>300px</td>
+                </tr>
+                <tr>
+                    <td>Left and right padding</td>
+                    <td>40px</td>
+                </tr>
+                <tr>
+                    <td>Left and right border</td>
+                    <td>10px</td>
+                </tr>
+                <tr>
+                    <td>Left and right margin</td>
+                    <td>20px</td>
+                </tr>
+                <tr>
+                    <td><strong>Total occupied width</strong></td>
+                    <td><strong>370px</strong></td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Box Sizing: Content Box</h2>
+            <p>
+                <code>content-box</code> is the default box-sizing value.
+                The declared width applies only to the content.
+            </p>
+
+            <pre><code>.box {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid blue;
+    box-sizing: content-box;
+}</code></pre>
+
+            <p>
+                Total width is 350px, excluding margins.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Box Sizing: Border Box</h2>
+            <p>
+                With <code>border-box</code>, the declared width includes
+                content, padding and border.
+            </p>
+
+            <pre><code>.box {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid blue;
+    box-sizing: border-box;
+}</code></pre>
+
+            <p>
+                Total width remains 300px, excluding margins.
+            </p>
+
+            <pre><code>* {
+    box-sizing: border-box;
+}</code></pre>
+
+            <p>
+                This universal selector is commonly used to make sizing
+                easier and more predictable across a website.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Box Model Comparison</h2>
+
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Location</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>Content</td>
+                    <td>Inside</td>
+                    <td>Holds information</td>
+                </tr>
+                <tr>
+                    <td>Padding</td>
+                    <td>Inside border</td>
+                    <td>Space around content</td>
+                </tr>
+                <tr>
+                    <td>Border</td>
+                    <td>Around padding</td>
+                    <td>Visible boundary</td>
+                </tr>
+                <tr>
+                    <td>Margin</td>
+                    <td>Outside border</td>
+                    <td>Space between elements</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change the width, padding, border and box-sizing values.
+                Click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+.box {
+    width: 300px;
+    max-width: 100%;
+    padding: 25px;
+    border: 8px solid #2563eb;
+    margin: 30px auto;
+    background: #dbeafe;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.content {
+    background: #2563eb;
+    color: white;
+    padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <div class="content">
+        CSS Box Model
+    </div>
+</div>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Box Model Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>What the CSS Box Model is.</li>
+                <li>Content, padding, border and margin.</li>
+                <li>How to calculate total element width.</li>
+                <li>Difference between content-box and border-box.</li>
+                <li>Why box-sizing is important in layouts.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="height-width.html">← Previous: Height and Width</a>
+            <a href="text.html">Next: CSS Text →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

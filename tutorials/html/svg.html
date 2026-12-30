@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML SVG | Incisive Programming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .svg-demo {
+            background: #f1f5f9;
+            border: 1px solid #dbe3ef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            overflow: auto;
+        }
+
+        .svg-demo svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .svg-editor {
+            width: 100%;
+            min-height: 250px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .svg-output {
+            width: 100%;
+            min-height: 220px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            margin-top: 15px;
+        }
+
+        .svg-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">
+        Incisive Programming
+    </a>
+    <span>HTML Tutorial</span>
+</header>
+
+<div class="layout">
+
+   <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html" class="active">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / HTML / SVG
+        </div>
+
+        <h1>HTML SVG</h1>
+
+        <p>
+            SVG stands for Scalable Vector Graphics.
+            It is used to create graphics using XML-based markup.
+            SVG graphics can be resized without losing quality.
+        </p>
+
+        <section>
+            <h2>1. What is SVG?</h2>
+
+            <p>
+                SVG is a vector graphics format.
+                Unlike ordinary pixel-based images, SVG uses
+                mathematical descriptions of shapes and paths.
+            </p>
+
+            <ul>
+                <li>SVG graphics can scale without losing sharpness.</li>
+                <li>SVG can be created directly inside HTML.</li>
+                <li>SVG supports colors, shapes, text and paths.</li>
+                <li>SVG elements can be styled using CSS.</li>
+            </ul>
+
+            <pre><code>&lt;svg width="200" height="100"&gt;
+    &lt;circle cx="50" cy="50" r="40" fill="blue" /&gt;
+&lt;/svg&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>2. Draw a Rectangle</h2>
+
+            <p>
+                Use the rect element to draw a rectangle.
+            </p>
+
+            <pre><code>&lt;svg width="300" height="150"&gt;
+    &lt;rect
+        x="20"
+        y="20"
+        width="200"
+        height="100"
+        fill="blue" /&gt;
+&lt;/svg&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <div class="svg-demo">
+                <svg width="300" height="150"
+                     viewBox="0 0 300 150">
+                    <rect x="20" y="20"
+                          width="200" height="100"
+                          fill="#2563eb" />
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Draw a Circle</h2>
+
+            <p>
+                Use the circle element to draw a circle.
+            </p>
+
+            <pre><code>&lt;svg width="200" height="150"&gt;
+    &lt;circle
+        cx="80"
+        cy="70"
+        r="50"
+        fill="green" /&gt;
+&lt;/svg&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <div class="svg-demo">
+                <svg width="200" height="150"
+                     viewBox="0 0 200 150">
+                    <circle cx="80" cy="70"
+                            r="50"
+                            fill="#16a34a" />
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Draw an Ellipse</h2>
+
+            <p>
+                Use ellipse to create oval shapes.
+            </p>
+
+            <pre><code>&lt;svg width="300" height="150"&gt;
+    &lt;ellipse
+        cx="140"
+        cy="70"
+        rx="100"
+        ry="45"
+        fill="orange" /&gt;
+&lt;/svg&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <div class="svg-demo">
+                <svg width="300" height="150">
+                    <ellipse cx="140" cy="70"
+                             rx="100" ry="45"
+                             fill="#f59e0b" />
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Draw a Line</h2>
+
+            <p>
+                Use line to draw a straight line.
+            </p>
+
+            <pre><code>&lt;svg width="300" height="150"&gt;
+    &lt;line
+        x1="20"
+        y1="20"
+        x2="250"
+        y2="120"
+        stroke="red"
+        stroke-width="5" /&gt;
+&lt;/svg&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <div class="svg-demo">
+                <svg width="300" height="150">
+                    <line x1="20" y1="20"
+                          x2="250" y2="120"
+                          stroke="#dc2626"
+                          stroke-width="5" />
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Draw a Polygon</h2>
+
+            <p>
+                Polygon creates a closed shape using multiple points.
+            </p>
+
+            <pre><code>&lt;svg width="300" height="180"&gt;
+    &lt;polygon
+        points="150,10 280,150 20,150"
+        fill="purple" /&gt;
+&lt;/svg&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <div class="svg-demo">
+                <svg width="300" height="180">
+                    <polygon
+                        points="150,10 280,150 20,150"
+                        fill="#9333ea" />
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Draw SVG Text</h2>
+
+            <p>
+                Use the text element to display text inside SVG.
+            </p>
+
+            <pre><code>&lt;svg width="400" height="100"&gt;
+    &lt;text
+        x="20"
+        y="60"
+        font-size="35"
+        fill="blue"&gt;
+        Hello SVG!
+    &lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+
+            <h3>Output</h3>
+
+            <div class="svg-demo">
+                <svg width="400" height="100">
+                    <text x="20" y="60"
+                          font-size="35"
+                          fill="#2563eb">
+                        Hello SVG!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. SVG ViewBox</h2>
+
+            <p>
+                The viewBox attribute defines the coordinate
+                system and visible area of an SVG.
+            </p>
+
+            <pre><code>&lt;svg
+    width="300"
+    height="150"
+    viewBox="0 0 100 100"&gt;
+
+    &lt;circle
+        cx="50"
+        cy="50"
+        r="40"
+        fill="blue" /&gt;
+
+&lt;/svg&gt;</code></pre>
+
+            <p>
+                The viewBox helps SVG graphics scale inside
+                different display dimensions.
+            </p>
+
+            <div class="svg-demo">
+                <svg width="300" height="150"
+                     viewBox="0 0 100 100">
+                    <circle cx="50" cy="50"
+                            r="40"
+                            fill="#2563eb" />
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. SVG Shapes Summary</h2>
+
+            <table>
+                <tr>
+                    <th>SVG Element</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>rect</td>
+                    <td>Draws a rectangle.</td>
+                </tr>
+                <tr>
+                    <td>circle</td>
+                    <td>Draws a circle.</td>
+                </tr>
+                <tr>
+                    <td>ellipse</td>
+                    <td>Draws an oval.</td>
+                </tr>
+                <tr>
+                    <td>line</td>
+                    <td>Draws a straight line.</td>
+                </tr>
+                <tr>
+                    <td>polygon</td>
+                    <td>Draws a closed multi-point shape.</td>
+                </tr>
+                <tr>
+                    <td>polyline</td>
+                    <td>Draws connected line segments.</td>
+                </tr>
+                <tr>
+                    <td>text</td>
+                    <td>Displays text.</td>
+                </tr>
+                <tr>
+                    <td>path</td>
+                    <td>Creates complex shapes and curves.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>10. SVG Live Code Editor</h2>
+
+            <p>
+                SVG code change chesi Run Example click cheyyi.
+            </p>
+
+            <textarea
+                id="svgEditor"
+                class="svg-editor"
+                rows="12"><svg width="400" height="220" viewBox="0 0 400 220">
+
+    <rect x="20" y="20"
+          width="120" height="80"
+          fill="blue" />
+
+    <circle cx="220" cy="60"
+            r="40"
+            fill="green" />
+
+    <text x="20" y="160"
+          font-size="30"
+          fill="red">
+        My SVG
+    </text>
+
+</svg></textarea>
+
+            <div class="svg-controls">
+                <button type="button" id="runSvg">
+                    Run Example
+                </button>
+
+                <button type="button" id="resetSvg">
+                    Reset Code
+                </button>
+            </div>
+
+            <h3>Live Output</h3>
+
+            <iframe
+                id="svgOutput"
+                class="svg-output"
+                title="SVG live preview">
+            </iframe>
+        </section>
+
+        <section>
+            <h2>11. SVG vs Canvas</h2>
+
+            <table>
+                <tr>
+                    <th>SVG</th>
+                    <th>Canvas</th>
+                </tr>
+                <tr>
+                    <td>Vector-based graphics.</td>
+                    <td>Pixel-based drawing surface.</td>
+                </tr>
+                <tr>
+                    <td>Each shape is an individual element.</td>
+                    <td>Drawing is rendered onto a bitmap.</td>
+                </tr>
+                <tr>
+                    <td>Shapes can be styled and interacted with individually.</td>
+                    <td>Individual shapes need custom JavaScript interaction.</td>
+                </tr>
+                <tr>
+                    <td>Good for logos and icons.</td>
+                    <td>Good for drawing and game graphics.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>12. Important Points</h2>
+
+            <ul>
+                <li>SVG stands for Scalable Vector Graphics.</li>
+                <li>SVG graphics can scale without losing sharpness.</li>
+                <li>SVG uses XML-based markup.</li>
+                <li>SVG can be written directly inside HTML.</li>
+                <li>SVG supports shapes, paths, colors and text.</li>
+                <li>SVG is useful for logos, icons and illustrations.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="canvas.html" class="lesson-nav">
+                Previous Lesson
+            </a>
+
+            <a href="html-apis.html" class="lesson-nav">
+                Next Lesson
+            </a>
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+const svgEditor = document.getElementById("svgEditor");
+const svgOutput = document.getElementById("svgOutput");
+
+const originalSvgCode = svgEditor.value;
+
+function runSvgExample() {
+    const svgCode = svgEditor.value;
+
+    const safePreview = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <style>
+                body {
+                    margin: 15px;
+                    font-family: Arial, sans-serif;
+                }
+
+                svg {
+                    max-width: 100%;
+                    height: auto;
+                }
+            </style>
+        </head>
+        <body>
+            ${svgCode}
+        </body>
+        </html>
+    `;
+
+    svgOutput.srcdoc = safePreview;
+}
+
+document.getElementById("runSvg").addEventListener(
+    "click",
+    runSvgExample
+);
+
+document.getElementById("resetSvg").addEventListener(
+    "click",
+    function() {
+        svgEditor.value = originalSvgCode;
+        runSvgExample();
+    }
+);
+
+runSvgExample();
+</script>
+
+</body>
+</html>
+```
+
+## 2. Browser lo open cheyyi
+
+[Lesson 28 – HTML SVG](http://127.0.0.1:5500/tutorials/html/svg.html)
+
+## 3. Practice cheyyalsinavi
+
+1. Rectangle color `blue` nunchi `red` ki change cheyyi.
+2. Circle radius `40` nunchi `60` ki change cheyyi.
+3. SVG text ni `Hello SVG` nunchi `Incisive Programming` ki change cheyyi.
+4. `Run Example` click chesi output observe cheyyi.
+5. `Reset Code` click chesi original code restore cheyyi.
+
+<badge color="success">28 / 30 lessons</badge>
+
+Next lesson: **Lesson 29 – HTML APIs & Geolocation**. 🚀

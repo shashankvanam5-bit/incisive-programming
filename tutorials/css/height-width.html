@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Height and Width - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html" class="active">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            Height and Width
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Height and Width</h1>
+            <p>
+                CSS height and width properties control the dimensions of
+                HTML elements. They help create structured and responsive layouts.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:33.33%"></div>
+            </div>
+            <p>Lesson 10 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. CSS Width Property</h2>
+            <p>
+                The <code>width</code> property defines the width of an element's
+                content area by default.
+            </p>
+
+            <pre><code>.box {
+    width: 300px;
+    background-color: #2563eb;
+}</code></pre>
+
+            <div style="width:300px;max-width:100%;padding:15px;
+                        background:#2563eb;color:white;">
+                Width: 300px
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. CSS Height Property</h2>
+            <p>
+                The <code>height</code> property defines the height of an
+                element's content area by default.
+            </p>
+
+            <pre><code>.box {
+    height: 150px;
+    background-color: #16a34a;
+}</code></pre>
+
+            <div style="height:150px;width:200px;max-width:100%;
+                        background:#16a34a;color:white;
+                        display:flex;align-items:center;justify-content:center;">
+                Height: 150px
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Maximum and Minimum Width</h2>
+
+            <ul class="learning-list">
+                <li><strong>max-width:</strong> Sets the maximum width.</li>
+                <li><strong>min-width:</strong> Sets the minimum width.</li>
+            </ul>
+
+            <pre><code>.container {
+    width: 100%;
+    max-width: 800px;
+    min-width: 250px;
+    margin: auto;
+}</code></pre>
+
+            <div style="width:100%;max-width:500px;min-width:200px;
+                        box-sizing:border-box;padding:20px;
+                        background:#dbeafe;border:2px solid #2563eb;">
+                Responsive container with max-width: 500px.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Maximum and Minimum Height</h2>
+
+            <ul class="learning-list">
+                <li><strong>max-height:</strong> Sets the maximum height.</li>
+                <li><strong>min-height:</strong> Sets the minimum height.</li>
+            </ul>
+
+            <pre><code>.box {
+    min-height: 100px;
+    max-height: 250px;
+}</code></pre>
+
+            <div style="min-height:100px;max-height:180px;overflow:auto;
+                        padding:15px;background:#dbeafe;border:2px solid #2563eb;">
+                This box has a minimum height of 100px and a maximum height
+                of 180px. Add more content to see how the height is limited.
+                More content can make the element scroll when overflow is set.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. CSS Units for Height and Width</h2>
+
+            <table>
+                <tr>
+                    <th>Unit</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>px</td>
+                    <td>Pixels</td>
+                    <td>width: 300px;</td>
+                </tr>
+                <tr>
+                    <td>%</td>
+                    <td>Percentage of containing block</td>
+                    <td>width: 50%;</td>
+                </tr>
+                <tr>
+                    <td>vw</td>
+                    <td>Viewport width</td>
+                    <td>width: 50vw;</td>
+                </tr>
+                <tr>
+                    <td>vh</td>
+                    <td>Viewport height</td>
+                    <td>height: 50vh;</td>
+                </tr>
+                <tr>
+                    <td>rem</td>
+                    <td>Relative to root font size</td>
+                    <td>width: 20rem;</td>
+                </tr>
+                <tr>
+                    <td>em</td>
+                    <td>Relative to element font size</td>
+                    <td>height: 10em;</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Width and Height with Box Sizing</h2>
+            <p>
+                By default, width and height apply to the content area.
+                Padding and borders are added outside those dimensions.
+            </p>
+
+            <pre><code>.box {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid blue;
+    box-sizing: content-box;
+}</code></pre>
+
+            <p>
+                With <code>content-box</code>, total width is 350px:
+                300px content + 40px padding + 10px border.
+            </p>
+
+            <pre><code>.box {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid blue;
+    box-sizing: border-box;
+}</code></pre>
+
+            <p>
+                With <code>border-box</code>, the total rendered width remains
+                300px, including padding and border.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Responsive Width Example</h2>
+            <p>
+                Use percentage width and max-width to make elements adapt
+                to different screen sizes.
+            </p>
+
+            <pre><code>.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}</code></pre>
+
+            <div style="width:90%;max-width:500px;margin:auto;
+                        box-sizing:border-box;padding:20px;
+                        background:#2563eb;color:white;text-align:center;">
+                Responsive Width Container
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Viewport Height Example</h2>
+            <p>
+                The <code>vh</code> unit is useful for sections that need
+                a height relative to the browser window.
+            </p>
+
+            <pre><code>.hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}</code></pre>
+
+            <div style="min-height:180px;background:#0f172a;color:white;
+                        display:flex;align-items:center;justify-content:center;
+                        text-align:center;padding:15px;">
+                This section uses a minimum height.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change width and height values, then click Run Code.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #dbeafe;
+}
+
+.box {
+    width: 250px;
+    height: 150px;
+    max-width: 100%;
+    margin: auto;
+    box-sizing: border-box;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="box">
+        Width: 250px<br>
+        Height: 150px
+    </div>
+</div>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Height and Width Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>CSS width and height properties.</li>
+                <li>Minimum and maximum dimensions.</li>
+                <li>CSS sizing units.</li>
+                <li>Box sizing and element dimensions.</li>
+                <li>Responsive width and viewport units.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="padding.html">← Previous: Padding</a>
+            <a href="box-model.html">Next: CSS Box Model →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

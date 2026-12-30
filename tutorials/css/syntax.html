@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Syntax | Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">
+        <span class="logo-icon">IP</span>
+        <span>Incisive Programming</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="../../index.html">Home</a>
+        <a href="../tutorials.html">Tutorials</a>
+        <a href="../exercises.html">Exercises</a>
+        <a href="../quizzes.html">Quizzes</a>
+        <a href="../references.html">References</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="sidebar-heading">
+        <span>CSS COURSE</span>
+        <span class="lesson-count">30 Lessons</span>
+    </div>
+
+    <div class="course-progress">
+        <div class="progress-info">
+            <span>Your Progress</span>
+            <span>3 / 30</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width:10%"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS FUNDAMENTALS</p>
+
+        <a href="index.html"><span class="lesson-number">01</span>Introduction to CSS</a>
+        <a href="editors.html"><span class="lesson-number">02</span>CSS Editors</a>
+        <a href="syntax.html" class="active"><span class="lesson-number">03</span>CSS Syntax</a>
+        <a href="selectors.html"><span class="lesson-number">04</span>CSS Selectors</a>
+        <a href="colors.html"><span class="lesson-number">05</span>CSS Colors</a>
+        <a href="backgrounds.html"><span class="lesson-number">06</span>CSS Backgrounds</a>
+        <a href="borders.html"><span class="lesson-number">07</span>CSS Borders</a>
+        <a href="margins.html"><span class="lesson-number">08</span>CSS Margins</a>
+        <a href="padding.html"><span class="lesson-number">09</span>CSS Padding</a>
+        <a href="height-width.html"><span class="lesson-number">10</span>Height and Width</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">CSS STYLING</p>
+
+        <a href="box-model.html"><span class="lesson-number">11</span>CSS Box Model</a>
+        <a href="text.html"><span class="lesson-number">12</span>CSS Text</a>
+        <a href="fonts.html"><span class="lesson-number">13</span>CSS Fonts</a>
+        <a href="icons.html"><span class="lesson-number">14</span>CSS Icons</a>
+        <a href="links.html"><span class="lesson-number">15</span>CSS Links</a>
+        <a href="lists.html"><span class="lesson-number">16</span>CSS Lists</a>
+        <a href="tables.html"><span class="lesson-number">17</span>CSS Tables</a>
+        <a href="display.html"><span class="lesson-number">18</span>Display Property</a>
+        <a href="position.html"><span class="lesson-number">19</span>CSS Position</a>
+        <a href="overflow.html"><span class="lesson-number">20</span>CSS Overflow</a>
+    </div>
+
+    <div class="sidebar-section">
+        <p class="section-label">ADVANCED CSS</p>
+
+        <a href="flexbox.html"><span class="lesson-number">21</span>CSS Flexbox</a>
+        <a href="grid.html"><span class="lesson-number">22</span>CSS Grid</a>
+        <a href="responsive.html"><span class="lesson-number">23</span>Responsive Design</a>
+        <a href="transitions.html"><span class="lesson-number">24</span>CSS Transitions</a>
+        <a href="animations.html"><span class="lesson-number">25</span>CSS Animations</a>
+        <a href="transform.html"><span class="lesson-number">26</span>CSS Transform</a>
+        <a href="variables.html"><span class="lesson-number">27</span>CSS Variables</a>
+        <a href="pseudo-classes.html"><span class="lesson-number">28</span>Pseudo Classes</a>
+        <a href="pseudo-elements.html"><span class="lesson-number">29</span>Pseudo Elements</a>
+        <a href="best-practices.html"><span class="lesson-number">30</span>CSS Best Practices</a>
+    </div>
+
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>/</span>
+        <a href="../tutorials.html">Tutorials</a>
+        <span>/</span>
+        <span>CSS</span>
+        <span>/</span>
+        <span>CSS Syntax</span>
+    </div>
+
+    <div class="lesson-tag">CSS FUNDAMENTALS · LESSON 03</div>
+
+    <h1>CSS Syntax</h1>
+
+    <p class="subtitle">
+        Understand how CSS rules are written, how selectors work,
+        and how declarations control the appearance of HTML elements.
+    </p>
+
+    <div class="lesson-meta">
+        <span>📘 Beginner Level</span>
+        <span>⏱ 20 Minutes</span>
+        <span>💻 Practical Learning</span>
+    </div>
+
+    <section class="lesson-section">
+
+        <h2>What is CSS Syntax?</h2>
+
+        <p>
+            CSS syntax is the set of rules used to write CSS code.
+            It tells the browser which HTML elements should be styled
+            and what styles should be applied.
+        </p>
+
+        <p>
+            Every CSS rule normally contains a selector and a declaration block.
+        </p>
+
+        <div class="info-box">
+            <strong>Remember:</strong>
+            A CSS rule consists of a selector and one or more declarations.
+        </div>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>Basic CSS Syntax Structure</h2>
+
+        <div class="code-block">
+<pre><code>selector {
+    property: value;
+}</code></pre>
+        </div>
+
+        <p>Let's understand each part:</p>
+
+        <ul class="learning-list">
+            <li><strong>Selector:</strong> Selects the HTML element to style.</li>
+            <li><strong>Property:</strong> Defines which style to change.</li>
+            <li><strong>Value:</strong> Defines the setting for that property.</li>
+            <li><strong>Declaration:</strong> A property and its value together.</li>
+            <li><strong>Declaration block:</strong> Declarations inside curly braces.</li>
+        </ul>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>Example: Understanding a CSS Rule</h2>
+
+        <div class="code-block">
+<pre><code>h1 {
+    color: blue;
+    font-size: 32px;
+    text-align: center;
+}</code></pre>
+        </div>
+
+        <p>In this example:</p>
+
+        <ul class="learning-list">
+            <li><strong>h1</strong> is the selector.</li>
+            <li><strong>color</strong> is a property.</li>
+            <li><strong>blue</strong> is the value.</li>
+            <li><strong>color: blue;</strong> is a declaration.</li>
+            <li>All declarations together form the declaration block.</li>
+        </ul>
+
+        <div class="styled-demo">
+            <h3 style="color:#2563eb;font-size:32px;">Welcome to CSS</h3>
+            <p>This heading is styled using CSS properties.</p>
+        </div>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>CSS Selectors</h2>
+
+        <p>
+            A selector identifies the HTML element that CSS should style.
+            Here are three basic selector types.
+        </p>
+
+        <div class="type-card">
+            <h3>1. Element Selector</h3>
+            <p>Selects all elements with a specified HTML tag name.</p>
+
+            <pre><code>p {
+    color: green;
+}</code></pre>
+        </div>
+
+        <div class="type-card">
+            <h3>2. Class Selector</h3>
+            <p>Uses a dot (.) followed by the class name.</p>
+
+            <pre><code>.message {
+    color: blue;
+}</code></pre>
+        </div>
+
+        <div class="type-card">
+            <h3>3. ID Selector</h3>
+            <p>Uses a hash (#) followed by the ID name.</p>
+
+            <pre><code>#heading {
+    color: red;
+}</code></pre>
+        </div>
+
+        <div class="info-box">
+            Class selectors can be used on multiple elements.
+            An ID should be unique within an HTML document.
+        </div>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>Multiple CSS Declarations</h2>
+
+        <p>
+            You can apply multiple properties to one selector.
+            Each declaration should end with a semicolon.
+        </p>
+
+        <div class="code-block">
+<pre><code>p {
+    color: #334155;
+    font-size: 18px;
+    font-family: Arial;
+    background-color: #eff6ff;
+    padding: 15px;
+}</code></pre>
+        </div>
+
+        <p>
+            This rule changes the paragraph's color, font size,
+            font family, background and internal spacing.
+        </p>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>CSS Comments</h2>
+
+        <p>
+            Comments are notes written inside CSS code.
+            Browsers ignore CSS comments when applying styles.
+        </p>
+
+        <div class="code-block">
+<pre><code>/* This is a CSS comment */
+
+h1 {
+    color: blue;
+}
+
+/* Change paragraph styling */
+p {
+    font-size: 18px;
+}</code></pre>
+        </div>
+
+        <p>
+            CSS comments start with <strong>/*</strong> and end with
+            <strong>*/</strong>.
+        </p>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>Where Can You Write CSS?</h2>
+
+        <p>CSS can be written in three ways:</p>
+
+        <ul class="learning-list">
+            <li>Inline CSS – inside an HTML element's style attribute.</li>
+            <li>Internal CSS – inside a style element in the HTML document.</li>
+            <li>External CSS – inside a separate .css file.</li>
+        </ul>
+
+        <div class="info-box">
+            External CSS is generally recommended for maintaining
+            larger websites and reusable styles.
+        </div>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>Try It Yourself – Live CSS Editor</h2>
+
+        <p>
+            Modify the CSS properties below and click Run Code
+            to see how the browser applies your styles.
+        </p>
+
+        <div class="editor-container">
+
+            <div class="editor-header">
+                <span>HTML + CSS Editor</span>
+                <button id="runBtn">▶ Run Code</button>
+            </div>
+
+            <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+    background-color: #eff6ff;
+}
+
+h1 {
+    color: blue;
+    font-size: 32px;
+}
+
+p {
+    color: #334155;
+    font-size: 18px;
+}
+
+.message {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+#special {
+    color: green;
+}
+</style>
+</head>
+<body>
+
+<h1>Understanding CSS Syntax</h1>
+
+<p class="message">
+    CSS selectors target HTML elements.
+</p>
+
+<p id="special">
+    This paragraph uses an ID selector.
+</p>
+
+</body>
+</html></textarea>
+
+            <div class="output-heading">LIVE OUTPUT</div>
+
+            <iframe
+                id="outputFrame"
+                title="CSS Syntax Output">
+            </iframe>
+
+        </div>
+
+        <div class="info-box">
+            <strong>Practice:</strong>
+            Change the h1 color to red, change the font size to 40px,
+            and click Run Code.
+        </div>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>Common CSS Syntax Mistakes</h2>
+
+        <ul class="learning-list">
+            <li>Forgetting the opening or closing curly brace.</li>
+            <li>Forgetting the colon between property and value.</li>
+            <li>Writing an invalid property name.</li>
+            <li>Using an invalid property value.</li>
+            <li>Forgetting semicolons between declarations.</li>
+            <li>Using a class selector without the dot.</li>
+            <li>Using an ID selector without the hash.</li>
+        </ul>
+
+        <div class="code-block">
+<pre><code>/* Incorrect */
+h1 {
+    color blue
+    font-size 30px
+}
+
+/* Correct */
+h1 {
+    color: blue;
+    font-size: 30px;
+}</code></pre>
+        </div>
+
+    </section>
+
+    <section class="lesson-section">
+
+        <h2>What Did You Learn?</h2>
+
+        <ul class="learning-list">
+            <li>What CSS syntax means.</li>
+            <li>CSS selectors and declaration blocks.</li>
+            <li>Properties and values.</li>
+            <li>Element, class and ID selectors.</li>
+            <li>Multiple CSS declarations.</li>
+            <li>CSS comments.</li>
+            <li>Common CSS syntax mistakes.</li>
+        </ul>
+
+    </section>
+
+    <div class="lesson-footer">
+
+        <div>
+            <span>LESSON 03</span>
+            <h3>Great work! Keep learning CSS.</h3>
+        </div>
+
+        <a href="editors.html" class="next-btn">
+            ← Previous Lesson
+        </a>
+
+        <a href="selectors.html" class="next-btn">
+            Next Lesson →
+        </a>
+
+    </div>
+
+    <footer class="footer">
+        © 2026 Incisive Programming. Learn today. Build tomorrow.
+    </footer>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Statements - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html" class="active">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Statements
+    </div>
+
+    <h1>JavaScript Statements</h1>
+
+    <p>
+        JavaScript statements are instructions that tell the browser
+        or JavaScript engine what to do.
+    </p>
+
+    <section>
+        <h2>1. What is a JavaScript Statement?</h2>
+
+        <p>
+            A statement is an instruction written in JavaScript.
+            A JavaScript program usually contains multiple statements.
+        </p>
+
+        <pre><code>let name = "Ravi";
+let age = 25;
+
+console.log(name);
+console.log(age);</code></pre>
+
+        <div class="js-note">
+            <strong>Remember:</strong> Each line above performs a specific
+            instruction.
+        </div>
+    </section>
+
+    <section>
+        <h2>2. JavaScript Statements Example</h2>
+
+        <p>Let's understand different types of statements.</p>
+
+        <pre><code>// Variable declaration
+let city = "Hyderabad";
+
+// Calculation
+let number = 10 + 20;
+
+// Display output
+console.log(city);
+console.log(number);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Hyderabad
+30</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Statements Execute in Order</h2>
+
+        <p>
+            JavaScript normally executes statements from top to bottom.
+        </p>
+
+        <pre><code>console.log("First");
+console.log("Second");
+console.log("Third");</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>First
+Second
+Third</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Semicolon in JavaScript</h2>
+
+        <p>
+            A semicolon (;) can be used to mark the end of a statement.
+            JavaScript also has automatic semicolon insertion in many cases.
+            Using semicolons consistently is a good practice.
+        </p>
+
+        <pre><code>let x = 10;
+let y = 20;
+
+console.log(x + y);</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Multiple Statements</h2>
+
+        <p>
+            We can write multiple statements in a JavaScript program.
+        </p>
+
+        <pre><code>let product = "Laptop";
+let price = 50000;
+let quantity = 2;
+
+let total = price * quantity;
+
+console.log(product);
+console.log(total);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Laptop
+100000</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Try It Yourself</h2>
+
+        <p>Change the code and click Run Code to see the output.</p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let student = "Ravi";
+let marks = 85;
+
+console.log("Student Name:");
+console.log(student);
+
+console.log("Marks:");
+console.log(marks);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>7. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>Statements are instructions in JavaScript.</li>
+            <li>A program can contain multiple statements.</li>
+            <li>Statements normally execute from top to bottom.</li>
+            <li>Semicolons can mark the end of statements.</li>
+            <li>console.log() displays output in the console.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="syntax.html" class="prev-btn">← Previous Lesson</a>
+        <a href="variables.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

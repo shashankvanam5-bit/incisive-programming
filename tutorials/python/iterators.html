@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Iterators - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html" class="active">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Python Iterators
+    </div>
+
+    <h1>Python Iterators</h1>
+
+    <p>
+        An iterator is an object that allows you to access elements
+        one at a time. Python uses iterators to process items from
+        collections such as lists, tuples and strings.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> An iterable is an object you can loop over.
+        An iterator is an object that produces values one at a time.
+    </div>
+
+    <h2>1. What is an Iterator?</h2>
+
+    <p>
+        An iterator keeps track of its current position while accessing
+        elements from an iterable.
+    </p>
+
+    <pre class="code-block"><code>numbers = [10, 20, 30]
+
+my_iterator = iter(numbers)
+
+print(next(my_iterator))
+print(next(my_iterator))
+print(next(my_iterator))</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>10
+20
+30</code></pre>
+
+    <h2>2. Iterable vs Iterator</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Iterable</th>
+                <th>Iterator</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>An object that can be looped over.</td>
+                <td>An object that produces values one at a time.</td>
+            </tr>
+            <tr>
+                <td>Examples: list, tuple, string.</td>
+                <td>Created using iter().</td>
+            </tr>
+            <tr>
+                <td>Can provide an iterator.</td>
+                <td>Uses next() to get the next value.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. The iter() Function</h2>
+
+    <p>
+        The iter() function takes an iterable and returns an iterator.
+    </p>
+
+    <pre class="code-block"><code>fruits = ["Apple", "Banana", "Mango"]
+
+fruit_iterator = iter(fruits)
+
+print(next(fruit_iterator))
+print(next(fruit_iterator))</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Apple
+Banana</code></pre>
+
+    <h2>4. The next() Function</h2>
+
+    <p>
+        The next() function retrieves the next item from an iterator.
+        When no items remain, it raises StopIteration.
+    </p>
+
+    <pre class="code-block"><code>colors = ("Red", "Green", "Blue")
+
+color_iterator = iter(colors)
+
+print(next(color_iterator))
+print(next(color_iterator))
+print(next(color_iterator))</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>Red
+Green
+Blue</code></pre>
+
+    <h2>5. Handling StopIteration</h2>
+
+    <p>
+        When an iterator has no more values, next() raises StopIteration.
+        You can use a try-except block to handle it.
+    </p>
+
+    <pre class="code-block"><code>numbers = [10, 20]
+
+my_iterator = iter(numbers)
+
+while True:
+    try:
+        print(next(my_iterator))
+    except StopIteration:
+        print("No more items")
+        break</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>10
+20
+No more items</code></pre>
+
+    <h2>6. Looping Through an Iterator</h2>
+
+    <p>
+        A for loop automatically obtains an iterator and retrieves
+        values until the iterator is exhausted.
+    </p>
+
+    <pre class="code-block"><code>numbers = [1, 2, 3, 4, 5]
+
+for number in numbers:
+    print(number)</code></pre>
+
+    <h2>7. Creating a Custom Iterator</h2>
+
+    <p>
+        You can create your own iterator by defining a class with
+        the <code>__iter__()</code> and <code>__next__()</code> methods.
+    </p>
+
+    <pre class="code-block"><code>class Count:
+    def __iter__(self):
+        self.number = 1
+        return self
+
+    def __next__(self):
+        if self.number <= 5:
+            value = self.number
+            self.number += 1
+            return value
+        raise StopIteration
+
+counter = iter(Count())
+
+for number in counter:
+    print(number)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>1
+2
+3
+4
+5</code></pre>
+
+    <h2>8. What is a Generator?</h2>
+
+    <p>
+        A generator is a convenient way to create an iterator.
+        It uses the yield keyword to produce values one at a time.
+    </p>
+
+    <pre class="code-block"><code>def numbers():
+    yield 10
+    yield 20
+    yield 30
+
+for number in numbers():
+    print(number)</code></pre>
+
+    <p><strong>Output:</strong></p>
+
+    <pre class="code-block"><code>10
+20
+30</code></pre>
+
+    <h2>9. Try It Yourself</h2>
+
+    <p>
+        Create an iterator from a list of programming languages.
+        Use next() to display each language.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">languages = ["Python", "Java", "JavaScript", "PHP"]
+
+language_iterator = iter(languages)
+
+print(next(language_iterator))
+print(next(language_iterator))
+print(next(language_iterator))
+print(next(language_iterator))</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>10. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>An iterable can provide an iterator.</li>
+        <li>Use iter() to create an iterator.</li>
+        <li>Use next() to retrieve the next value.</li>
+        <li>StopIteration indicates that no more values are available.</li>
+        <li>For loops automatically handle iterator exhaustion.</li>
+        <li>Custom iterators use __iter__() and __next__().</li>
+        <li>Generators use yield to produce values.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="inheritance.html">← Previous: Inheritance</a>
+        <a href="modules.html">Next: Python Modules →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

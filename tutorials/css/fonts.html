@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Fonts - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html" class="active">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Fonts
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Fonts</h1>
+            <p>
+                CSS font properties control the appearance of text,
+                including font family, size, weight, style and spacing.
+                Choosing suitable fonts improves readability and design.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:43.33%"></div>
+            </div>
+            <p>Lesson 13 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What are CSS Font Properties?</h2>
+            <p>
+                Font properties define how characters and text appear
+                inside HTML elements.
+            </p>
+
+            <ul class="learning-list">
+                <li>font-family</li>
+                <li>font-size</li>
+                <li>font-weight</li>
+                <li>font-style</li>
+                <li>font-variant</li>
+                <li>line-height</li>
+                <li>font shorthand</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Font Family</h2>
+            <p>
+                The <code>font-family</code> property specifies which
+                font should be used to display text.
+            </p>
+
+            <pre><code>body {
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    font-family: Georgia, serif;
+}</code></pre>
+
+            <div style="padding:20px;background:#eff6ff;">
+                <p style="font-family:Arial,sans-serif;">
+                    This text uses Arial.
+                </p>
+                <p style="font-family:Georgia,serif;">
+                    This text uses Georgia.
+                </p>
+                <p style="font-family:'Courier New',monospace;">
+                    This text uses Courier New.
+                </p>
+            </div>
+
+            <h3>Common Font Families</h3>
+            <table>
+                <tr>
+                    <th>Family</th>
+                    <th>Example Fonts</th>
+                </tr>
+                <tr>
+                    <td>Serif</td>
+                    <td>Georgia, Times New Roman</td>
+                </tr>
+                <tr>
+                    <td>Sans-serif</td>
+                    <td>Arial, Verdana</td>
+                </tr>
+                <tr>
+                    <td>Monospace</td>
+                    <td>Courier New, Consolas</td>
+                </tr>
+                <tr>
+                    <td>Cursive</td>
+                    <td>Comic Sans MS</td>
+                </tr>
+                <tr>
+                    <td>Fantasy</td>
+                    <td>Impact</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Font Size</h2>
+            <p>
+                The <code>font-size</code> property controls the size of text.
+            </p>
+
+            <pre><code>p {
+    font-size: 18px;
+}
+
+h1 {
+    font-size: 36px;
+}</code></pre>
+
+            <div style="padding:15px;background:#f8fafc;">
+                <p style="font-size:12px;">12px - Small Text</p>
+                <p style="font-size:16px;">16px - Normal Text</p>
+                <p style="font-size:22px;">22px - Medium Text</p>
+                <p style="font-size:30px;">30px - Large Text</p>
+            </div>
+
+            <h3>Common Font Size Units</h3>
+            <table>
+                <tr>
+                    <th>Unit</th>
+                    <th>Description</th>
+                </tr>
+                <tr><td>px</td><td>Pixels</td></tr>
+                <tr><td>em</td><td>Relative to parent font size</td></tr>
+                <tr><td>rem</td><td>Relative to root font size</td></tr>
+                <tr><td>%</td><td>Percentage of parent font size</td></tr>
+                <tr><td>vw</td><td>Relative to viewport width</td></tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Font Weight</h2>
+            <p>
+                The <code>font-weight</code> property controls how thick
+                or bold the characters appear.
+            </p>
+
+            <pre><code>p {
+    font-weight: normal;
+}
+
+h1 {
+    font-weight: bold;
+}
+
+strong {
+    font-weight: 700;
+}</code></pre>
+
+            <div style="padding:15px;background:#eff6ff;">
+                <p style="font-weight:100;">Font Weight 100</p>
+                <p style="font-weight:300;">Font Weight 300</p>
+                <p style="font-weight:400;">Font Weight 400 - Normal</p>
+                <p style="font-weight:600;">Font Weight 600</p>
+                <p style="font-weight:700;">Font Weight 700 - Bold</p>
+                <p style="font-weight:900;">Font Weight 900</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Font Style</h2>
+            <p>
+                The <code>font-style</code> property specifies whether
+                text is normal, italic or oblique.
+            </p>
+
+            <pre><code>.normal {
+    font-style: normal;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.oblique {
+    font-style: oblique;
+}</code></pre>
+
+            <div style="padding:15px;background:#f8fafc;">
+                <p style="font-style:normal;">Normal font style</p>
+                <p style="font-style:italic;">Italic font style</p>
+                <p style="font-style:oblique;">Oblique font style</p>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Font Variant</h2>
+            <p>
+                The <code>font-variant</code> property can display lowercase
+                letters as smaller uppercase letters using small caps.
+            </p>
+
+            <pre><code>p {
+    font-variant: small-caps;
+}</code></pre>
+
+            <p style="font-variant:small-caps;font-size:22px;">
+                Welcome to Incisive Programming
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Font Shorthand</h2>
+            <p>
+                The <code>font</code> shorthand combines multiple font
+                properties in one declaration.
+            </p>
+
+            <pre><code>p {
+    font: italic bold 20px/1.5 Arial, sans-serif;
+}</code></pre>
+
+            <p>
+                The shorthand can include style, variant, weight, stretch,
+                size, line-height and family in the appropriate order.
+                Font size and font family are required.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Web Safe Fonts</h2>
+            <p>
+                Web safe fonts are commonly available across operating systems.
+                A fallback font stack helps when the preferred font is unavailable.
+            </p>
+
+            <pre><code>body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Google Fonts</h2>
+            <p>
+                Google Fonts provides web fonts that can be loaded into
+                websites using a stylesheet link.
+            </p>
+
+            <p>
+                Example: importing the Roboto font.
+            </p>
+
+            <pre><code>&lt;link rel="preconnect"
+      href="https://fonts.googleapis.com"&gt;
+
+&lt;link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin&gt;
+
+&lt;link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap"
+      rel="stylesheet"&gt;</code></pre>
+
+            <pre><code>body {
+    font-family: "Roboto", sans-serif;
+}</code></pre>
+
+            <p>
+                External font services require an internet connection.
+                For production sites, also consider font loading performance
+                and privacy requirements.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Custom Fonts with @font-face</h2>
+            <p>
+                You can load your own font files using the
+                <code>@font-face</code> rule.
+            </p>
+
+            <pre><code>@font-face {
+    font-family: "MyCustomFont";
+    src: url("fonts/my-font.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: "MyCustomFont", sans-serif;
+}</code></pre>
+
+            <p>
+                Keep the font file in a folder named
+                <code>fonts</code> relative to the CSS file.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Responsive Font Sizes</h2>
+            <p>
+                The <code>clamp()</code> function helps create font sizes
+                that adapt to different viewport widths.
+            </p>
+
+            <pre><code>h1 {
+    font-size: clamp(24px, 5vw, 48px);
+}</code></pre>
+
+            <p style="font-size:clamp(24px,5vw,48px);font-weight:700;color:#2563eb;">
+                Responsive Heading
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Font Properties Reference</h2>
+
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr><td>font-family</td><td>Sets the font family</td></tr>
+                <tr><td>font-size</td><td>Sets the text size</td></tr>
+                <tr><td>font-weight</td><td>Sets the font thickness</td></tr>
+                <tr><td>font-style</td><td>Sets normal, italic or oblique style</td></tr>
+                <tr><td>font-variant</td><td>Controls small-caps display</td></tr>
+                <tr><td>font-stretch</td><td>Controls font width when supported</td></tr>
+                <tr><td>line-height</td><td>Controls line spacing</td></tr>
+                <tr><td>font</td><td>Shorthand for font properties</td></tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change the font family, size, weight and style.
+                Click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f8fafc;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #334155;
+}
+
+.highlight {
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>CSS Font Properties</h1>
+
+<p>
+    Learn how to control font family, size, weight and style
+    using CSS.
+</p>
+
+<p class="highlight">
+    Practice CSS fonts!
+</p>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Fonts Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>Font family and font size.</li>
+                <li>Font weight and font style.</li>
+                <li>Font variant and shorthand.</li>
+                <li>Web safe fonts and Google Fonts.</li>
+                <li>Custom fonts using @font-face.</li>
+                <li>Responsive font sizes using clamp().</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="text.html">← Previous: CSS Text</a>
+            <a href="icons.html">Next: CSS Icons →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

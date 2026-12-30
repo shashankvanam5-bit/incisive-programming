@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM CSS - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. Statements</a>
+    <a href="variables.html">05. Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. Strings</a>
+    <a href="numbers.html">14. Numbers</a>
+    <a href="booleans.html">15. Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="while-loop.html">20. While Loop</a>
+    <a href="functions.html">21. Functions</a>
+    <a href="parameters.html">22. Function Parameters</a>
+    <a href="objects.html">23. Objects</a>
+    <a href="arrays.html">24. Arrays</a>
+    <a href="array-methods.html">25. Array Methods</a>
+    <a href="events.html">26. JavaScript Events</a>
+    <a href="dom.html">27. HTML DOM</a>
+    <a href="dom-elements.html">28. DOM Elements</a>
+    <a href="dom-html.html">29. DOM HTML</a>
+    <a href="dom-css.html" class="active">30. DOM CSS</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="index.html">JavaScript</a> /
+        DOM CSS
+    </div>
+
+    <h1>JavaScript DOM CSS</h1>
+
+    <p>
+        JavaScript DOM CSS allows us to change the styles of HTML
+        elements dynamically. We can modify colors, backgrounds,
+        fonts, borders, dimensions and more using JavaScript.
+    </p>
+
+    <div class="js-note">
+        <strong>Why DOM CSS?</strong>
+        <p>
+            DOM CSS helps us create interactive web pages.
+            For example, we can change a button color when clicked,
+            hide or show content, and change layouts dynamically.
+        </p>
+    </div>
+
+    <h2>1. Changing CSS Using style Property</h2>
+
+    <p>
+        We can use the <code>style</code> property to change
+        the inline CSS of an HTML element.
+    </p>
+
+    <pre><code>const element = document.getElementById("demo");
+
+element.style.color = "blue";
+element.style.fontSize = "24px";
+element.style.backgroundColor = "lightyellow";</code></pre>
+
+    <div class="js-demo">
+        <p id="styleExample">Change my CSS using JavaScript.</p>
+        <button onclick="changeTextStyle()">Change Text Style</button>
+    </div>
+
+    <h2>2. Changing Background Color</h2>
+
+    <p>
+        Use <code>backgroundColor</code> to change an element's background.
+    </p>
+
+    <pre><code>document.getElementById("box").style.backgroundColor = "blue";</code></pre>
+
+    <div class="js-demo">
+        <div id="backgroundBox"
+             style="padding:30px; background:#e2e8f0; border-radius:8px;">
+            Background Color Demo
+        </div>
+        <br>
+        <button onclick="changeBackground()">Change Background</button>
+    </div>
+
+    <h2>3. Changing Font Properties</h2>
+
+    <p>
+        JavaScript can change font size, weight, family and style.
+    </p>
+
+    <pre><code>const text = document.getElementById("fontDemo");
+
+text.style.fontSize = "25px";
+text.style.fontWeight = "bold";
+text.style.fontFamily = "Arial";
+text.style.fontStyle = "italic";</code></pre>
+
+    <div class="js-demo">
+        <p id="fontDemo">JavaScript Font Styling Example</p>
+        <button onclick="changeFont()">Change Font Properties</button>
+    </div>
+
+    <h2>4. Changing Borders</h2>
+
+    <p>
+        Use the <code>border</code> style property to change
+        an element's border.
+    </p>
+
+    <pre><code>const box = document.getElementById("borderDemo");
+
+box.style.border = "3px solid blue";
+box.style.borderRadius = "12px";</code></pre>
+
+    <div class="js-demo">
+        <div id="borderDemo" style="padding:20px; border:1px solid #94a3b8;">
+            Border Styling Example
+        </div>
+        <br>
+        <button onclick="changeBorder()">Change Border</button>
+    </div>
+
+    <h2>5. Changing Width and Height</h2>
+
+    <p>
+        JavaScript can dynamically change the width and height
+        of HTML elements.
+    </p>
+
+    <pre><code>const box = document.getElementById("sizeDemo");
+
+box.style.width = "250px";
+box.style.height = "120px";</code></pre>
+
+    <div class="js-demo">
+        <div id="sizeDemo"
+             style="width:120px; height:70px; background:#bfdbfe; padding:10px;">
+            Resize Me
+        </div>
+        <br>
+        <button onclick="changeSize()">Change Size</button>
+    </div>
+
+    <h2>6. Hiding and Showing Elements</h2>
+
+    <p>
+        The <code>display</code> property controls whether an element
+        is displayed on the page.
+    </p>
+
+    <pre><code>// Hide an element
+element.style.display = "none";
+
+// Show an element
+element.style.display = "block";</code></pre>
+
+    <div class="js-demo">
+        <p id="visibilityDemo">You can hide or show this paragraph.</p>
+        <button onclick="hideElement()">Hide</button>
+        <button onclick="showElement()">Show</button>
+    </div>
+
+    <h2>7. Adding and Removing CSS Classes</h2>
+
+    <p>
+        The <code>classList</code> property helps us manage CSS classes.
+        It is useful when multiple CSS properties need to change together.
+    </p>
+
+    <pre><code>element.classList.add("active");
+
+element.classList.remove("active");
+
+element.classList.toggle("active");</code></pre>
+
+    <div class="js-demo">
+        <style>
+            .activeStyle {
+                background: #2563eb;
+                color: white;
+                padding: 20px;
+                border-radius: 10px;
+                font-weight: bold;
+            }
+        </style>
+
+        <div id="classDemo" style="padding:20px; border:1px solid #94a3b8;">
+            Toggle my CSS class.
+        </div>
+        <br>
+        <button onclick="toggleCSSClass()">Toggle CSS Class</button>
+    </div>
+
+    <h2>8. Reading CSS Styles</h2>
+
+    <p>
+        The <code>getComputedStyle()</code> method reads the final
+        computed styles applied to an element.
+    </p>
+
+    <pre><code>const element = document.getElementById("readStyle");
+
+const styles = window.getComputedStyle(element);
+
+console.log(styles.color);
+console.log(styles.fontSize);</code></pre>
+
+    <div class="js-demo">
+        <p id="readStyle" style="color:blue; font-size:20px;">
+            Read my computed CSS styles.
+        </p>
+        <button onclick="readCSS()">Read CSS Styles</button>
+        <p id="cssOutput"></p>
+    </div>
+
+    <h2>9. CSS Transitions with JavaScript</h2>
+
+    <p>
+        CSS transitions make style changes smoother.
+        JavaScript can trigger these changes by adding a CSS class.
+    </p>
+
+    <div class="js-demo">
+        <style>
+            #transitionBox {
+                width:100px;
+                height:70px;
+                background:#2563eb;
+                border-radius:8px;
+                transition:all 0.5s ease;
+            }
+
+            #transitionBox.expanded {
+                width:250px;
+                background:#0f172a;
+                border-radius:20px;
+            }
+        </style>
+
+        <div id="transitionBox"></div>
+        <br>
+        <button onclick="animateBox()">Animate Box</button>
+    </div>
+
+    <h2>10. DOM CSS Practice Editor</h2>
+
+    <p>
+        Practice changing colors, fonts, backgrounds and visibility
+        using JavaScript.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>JavaScript DOM CSS Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false"><h2 id="heading">Welcome to JavaScript!</h2>
+
+<p id="description">Learn DOM CSS step by step.</p>
+
+<button onclick="changeDesign()">Change Design</button>
+
+<script>
+function changeDesign() {
+    const heading = document.getElementById("heading");
+    const description = document.getElementById("description");
+
+    heading.style.color = "blue";
+    heading.style.fontSize = "30px";
+
+    description.style.backgroundColor = "lightyellow";
+    description.style.padding = "12px";
+}
+</script></textarea>
+
+        <h3>Output</h3>
+
+        <iframe
+            id="outputFrame"
+            title="DOM CSS Output"
+            sandbox="allow-scripts">
+        </iframe>
+    </div>
+
+    <h2>11. Important DOM CSS Properties</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>style.color</td><td>Changes text color.</td></tr>
+                <tr><td>style.backgroundColor</td><td>Changes background color.</td></tr>
+                <tr><td>style.fontSize</td><td>Changes font size.</td></tr>
+                <tr><td>style.fontWeight</td><td>Changes font weight.</td></tr>
+                <tr><td>style.border</td><td>Changes border.</td></tr>
+                <tr><td>style.width</td><td>Changes width.</td></tr>
+                <tr><td>style.height</td><td>Changes height.</td></tr>
+                <tr><td>style.display</td><td>Shows or hides elements.</td></tr>
+                <tr><td>classList.add()</td><td>Adds a CSS class.</td></tr>
+                <tr><td>classList.remove()</td><td>Removes a CSS class.</td></tr>
+                <tr><td>getComputedStyle()</td><td>Reads computed styles.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>12. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>Changing CSS styles with JavaScript.</li>
+        <li>Changing background colors.</li>
+        <li>Modifying font properties.</li>
+        <li>Changing borders and dimensions.</li>
+        <li>Hiding and showing HTML elements.</li>
+        <li>Adding and removing CSS classes.</li>
+        <li>Reading computed styles.</li>
+        <li>Creating CSS transitions with JavaScript.</li>
+    </ul>
+
+    <div class="js-note">
+        <strong>Congratulations!</strong>
+        <p>
+            You have completed all 30 lessons in the Incisive Programming
+            JavaScript beginner course. Keep practicing and build
+            real-world projects to improve your skills.
+        </p>
+    </div>
+
+    <div class="lesson-nav">
+        <a href="dom-html.html">← Previous: DOM HTML</a>
+        <a href="../../pages/tutorials.html">Back to All Tutorials →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script>
+function changeTextStyle() {
+    const element = document.getElementById("styleExample");
+
+    element.style.color = "#2563eb";
+    element.style.fontSize = "24px";
+    element.style.fontWeight = "bold";
+}
+
+function changeBackground() {
+    document.getElementById("backgroundBox").style.backgroundColor =
+        "#bfdbfe";
+}
+
+function changeFont() {
+    const element = document.getElementById("fontDemo");
+
+    element.style.fontSize = "25px";
+    element.style.fontWeight = "bold";
+    element.style.fontFamily = "Arial";
+    element.style.fontStyle = "italic";
+}
+
+function changeBorder() {
+    const element = document.getElementById("borderDemo");
+
+    element.style.border = "3px solid #2563eb";
+    element.style.borderRadius = "12px";
+}
+
+function changeSize() {
+    const element = document.getElementById("sizeDemo");
+
+    element.style.width = "250px";
+    element.style.height = "120px";
+}
+
+function hideElement() {
+    document.getElementById("visibilityDemo").style.display = "none";
+}
+
+function showElement() {
+    document.getElementById("visibilityDemo").style.display = "block";
+}
+
+function toggleCSSClass() {
+    document.getElementById("classDemo")
+        .classList.toggle("activeStyle");
+}
+
+function readCSS() {
+    const element = document.getElementById("readStyle");
+    const styles = window.getComputedStyle(element);
+
+    document.getElementById("cssOutput").textContent =
+        "Color: " + styles.color +
+        " | Font size: " + styles.fontSize;
+}
+
+function animateBox() {
+    document.getElementById("transitionBox")
+        .classList.toggle("expanded");
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python File Handling - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html" class="active">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        File Handling
+    </div>
+
+    <h1>Python File Handling</h1>
+
+    <p>
+        File handling in Python allows you to create, read, write,
+        append and manage files. It is useful for storing information
+        permanently and retrieving it later.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> Python uses the built-in open() function
+        to work with files. Always close files when you finish using them,
+        or use the with statement to manage them automatically.
+    </div>
+
+    <h2>1. What is File Handling?</h2>
+
+    <p>
+        File handling means performing operations on files stored
+        on a computer, such as reading information or saving data.
+    </p>
+
+    <h2>2. Opening a File</h2>
+
+    <p>
+        Use open() to open a file. It accepts a filename and a mode.
+    </p>
+
+    <pre class="code-block"><code>file = open("example.txt", "r")
+
+print(file.read())
+
+file.close()</code></pre>
+
+    <p>
+        The example above opens an existing file for reading.
+        The file must exist in the current working directory.
+    </p>
+
+    <h2>3. File Opening Modes</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Mode</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>r</td>
+                <td>Read an existing file.</td>
+            </tr>
+            <tr>
+                <td>w</td>
+                <td>Write to a file. Creates it if needed and overwrites existing content.</td>
+            </tr>
+            <tr>
+                <td>a</td>
+                <td>Append content to the end of a file.</td>
+            </tr>
+            <tr>
+                <td>x</td>
+                <td>Create a new file. Fails if the file already exists.</td>
+            </tr>
+            <tr>
+                <td>r+</td>
+                <td>Read and write an existing file.</td>
+            </tr>
+            <tr>
+                <td>b</td>
+                <td>Binary mode, used with another mode such as rb or wb.</td>
+            </tr>
+            <tr>
+                <td>t</td>
+                <td>Text mode, which is the default.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Reading a File</h2>
+
+    <p>
+        Use read() to read the contents of a file.
+    </p>
+
+    <pre class="code-block"><code>with open("example.txt", "r") as file:
+    content = file.read()
+    print(content)</code></pre>
+
+    <h2>5. Reading One Line</h2>
+
+    <p>
+        Use readline() to read one line at a time.
+    </p>
+
+    <pre class="code-block"><code>with open("example.txt", "r") as file:
+    line = file.readline()
+    print(line)</code></pre>
+
+    <h2>6. Reading All Lines</h2>
+
+    <p>
+        Use readlines() to get all lines as a list.
+    </p>
+
+    <pre class="code-block"><code>with open("example.txt", "r") as file:
+    lines = file.readlines()
+
+    for line in lines:
+        print(line.strip())</code></pre>
+
+    <h2>7. Writing to a File</h2>
+
+    <p>
+        Use write mode (w) to write content.
+        Existing content is overwritten.
+    </p>
+
+    <pre class="code-block"><code>with open("example.txt", "w") as file:
+    file.write("Welcome to Python File Handling!")
+
+print("File written successfully")</code></pre>
+
+    <h2>8. Appending to a File</h2>
+
+    <p>
+        Use append mode (a) to add content without removing
+        the existing content.
+    </p>
+
+    <pre class="code-block"><code>with open("example.txt", "a") as file:
+    file.write("\nLearning Python is easy!")
+
+print("Content appended")</code></pre>
+
+    <h2>9. Creating a New File</h2>
+
+    <p>
+        Use x mode to create a new file.
+        Python raises FileExistsError if the file already exists.
+    </p>
+
+    <pre class="code-block"><code>with open("newfile.txt", "x") as file:
+    file.write("This is a new file.")
+
+print("File created")</code></pre>
+
+    <h2>10. Checking Whether a File Exists</h2>
+
+    <p>
+        The os.path module provides a way to check whether
+        a particular path exists.
+    </p>
+
+    <pre class="code-block"><code>import os
+
+if os.path.exists("example.txt"):
+    print("File exists")
+else:
+    print("File does not exist")</code></pre>
+
+    <h2>11. Deleting a File</h2>
+
+    <p>
+        Use os.remove() to delete a file.
+        Check that the file exists before deleting it.
+    </p>
+
+    <pre class="code-block"><code>import os
+
+if os.path.exists("example.txt"):
+    os.remove("example.txt")
+    print("File deleted")
+else:
+    print("File not found")</code></pre>
+
+    <div class="js-note">
+        <strong>Warning:</strong> Deleting a file is permanent in many
+        environments. Check the filename carefully before using os.remove().
+    </div>
+
+    <h2>12. Using the with Statement</h2>
+
+    <p>
+        The with statement automatically closes a file after the block
+        finishes, even if an error occurs.
+    </p>
+
+    <pre class="code-block"><code>with open("example.txt", "w") as file:
+    file.write("Hello Python")
+
+print("File operation completed")</code></pre>
+
+    <h2>13. Try It Yourself</h2>
+
+    <p>
+        This example demonstrates writing text to an in-memory file
+        and reading it back. It works in the browser-based Python editor
+        without requiring access to the computer's file system.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">from io import StringIO
+
+# Create an in-memory text file
+file = StringIO()
+
+# Write content
+file.write("Welcome to Incisive Programming!")
+file.write("\nLearning Python File Handling.")
+
+# Move to the beginning
+file.seek(0)
+
+# Read content
+content = file.read()
+
+print("File Content:")
+print(content)
+
+# Close the in-memory file
+file.close()</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>14. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Use open() to open files.</li>
+        <li>Use r mode to read files.</li>
+        <li>Use w mode to write and overwrite files.</li>
+        <li>Use a mode to append content.</li>
+        <li>Use x mode to create a new file without overwriting an existing one.</li>
+        <li>Use read(), readline() and readlines() to read content.</li>
+        <li>Use write() to save text to a file.</li>
+        <li>Use the with statement to close files automatically.</li>
+        <li>Use os.remove() to delete a file.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="dates.html">← Previous: Python Dates</a>
+        <a href="exceptions.html">Next: Python Exceptions →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

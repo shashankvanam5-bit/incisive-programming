@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creating Tables | Incisive Programming</title>
+<style>
+:root{--primary:#2563eb;--navy:#0f172a;--bg:#f8fafc;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,850px);gap:28px;align-items:start}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:10px}
+.sidebar{padding:20px;position:sticky;top:85px}
+.sidebar h3{color:var(--navy);margin-bottom:12px;font-size:15px}
+.sidebar a{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:13px;margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:bold}
+.sidebar small{display:block;color:#94a3b8}
+.content{padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin:14px 0}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info,.success,.warning{padding:16px;border-radius:7px;margin:18px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary)}
+.success{background:#f0fdf4;border-left:4px solid #16a34a}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b}
+.codebox{background:#0f172a;color:#e2e8f0;padding:20px;border-radius:9px;margin:14px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font:14px Consolas,monospace;padding-top:20px}
+.copy{position:absolute;right:10px;top:8px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.quiz label{display:block;padding:7px;cursor:pointer}
+button.submit,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:15px auto}.sidebar{position:static}.content{padding:23px}h1{font-size:27px}.top-links{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+<nav class="top-links">
+<a href="../../index.html">Home</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="index.html">SQL Course</a>
+</nav>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="02-what-is-a-database.html">02. What is a Database?</a>
+<a href="03-sql-installation-setup.html">03. SQL Installation & Setup</a>
+<a href="04-sql-syntax.html">04. SQL Syntax</a>
+<a href="05-creating-a-database.html">05. Creating a Database</a>
+<a class="active" href="06-creating-tables.html"><small>LESSON 06</small>Creating Tables</a>
+<a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+<div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="index.html">SQL</a> / Lesson 06</div>
+<span class="badge">SQL BEGINNER COURSE · LESSON 06</span>
+<h1>Creating Tables</h1>
+<p class="subtitle">Learn how to create database tables, define columns and understand table structure.</p>
+
+<div class="info">
+<strong>Learning objectives</strong>
+<ul>
+<li>Understand what a database table is.</li>
+<li>Create tables using CREATE TABLE.</li>
+<li>Define columns and data types.</li>
+<li>Use basic constraints.</li>
+<li>View and inspect table structures.</li>
+</ul>
+</div>
+
+<h2 id="table">1. What is a Table?</h2>
+<p>A table is a structure inside a relational database used to store related information in rows and columns.</p>
+<p>For example, a students table may store each student's ID, name, email and age.</p>
+<div class="table-wrap">
+<table>
+<tr><th>student_id</th><th>name</th><th>age</th></tr>
+<tr><td>1</td><td>Ravi</td><td>20</td></tr>
+<tr><td>2</td><td>Priya</td><td>21</td></tr>
+<tr><td>3</td><td>Arun</td><td>19</td></tr>
+</table>
+</div>
+<ul>
+<li><strong>Column:</strong> A named field such as name or age.</li>
+<li><strong>Row:</strong> One complete record in the table.</li>
+<li><strong>Cell:</strong> A single value at the intersection of a row and column.</li>
+</ul>
+
+<h2 id="create-table">2. CREATE TABLE Statement</h2>
+<p>The <code>CREATE TABLE</code> statement creates a new table inside the currently selected database.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE students (
+    student_id INT,
+    name VARCHAR(100),
+    age INT
+);</pre>
+</div>
+<p>Explanation:</p>
+<ul>
+<li><code>CREATE TABLE</code> – creates a table.</li>
+<li><code>students</code> – name of the table.</li>
+<li><code>student_id</code>, <code>name</code>, <code>age</code> – column names.</li>
+<li><code>INT</code> and <code>VARCHAR(100)</code> – data types.</li>
+</ul>
+
+<h2 id="database">3. Select the Database First</h2>
+<p>Before creating a table, select the database where the table should be stored.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS college;
+
+USE college;
+
+CREATE TABLE students (
+    student_id INT,
+    name VARCHAR(100),
+    age INT
+);</pre>
+</div>
+<div class="warning">If you do not select a database first, MySQL may return the error: No database selected.</div>
+
+<h2 id="datatypes">4. Choose Data Types for Columns</h2>
+<p>Every column needs a data type that defines what kind of values it can store.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Data type</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>INT</td><td>Whole numbers</td><td>20</td></tr>
+<tr><td>VARCHAR(100)</td><td>Variable-length text</td><td>'Ravi'</td></tr>
+<tr><td>CHAR(5)</td><td>Fixed-length text</td><td>'ABCDE'</td></tr>
+<tr><td>DATE</td><td>Date values</td><td>'2026-12-28'</td></tr>
+<tr><td>DECIMAL(10,2)</td><td>Exact decimal values</td><td>1250.50</td></tr>
+<tr><td>TEXT</td><td>Long text</td><td>'Description...'</td></tr>
+<tr><td>BOOLEAN</td><td>Logical value (MySQL alias for TINYINT(1))</td><td>TRUE</td></tr>
+</table>
+</div>
+
+<h2 id="multiple-columns">5. Creating a Table with Multiple Columns</h2>
+<p>You can define multiple columns inside the same pair of parentheses, separating each column definition with a comma.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE employees (
+    employee_id INT,
+    employee_name VARCHAR(100),
+    email VARCHAR(150),
+    salary DECIMAL(10,2),
+    joining_date DATE
+);</pre>
+</div>
+<p>This creates an employees table with five columns.</p>
+
+<h2 id="constraints">6. Basic Column Constraints</h2>
+<p>Constraints are rules that help control the data stored in a table.</p>
+<h3>NOT NULL</h3>
+<p>Prevents a column from storing NULL values.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE teachers (
+    teacher_id INT,
+    teacher_name VARCHAR(100) NOT NULL
+);</pre>
+</div>
+
+<h3>PRIMARY KEY</h3>
+<p>Uniquely identifies each row in a table. A primary key cannot contain NULL values.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL
+);</pre>
+</div>
+
+<h3>UNIQUE</h3>
+<p>Ensures that values in a column are unique according to the database's comparison rules.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE users (
+    user_id INT PRIMARY KEY,
+    email VARCHAR(150) UNIQUE
+);</pre>
+</div>
+
+<h3>DEFAULT</h3>
+<p>Provides a default value when an INSERT statement does not supply a value for the column.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    status VARCHAR(30) DEFAULT 'Pending'
+);</pre>
+</div>
+
+<h2 id="if-not-exists">7. CREATE TABLE IF NOT EXISTS</h2>
+<p>If the table already exists, a normal CREATE TABLE statement returns an error. You can use IF NOT EXISTS to avoid that duplicate-table error.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE TABLE IF NOT EXISTS students (
+    student_id INT,
+    name VARCHAR(100),
+    age INT
+);</pre>
+</div>
+<p>If the table already exists, MySQL does not create another table with the same name.</p>
+
+<h2 id="show">8. Display Tables in a Database</h2>
+<p>Use <code>SHOW TABLES</code> to display the tables in the currently selected database.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>USE college;
+
+SHOW TABLES;</pre>
+</div>
+
+<h2 id="describe">9. View Table Structure with DESCRIBE</h2>
+<p>The <code>DESCRIBE</code> command shows information about a table's columns, data types, keys and whether NULL values are allowed.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>DESCRIBE students;</pre>
+</div>
+<p>You can also use the shorter form:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>DESC students;</pre>
+</div>
+
+<h2 id="drop">10. Delete a Table with DROP TABLE</h2>
+<p>The <code>DROP TABLE</code> command permanently removes a table and its data from the database.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>DROP TABLE students;</pre>
+</div>
+<div class="warning"><strong>Be careful:</strong> DROP TABLE deletes the table structure and all its records. Check the table name and backup important data before running this command.</div>
+<p>To avoid an error if the table does not exist:</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>DROP TABLE IF EXISTS students;</pre>
+</div>
+
+<h2 id="complete">11. Complete Practical Example</h2>
+<p>Run the following commands in MySQL Workbench. This example creates a college database and a students table.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS college;
+
+USE college;
+
+CREATE TABLE IF NOT EXISTS students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE,
+    age INT,
+    joining_date DATE
+);
+
+SHOW TABLES;
+
+DESCRIBE students;</pre>
+</div>
+<div class="success">You have created a database table with five columns and basic constraints.</div>
+
+<h2 id="practice">12. Practice Exercise</h2>
+<p>Create a database named <code>company</code> and then create an employees table with these columns:</p>
+<ul>
+<li>employee_id – INT and PRIMARY KEY</li>
+<li>employee_name – VARCHAR(100) and NOT NULL</li>
+<li>email – VARCHAR(150) and UNIQUE</li>
+<li>salary – DECIMAL(10,2)</li>
+<li>joining_date – DATE</li>
+</ul>
+<p>After creating the table, display all tables and inspect its structure.</p>
+
+<h2 id="summary">13. Lesson Summary</h2>
+<ul>
+<li>Tables store information in rows and columns.</li>
+<li>CREATE TABLE creates a new table.</li>
+<li>Data types define the kind of values a column can store.</li>
+<li>Constraints apply rules to table data.</li>
+<li>SHOW TABLES displays tables in the selected database.</li>
+<li>DESCRIBE shows a table's structure.</li>
+<li>DROP TABLE removes a table and its data.</li>
+</ul>
+
+<h2 id="quiz">14. Knowledge Check</h2>
+<div class="quiz">
+<p><strong>1. Which SQL command creates a new table?</strong></p>
+<label><input type="radio" name="q1" value="a"> CREATE DATABASE</label>
+<label><input type="radio" name="q1" value="b"> CREATE TABLE</label>
+<label><input type="radio" name="q1" value="c"> INSERT INTO</label>
+</div>
+<div class="quiz">
+<p><strong>2. Which data type is commonly used to store variable-length text?</strong></p>
+<label><input type="radio" name="q2" value="a"> INT</label>
+<label><input type="radio" name="q2" value="b"> DATE</label>
+<label><input type="radio" name="q2" value="c"> VARCHAR</label>
+</div>
+<div class="quiz">
+<p><strong>3. Which command displays a table's structure in MySQL?</strong></p>
+<label><input type="radio" name="q3" value="a"> DESCRIBE</label>
+<label><input type="radio" name="q3" value="b"> SHOW DATABASES</label>
+<label><input type="radio" name="q3" value="c"> USE</label>
+</div>
+<button class="submit" onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="05-creating-a-database.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+</main>
+</div>
+
+<footer class="footer">© 2026 Incisive Programming. Learn. Practice. Build.</footer>
+
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText="Copy",1500);
+ }).catch(()=>{button.innerText="Copy failed";});
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"c",q3:"a"};
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ });
+ const result=document.getElementById("quizResult");
+ if(answered!==3){
+  result.style.color="#d97706";
+  result.innerText="Please answer all 3 questions.";
+  return;
+ }
+ result.style.color=score===3?"#16a34a":"#dc2626";
+ result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+</body>
+</html>

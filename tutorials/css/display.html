@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Display Property - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">CSS Tutorials</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorials</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html" class="active">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / CSS Tutorials / Display Property
+        </div>
+
+        <section class="lesson-section">
+            <h1>Lesson 18: CSS Display Property</h1>
+
+            <p>
+                The CSS display property controls how an HTML element
+                appears in the webpage layout. It determines whether
+                an element behaves like a block, inline element,
+                flex container, grid container, or is hidden.
+            </p>
+
+            <div class="info-box">
+                <strong>Learning Objectives:</strong>
+                <ul>
+                    <li>Understand the CSS display property.</li>
+                    <li>Learn block and inline elements.</li>
+                    <li>Understand inline-block.</li>
+                    <li>Learn display none and visibility hidden.</li>
+                    <li>Understand flex and grid display modes.</li>
+                    <li>Practice display properties using a live editor.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What is the CSS Display Property?</h2>
+
+            <p>
+                Every HTML element has a default display behavior.
+                The display property allows us to change that behavior.
+            </p>
+
+            <pre><code>element {
+    display: value;
+}</code></pre>
+
+            <p>Example:</p>
+
+            <pre><code>div {
+    display: inline;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Display: Block</h2>
+
+            <p>
+                A block-level element starts on a new line and normally
+                takes up the available width of its parent container.
+            </p>
+
+            <h3>Examples of block elements</h3>
+            <ul>
+                <li>div</li>
+                <li>p</li>
+                <li>h1 to h6</li>
+                <li>section</li>
+                <li>article</li>
+            </ul>
+
+            <pre><code>.box {
+    display: block;
+    background-color: lightblue;
+    width: 200px;
+    padding: 15px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Output</h3>
+                <div style="display:block;background:#bfdbfe;padding:12px;margin-bottom:8px;">
+                    Block Element 1
+                </div>
+                <div style="display:block;background:#bbf7d0;padding:12px;">
+                    Block Element 2
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Display: Inline</h2>
+
+            <p>
+                Inline elements do not start on a new line.
+                They occupy only the space required by their content.
+            </p>
+
+            <h3>Examples of inline elements</h3>
+            <ul>
+                <li>span</li>
+                <li>a</li>
+                <li>strong</li>
+                <li>em</li>
+            </ul>
+
+            <pre><code>.box {
+    display: inline;
+    background-color: lightgreen;
+    padding: 10px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Output</h3>
+                <span style="display:inline;background:#bbf7d0;padding:8px;">Inline One</span>
+                <span style="display:inline;background:#bfdbfe;padding:8px;">Inline Two</span>
+                <span style="display:inline;background:#fde68a;padding:8px;">Inline Three</span>
+            </div>
+
+            <div class="info-box">
+                <strong>Important:</strong>
+                Width and height do not work as expected on ordinary
+                inline elements. Top and bottom margins also do not
+                affect their layout in the same way as block elements.
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Display: Inline-Block</h2>
+
+            <p>
+                Inline-block elements appear next to each other like
+                inline elements, but allow width and height to be set.
+            </p>
+
+            <pre><code>.box {
+    display: inline-block;
+    width: 150px;
+    height: 80px;
+    background-color: orange;
+    padding: 15px;
+    margin: 5px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Output</h3>
+                <div style="display:inline-block;width:110px;height:65px;background:#bfdbfe;padding:10px;margin:5px;vertical-align:top;">
+                    Box One
+                </div>
+                <div style="display:inline-block;width:110px;height:65px;background:#bbf7d0;padding:10px;margin:5px;vertical-align:top;">
+                    Box Two
+                </div>
+                <div style="display:inline-block;width:110px;height:65px;background:#fde68a;padding:10px;margin:5px;vertical-align:top;">
+                    Box Three
+                </div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Display: None</h2>
+
+            <p>
+                The display: none property completely removes an element
+                from the page layout. It does not occupy any space.
+            </p>
+
+            <pre><code>.hidden-box {
+    display: none;
+}</code></pre>
+
+            <p>Example:</p>
+
+            <pre><code>&lt;p&gt;This paragraph is visible.&lt;/p&gt;
+&lt;p style="display:none;"&gt;
+    This paragraph is hidden.
+&lt;/p&gt;</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Visibility: Hidden</h2>
+
+            <p>
+                The visibility property controls whether an element
+                is visible. When visibility is hidden, the element
+                becomes invisible but its layout space remains.
+            </p>
+
+            <pre><code>.hidden-box {
+    visibility: hidden;
+}</code></pre>
+
+            <div class="info-box">
+                **Difference:**
+                <ul>
+                    <li><code>display: none</code> removes the element and its space.</li>
+                    <li><code>visibility: hidden</code> hides the element but preserves its space.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Display: Flex</h2>
+
+            <p>
+                The display: flex property creates a flex container.
+                It helps arrange child elements in a row or column.
+            </p>
+
+            <pre><code>.container {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Output</h3>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <div style="background:#bfdbfe;padding:20px;flex:1;text-align:center;">Item 1</div>
+                    <div style="background:#bbf7d0;padding:20px;flex:1;text-align:center;">Item 2</div>
+                    <div style="background:#fde68a;padding:20px;flex:1;text-align:center;">Item 3</div>
+                </div>
+            </div>
+
+            <p>We will study Flexbox in detail in Lesson 21.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Display: Grid</h2>
+
+            <p>
+                The display: grid property creates a grid container.
+                It allows us to arrange elements into rows and columns.
+            </p>
+
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h3>Output</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                    <div style="background:#bfdbfe;padding:20px;text-align:center;">1</div>
+                    <div style="background:#bbf7d0;padding:20px;text-align:center;">2</div>
+                    <div style="background:#fde68a;padding:20px;text-align:center;">3</div>
+                    <div style="background:#ddd6fe;padding:20px;text-align:center;">4</div>
+                    <div style="background:#fecdd3;padding:20px;text-align:center;">5</div>
+                    <div style="background:#bae6fd;padding:20px;text-align:center;">6</div>
+                </div>
+            </div>
+
+            <p>We will study CSS Grid in detail in Lesson 22.</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Display: List Item</h2>
+
+            <p>
+                The list-item value makes an element behave like a
+                list item, including a marker by default.
+            </p>
+
+            <pre><code>.custom-item {
+    display: list-item;
+    margin-left: 25px;
+}</code></pre>
+
+            <div class="demo-box">
+                <div style="display:list-item;margin-left:30px;">First item</div>
+                <div style="display:list-item;margin-left:30px;">Second item</div>
+                <div style="display:list-item;margin-left:30px;">Third item</div>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. Display: Contents</h2>
+
+            <p>
+                The display: contents value makes an element's own
+                box disappear from the layout while its children
+                participate in the parent's layout.
+            </p>
+
+            <pre><code>.wrapper {
+    display: contents;
+}</code></pre>
+
+            <p>
+                Use this property carefully because it changes how
+                an element participates in the layout and accessibility
+                behavior may vary.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Display Property Comparison</h2>
+
+            <div style="overflow-x:auto;">
+                <table class="demo-table">
+                    <tr>
+                        <th>Value</th>
+                        <th>Behavior</th>
+                    </tr>
+                    <tr>
+                        <td>block</td>
+                        <td>Starts on a new line and takes available width.</td>
+                    </tr>
+                    <tr>
+                        <td>inline</td>
+                        <td>Stays in the same line and uses content width.</td>
+                    </tr>
+                    <tr>
+                        <td>inline-block</td>
+                        <td>Stays inline but supports width and height.</td>
+                    </tr>
+                    <tr>
+                        <td>none</td>
+                        <td>Removes the element from layout.</td>
+                    </tr>
+                    <tr>
+                        <td>flex</td>
+                        <td>Creates a flex container.</td>
+                    </tr>
+                    <tr>
+                        <td>grid</td>
+                        <td>Creates a grid container.</td>
+                    </tr>
+                    <tr>
+                        <td>list-item</td>
+                        <td>Displays an element like a list item.</td>
+                    </tr>
+                    <tr>
+                        <td>contents</td>
+                        <td>Removes the element's own layout box.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Live CSS Display Editor</h2>
+
+            <p>
+                Modify the display property and click Run Code
+                to see how elements behave.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    border: 2px solid #2563eb;
+    padding: 15px;
+}
+
+.box {
+    display: inline-block;
+    background-color: #bfdbfe;
+    padding: 20px;
+    margin: 5px;
+    width: 100px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Display Property</h2>
+
+<div class="container">
+    <div class="box">Box 1</div>
+    <div class="box">Box 2</div>
+    <div class="box">Box 3</div>
+</div>
+
+</body>
+</html></textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output:</h3>
+                <iframe id="outputFrame" title="CSS display live preview"></iframe>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. What You Learned</h2>
+            <ul>
+                <li>CSS display property and its purpose.</li>
+                <li>Block and inline elements.</li>
+                <li>Inline-block behavior.</li>
+                <li>Difference between display none and visibility hidden.</li>
+                <li>Flex and Grid display modes.</li>
+                <li>Other display values.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="tables.html" class="prev-btn">← Previous Lesson</a>
+            <a href="position.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

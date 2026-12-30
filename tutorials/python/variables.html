@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Variables - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html" class="active">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        Python Variables
+    </div>
+
+    <h1>Python Variables</h1>
+
+    <p>
+        Variables are used to store data in a Python program.
+        A variable acts as a name that refers to a value.
+        We can use variables to store names, numbers, prices,
+        results and other information.
+    </p>
+
+    <div class="js-note">
+        <strong>What is a Variable?</strong>
+        <p>
+            A variable is a named reference to an object in Python.
+            You can assign a value to a variable and use that value
+            throughout your program.
+        </p>
+    </div>
+
+    <h2>1. Creating Variables</h2>
+
+    <p>
+        Python variables are created when you assign a value
+        using the assignment operator (=).
+    </p>
+
+    <pre><code>name = "John"
+age = 25
+price = 99.50
+
+print(name)
+print(age)
+print(price)</code></pre>
+
+    <h3>Output</h3>
+
+    <pre><code>John
+25
+99.5</code></pre>
+
+    <h2>2. Variables Do Not Need Declaration</h2>
+
+    <p>
+        Unlike some programming languages, Python does not require
+        you to declare a variable type before assigning a value.
+    </p>
+
+    <pre><code>student = "Alex"
+marks = 90
+
+print(student)
+print(marks)</code></pre>
+
+    <h2>3. Changing Variable Values</h2>
+
+    <p>
+        You can assign a new value to an existing variable.
+    </p>
+
+    <pre><code>score = 50
+
+print(score)
+
+score = 100
+
+print(score)</code></pre>
+
+    <h3>Output</h3>
+
+    <pre><code>50
+100</code></pre>
+
+    <h2>4. Assigning Different Data Types</h2>
+
+    <p>
+        Python variables can refer to different types of values.
+    </p>
+
+    <pre><code>value = 100
+print(value)
+
+value = "Python"
+print(value)
+
+value = 25.5
+print(value)</code></pre>
+
+    <h2>5. Getting the Type of a Variable</h2>
+
+    <p>
+        The <code>type()</code> function returns the type of
+        an object referenced by a variable.
+    </p>
+
+    <pre><code>name = "John"
+age = 25
+price = 99.5
+
+print(type(name))
+print(type(age))
+print(type(price))</code></pre>
+
+    <h3>Output</h3>
+
+    <pre><code>&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;</code></pre>
+
+    <h2>6. Variable Naming Rules</h2>
+
+    <p>Python variable names must follow these rules:</p>
+
+    <ul class="learning-list">
+        <li>A variable name must start with a letter or underscore.</li>
+        <li>A variable name cannot start with a number.</li>
+        <li>Variable names can contain letters, numbers and underscores.</li>
+        <li>Variable names are case-sensitive.</li>
+        <li>Python keywords cannot be used as variable names.</li>
+        <li>Spaces are not allowed in variable names.</li>
+    </ul>
+
+    <h2>7. Valid Variable Names</h2>
+
+    <pre><code>name = "John"
+student_name = "Alex"
+age2 = 25
+_total = 500
+firstName = "David"
+
+print(name)
+print(student_name)
+print(age2)
+print(_total)
+print(firstName)</code></pre>
+
+    <h2>8. Invalid Variable Names</h2>
+
+    <div class="js-demo">
+        <table>
+            <thead>
+                <tr>
+                    <th>Invalid Name</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2name</td>
+                    <td>Cannot start with a number.</td>
+                </tr>
+                <tr>
+                    <td>student name</td>
+                    <td>Spaces are not allowed.</td>
+                </tr>
+                <tr>
+                    <td>first-name</td>
+                    <td>Hyphen is not allowed in identifiers.</td>
+                </tr>
+                <tr>
+                    <td>class</td>
+                    <td>Reserved Python keyword.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>9. Assigning Multiple Variables</h2>
+
+    <p>
+        Python allows multiple variables to receive values in one statement.
+    </p>
+
+    <pre><code>x, y, z = 10, 20, 30
+
+print(x)
+print(y)
+print(z)</code></pre>
+
+    <h2>10. Assigning the Same Value to Multiple Variables</h2>
+
+    <pre><code>a = b = c = 100
+
+print(a)
+print(b)
+print(c)</code></pre>
+
+    <h2>11. Unpacking Values</h2>
+
+    <p>
+        You can assign individual values from a collection
+        to multiple variables.
+    </p>
+
+    <pre><code>fruits = ["Apple", "Banana", "Orange"]
+
+first, second, third = fruits
+
+print(first)
+print(second)
+print(third)</code></pre>
+
+    <h2>12. Global and Local Variables</h2>
+
+    <p>
+        A variable created outside a function is generally
+        available throughout the module. A variable created
+        inside a function is local to that function unless
+        other scope rules apply.
+    </p>
+
+    <pre><code>message = "Global Variable"
+
+def greet():
+    name = "Local Variable"
+    print(message)
+    print(name)
+
+greet()</code></pre>
+
+    <h2>13. Python Variable Practice Editor</h2>
+
+    <p>
+        Practice creating variables, assigning values and
+        displaying their types.
+    </p>
+
+    <div class="editor-container">
+
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false"># Student information
+name = "Alex"
+age = 21
+marks = 95.5
+
+# Display variable values
+print("Name:", name)
+print("Age:", age)
+print("Marks:", marks)
+
+# Check variable types
+print(type(name))
+print(type(age))
+print(type(marks))
+
+# Update a variable
+age = 22
+print("Updated Age:", age)</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Your output will appear here.</pre>
+
+    </div>
+
+    <h2>14. What You Learned</h2>
+
+    <ul class="learning-list">
+        <li>What Python variables are.</li>
+        <li>How to create and update variables.</li>
+        <li>How to check variable types.</li>
+        <li>Variable naming rules.</li>
+        <li>Valid and invalid variable names.</li>
+        <li>Multiple variable assignment.</li>
+        <li>Variable unpacking.</li>
+        <li>Global and local variables.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="comments.html">← Previous: Python Comments</a>
+        <a href="data-types.html">Next: Python Data Types →</a>
+    </div>
+
+    <div class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn Programming Step by Step.</p>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

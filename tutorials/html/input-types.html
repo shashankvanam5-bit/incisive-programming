@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Input Types | Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .input-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .input-card {
+            padding: 15px;
+            border: 1px solid #dbe3ef;
+            border-radius: 8px;
+        }
+
+        .input-card label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-card input,
+        .input-card select {
+            max-width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .input-demo {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <span>HTML Tutorial</span>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html" class="active">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">Home / HTML / Input Types</div>
+
+        <h1>HTML Input Types</h1>
+
+        <p>
+            The HTML input element allows users to enter different
+            types of information into a form.
+        </p>
+
+        <section>
+            <h2>1. Text Input</h2>
+            <p>Used to collect single-line text.</p>
+
+            <pre><code>&lt;input type="text" placeholder="Enter your name"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoText">Your Name</label>
+                <input type="text" id="demoText" placeholder="Enter your name">
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Password Input</h2>
+            <p>Hides the entered characters visually.</p>
+
+            <pre><code>&lt;input type="password" placeholder="Enter password"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoPassword">Password</label>
+                <input type="password" id="demoPassword" placeholder="Enter password">
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Email Input</h2>
+            <p>Provides basic email format validation.</p>
+
+            <pre><code>&lt;input type="email" placeholder="Enter email"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoEmail">Email</label>
+                <input type="email" id="demoEmail" placeholder="example@email.com">
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Number Input</h2>
+            <p>Used to enter numeric values.</p>
+
+            <pre><code>&lt;input type="number" min="1" max="100"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoNumber">Age</label>
+                <input type="number" id="demoNumber" min="1" max="100">
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Telephone Input</h2>
+            <p>Used to collect telephone numbers.</p>
+
+            <pre><code>&lt;input type="tel" placeholder="Enter phone number"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoTel">Phone Number</label>
+                <input type="tel" id="demoTel" placeholder="Enter phone number">
+            </div>
+        </section>
+
+        <section>
+            <h2>6. URL Input</h2>
+            <p>Used to collect website addresses.</p>
+
+            <pre><code>&lt;input type="url" placeholder="https://example.com"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoUrl">Website URL</label>
+                <input type="url" id="demoUrl" placeholder="https://example.com">
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Date Input</h2>
+            <p>Allows users to select a date.</p>
+
+            <pre><code>&lt;input type="date"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoDate">Select Date</label>
+                <input type="date" id="demoDate">
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Time Input</h2>
+            <p>Allows users to select a time.</p>
+
+            <pre><code>&lt;input type="time"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoTime">Select Time</label>
+                <input type="time" id="demoTime">
+            </div>
+        </section>
+
+        <section>
+            <h2>9. DateTime-local Input</h2>
+            <p>Allows users to select a local date and time.</p>
+
+            <pre><code>&lt;input type="datetime-local"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoDateTime">Date and Time</label>
+                <input type="datetime-local" id="demoDateTime">
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Month Input</h2>
+            <p>Allows users to select a month and year.</p>
+
+            <pre><code>&lt;input type="month"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoMonth">Select Month</label>
+                <input type="month" id="demoMonth">
+            </div>
+        </section>
+
+        <section>
+            <h2>11. Week Input</h2>
+            <p>Allows users to select a week of the year.</p>
+
+            <pre><code>&lt;input type="week"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoWeek">Select Week</label>
+                <input type="week" id="demoWeek">
+            </div>
+        </section>
+
+        <section>
+            <h2>12. Color Input</h2>
+            <p>Allows users to select a color.</p>
+
+            <pre><code>&lt;input type="color"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoColor">Choose Color</label>
+                <input type="color" id="demoColor" value="#2563eb">
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Range Input</h2>
+            <p>Allows users to select a value using a slider.</p>
+
+            <pre><code>&lt;input type="range" min="0" max="100"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoRange">Volume</label>
+                <input type="range" id="demoRange" min="0" max="100" value="50">
+                <span id="rangeValue">50</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>14. File Input</h2>
+            <p>Allows users to choose a file from their device.</p>
+
+            <pre><code>&lt;input type="file"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoFile">Upload File</label>
+                <input type="file" id="demoFile">
+            </div>
+        </section>
+
+        <section>
+            <h2>15. Checkbox and Radio</h2>
+
+            <pre><code>&lt;input type="checkbox"&gt; Accept Terms
+
+&lt;input type="radio" name="gender"&gt; Male
+&lt;input type="radio" name="gender"&gt; Female</code></pre>
+
+            <div class="input-card">
+                <label>
+                    <input type="checkbox"> Accept Terms
+                </label>
+                <label>
+                    <input type="radio" name="demoChoice"> Option A
+                </label>
+                <label>
+                    <input type="radio" name="demoChoice"> Option B
+                </label>
+            </div>
+        </section>
+
+        <section>
+            <h2>16. Search Input</h2>
+            <p>Used to collect search queries.</p>
+
+            <pre><code>&lt;input type="search" placeholder="Search here"&gt;</code></pre>
+
+            <div class="input-card">
+                <label for="demoSearch">Search</label>
+                <input type="search" id="demoSearch" placeholder="Search here">
+            </div>
+        </section>
+
+        <section>
+            <h2>17. Hidden Input</h2>
+            <p>
+                Stores a value in a form without displaying an input
+                control to the user. It is not a security mechanism.
+            </p>
+
+            <pre><code>&lt;input type="hidden" name="userId" value="123"&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>18. Submit and Reset Inputs</h2>
+
+            <pre><code>&lt;input type="submit" value="Submit Form"&gt;
+&lt;input type="reset" value="Reset Form"&gt;</code></pre>
+
+            <div class="input-card">
+                <form>
+                    <input type="text" placeholder="Enter anything">
+                    <br><br>
+                    <input type="submit" value="Submit Form">
+                    <input type="reset" value="Reset Form">
+                </form>
+            </div>
+        </section>
+
+        <section>
+            <h2>19. Live Code Editor</h2>
+
+            <textarea id="codeEditor" class="editor" rows="22"><h2>Student Registration</h2>
+
+<form>
+    <label>Name:</label>
+    <input type="text" placeholder="Enter name">
+
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" placeholder="Enter email">
+
+    <br><br>
+
+    <label>Password:</label>
+    <input type="password" placeholder="Password">
+
+    <br><br>
+
+    <label>Date of Birth:</label>
+    <input type="date">
+
+    <br><br>
+
+    <label>Choose Course:</label>
+    <input type="text" list="courses">
+
+    <datalist id="courses">
+        <option value="HTML">
+        <option value="CSS">
+        <option value="JavaScript">
+    </datalist>
+
+    <br><br>
+
+    <label>Choose Color:</label>
+    <input type="color">
+
+    <br><br>
+
+    <button type="submit">Register</button>
+</form></textarea>
+
+            <button id="runBtn">Run Example</button>
+
+            <h3>Live Output</h3>
+            <iframe id="outputFrame" class="output-frame"></iframe>
+        </section>
+
+        <section>
+            <h2>20. Important Points</h2>
+
+            <ul>
+                <li>Different input types collect different kinds of data.</li>
+                <li>Email and URL provide basic browser validation.</li>
+                <li>Date and time inputs provide native selection controls.</li>
+                <li>File input lets users select local files.</li>
+                <li>Hidden inputs are not secure storage.</li>
+                <li>Use labels to make forms more accessible.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="forms-advanced.html" class="lesson-nav">← Previous Lesson</a>
+            <a href="input-attributes.html" class="lesson-nav">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script>
+const range = document.getElementById("demoRange");
+const rangeValue = document.getElementById("rangeValue");
+
+range.addEventListener("input", function () {
+    rangeValue.textContent = this.value;
+});
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

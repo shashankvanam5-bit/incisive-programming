@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Links - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html">14. CSS Icons</a>
+        <a href="links.html" class="active">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Links
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Links</h1>
+            <p>
+                CSS link properties allow you to customize the appearance
+                of hyperlinks. You can change their colors, decorations,
+                backgrounds and hover effects.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:50%"></div>
+            </div>
+            <p>Lesson 15 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What are CSS Links?</h2>
+            <p>
+                HTML uses the anchor element to create hyperlinks.
+                CSS controls how these links look and behave visually.
+            </p>
+
+            <pre><code>&lt;a href="https://example.com"&gt;
+    Visit Website
+&lt;/a&gt;</code></pre>
+
+            <p>
+                CSS can style links using selectors and pseudo-classes.
+            </p>
+
+            <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+                Visit Example Website
+            </a>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Four Link States</h2>
+            <p>CSS commonly uses these four link states:</p>
+
+            <ul class="learning-list">
+                <li><strong>a:link</strong> - An unvisited link.</li>
+                <li><strong>a:visited</strong> - A link the user has visited.</li>
+                <li><strong>a:hover</strong> - A link while the pointer is over it.</li>
+                <li><strong>a:active</strong> - A link while it is being activated.</li>
+            </ul>
+
+            <pre><code>a:link {
+    color: blue;
+}
+
+a:visited {
+    color: purple;
+}
+
+a:hover {
+    color: red;
+}
+
+a:active {
+    color: green;
+}</code></pre>
+
+            <p>
+                Note: Browsers restrict some styling of visited links
+                for privacy reasons.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Link Color</h2>
+            <p>
+                Use the <code>color</code> property to change link text color.
+            </p>
+
+            <pre><code>a {
+    color: #2563eb;
+}</code></pre>
+
+            <div style="padding:20px;background:#f8fafc;">
+                <a href="#link-demo" style="color:#2563eb;">Blue Link</a>
+                <br><br>
+                <a href="#link-demo" style="color:#16a34a;">Green Link</a>
+                <br><br>
+                <a href="#link-demo" style="color:#dc2626;">Red Link</a>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Remove Underline</h2>
+            <p>
+                The <code>text-decoration</code> property can remove
+                the default underline from links.
+            </p>
+
+            <pre><code>a {
+    text-decoration: none;
+}</code></pre>
+
+            <a href="#link-demo" style="text-decoration:none;color:#2563eb;">
+                Link without underline
+            </a>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Link Hover Effect</h2>
+            <p>
+                The <code>:hover</code> pseudo-class applies styles when
+                the pointer moves over a link.
+            </p>
+
+            <pre><code>a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #dc2626;
+    text-decoration: underline;
+}</code></pre>
+
+            <style>
+                .hover-demo {
+                    color: #2563eb;
+                    text-decoration: none;
+                    font-weight: 600;
+                    transition: 0.3s;
+                }
+
+                .hover-demo:hover {
+                    color: #dc2626;
+                    text-decoration: underline;
+                }
+            </style>
+
+            <a href="#link-demo" class="hover-demo">
+                Move your mouse over this link
+            </a>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Link as a Button</h2>
+            <p>
+                You can style an anchor element to look like a button.
+                Use a real button element for actions and links for navigation.
+            </p>
+
+            <pre><code>&lt;a href="https://example.com" class="button-link"&gt;
+    Visit Website
+&lt;/a&gt;</code></pre>
+
+            <pre><code>.button-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.button-link:hover {
+    background: #1d4ed8;
+}</code></pre>
+
+            <a href="https://example.com" target="_blank"
+               rel="noopener noreferrer"
+               style="display:inline-block;padding:12px 20px;background:#2563eb;
+                      color:white;text-decoration:none;border-radius:6px;">
+                Visit Website
+            </a>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Link Background and Padding</h2>
+            <p>
+                You can add background colors and padding to make links
+                look like navigation items.
+            </p>
+
+            <pre><code>.nav-link {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #dbeafe;
+    color: #1e40af;
+    border-radius: 5px;
+}</code></pre>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="#link-demo" style="display:inline-block;padding:10px 15px;background:#dbeafe;color:#1e40af;text-decoration:none;border-radius:5px;">Home</a>
+                <a href="#link-demo" style="display:inline-block;padding:10px 15px;background:#dbeafe;color:#1e40af;text-decoration:none;border-radius:5px;">About</a>
+                <a href="#link-demo" style="display:inline-block;padding:10px 15px;background:#dbeafe;color:#1e40af;text-decoration:none;border-radius:5px;">Contact</a>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Link Border and Outline</h2>
+            <p>
+                CSS borders can be used to style links. Focus outlines help
+                keyboard users identify which link is selected.
+            </p>
+
+            <pre><code>a {
+    border: 1px solid #2563eb;
+    padding: 8px 12px;
+}
+
+a:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}</code></pre>
+
+            <a href="#link-demo"
+               style="display:inline-block;border:1px solid #2563eb;
+                      padding:8px 12px;color:#2563eb;text-decoration:none;">
+                Bordered Link
+            </a>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Link Transition</h2>
+            <p>
+                The <code>transition</code> property creates a smooth visual
+                change when a link is hovered.
+            </p>
+
+            <pre><code>a {
+    color: blue;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: red;
+}</code></pre>
+
+            <a href="#link-demo" class="transition-demo"
+               style="color:#2563eb;text-decoration:none;transition:color .3s ease;">
+                Hover to see the transition
+            </a>
+
+            <style>
+                .transition-demo:hover {
+                    color: #dc2626 !important;
+                }
+            </style>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. External and Internal Links</h2>
+
+            <h3>External Link</h3>
+            <p>External links navigate to another website.</p>
+
+            <pre><code>&lt;a href="https://www.google.com"&gt;
+    Google
+&lt;/a&gt;</code></pre>
+
+            <h3>Internal Link</h3>
+            <p>Internal links navigate to another page in your website.</p>
+
+            <pre><code>&lt;a href="about.html"&gt;
+    About Us
+&lt;/a&gt;</code></pre>
+
+            <h3>Same Page Link</h3>
+            <p>Use an element ID to navigate to a section on the same page.</p>
+
+            <pre><code>&lt;a href="#contact"&gt;Contact&lt;/a&gt;
+
+&lt;section id="contact"&gt;
+    Contact Information
+&lt;/section&gt;</code></pre>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Accessibility and Link Best Practices</h2>
+
+            <ul class="learning-list">
+                <li>Use meaningful link text that describes the destination.</li>
+                <li>Keep links visually distinguishable from normal text.</li>
+                <li>Provide visible keyboard focus styles.</li>
+                <li>Use descriptive text instead of vague labels like "Click here".</li>
+                <li>When using target="_blank", add rel="noopener noreferrer".</li>
+                <li>Use anchor elements for navigation and buttons for actions.</li>
+            </ul>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. CSS Link States Reference</h2>
+
+            <table>
+                <tr>
+                    <th>Selector</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr><td>:link</td><td>Unvisited links</td></tr>
+                <tr><td>:visited</td><td>Visited links</td></tr>
+                <tr><td>:hover</td><td>Pointer hover state</td></tr>
+                <tr><td>:active</td><td>Activation state</td></tr>
+                <tr><td>:focus-visible</td><td>Visible keyboard focus</td></tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>13. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change link colors, decorations and hover styles.
+                Click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+a {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+a:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-2px);
+}
+
+a:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Links Example</h2>
+
+<a href="https://example.com" target="_blank"
+   rel="noopener noreferrer">
+    Visit Example Website
+</a>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Links Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>How CSS styles hyperlinks.</li>
+                <li>Four common link states.</li>
+                <li>Link colors and text decoration.</li>
+                <li>Hover effects and transitions.</li>
+                <li>Creating button-style links.</li>
+                <li>Internal and external links.</li>
+                <li>Accessible link styling.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="icons.html">← Previous: CSS Icons</a>
+            <a href="lists.html">Next: CSS Lists →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

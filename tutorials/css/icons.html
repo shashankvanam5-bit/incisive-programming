@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Icons - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icon Library -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../html/index.html">HTML</a>
+        <a href="index.html">CSS</a>
+        <a href="../javascript/index.html">JavaScript</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>CSS Tutorial</h2>
+        <a href="index.html">01. Introduction to CSS</a>
+        <a href="editors.html">02. CSS Editors</a>
+        <a href="syntax.html">03. CSS Syntax</a>
+        <a href="selectors.html">04. CSS Selectors</a>
+        <a href="colors.html">05. CSS Colors</a>
+        <a href="backgrounds.html">06. CSS Backgrounds</a>
+        <a href="borders.html">07. CSS Borders</a>
+        <a href="margins.html">08. CSS Margins</a>
+        <a href="padding.html">09. CSS Padding</a>
+        <a href="height-width.html">10. Height and Width</a>
+        <a href="box-model.html">11. CSS Box Model</a>
+        <a href="text.html">12. CSS Text</a>
+        <a href="fonts.html">13. CSS Fonts</a>
+        <a href="icons.html" class="active">14. CSS Icons</a>
+        <a href="links.html">15. CSS Links</a>
+        <a href="lists.html">16. CSS Lists</a>
+        <a href="tables.html">17. CSS Tables</a>
+        <a href="display.html">18. Display Property</a>
+        <a href="position.html">19. CSS Position</a>
+        <a href="overflow.html">20. CSS Overflow</a>
+        <a href="flexbox.html">21. CSS Flexbox</a>
+        <a href="grid.html">22. CSS Grid</a>
+        <a href="responsive.html">23. Responsive Design</a>
+        <a href="transitions.html">24. CSS Transitions</a>
+        <a href="animations.html">25. CSS Animations</a>
+        <a href="transform.html">26. CSS Transform</a>
+        <a href="variables.html">27. CSS Variables</a>
+        <a href="pseudo-classes.html">28. Pseudo Classes</a>
+        <a href="pseudo-elements.html">29. Pseudo Elements</a>
+        <a href="best-practices.html">30. CSS Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">CSS</a> /
+            CSS Icons
+        </div>
+
+        <section class="lesson-section">
+            <h1>CSS Icons</h1>
+            <p>
+                Icons are small visual symbols used to represent actions,
+                objects and information. CSS helps customize their size,
+                color, spacing and appearance.
+            </p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width:46.66%"></div>
+            </div>
+            <p>Lesson 14 of 30</p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>1. What are Icons?</h2>
+            <p>
+                Icons are visual elements that make websites easier to
+                understand and navigate.
+            </p>
+
+            <div style="display:flex;gap:25px;flex-wrap:wrap;font-size:28px;color:#2563eb;">
+                <span><i class="fa-solid fa-house"></i> Home</span>
+                <span><i class="fa-solid fa-user"></i> User</span>
+                <span><i class="fa-solid fa-envelope"></i> Email</span>
+                <span><i class="fa-solid fa-gear"></i> Settings</span>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>2. Popular Icon Libraries</h2>
+
+            <table>
+                <tr>
+                    <th>Library</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Font Awesome</td>
+                    <td>Popular icon library with many styles.</td>
+                </tr>
+                <tr>
+                    <td>Bootstrap Icons</td>
+                    <td>Icons designed for web interfaces.</td>
+                </tr>
+                <tr>
+                    <td>Google Material Symbols</td>
+                    <td>Google's icon system.</td>
+                </tr>
+                <tr>
+                    <td>Lucide</td>
+                    <td>Lightweight, consistent SVG icons.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="lesson-section">
+            <h2>3. Using Font Awesome</h2>
+            <p>
+                Font Awesome can be added using a CDN stylesheet.
+                Add the following code inside the HTML head.
+            </p>
+
+            <pre><code>&lt;link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"&gt;</code></pre>
+
+            <p>Then use icon classes in HTML:</p>
+
+            <pre><code>&lt;i class="fa-solid fa-house"&gt;&lt;/i&gt;
+&lt;i class="fa-solid fa-user"&gt;&lt;/i&gt;
+&lt;i class="fa-solid fa-envelope"&gt;&lt;/i&gt;</code></pre>
+
+            <div style="display:flex;gap:30px;flex-wrap:wrap;font-size:32px;color:#2563eb;">
+                <i class="fa-solid fa-house"></i>
+                <i class="fa-solid fa-user"></i>
+                <i class="fa-solid fa-envelope"></i>
+                <i class="fa-solid fa-heart"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>4. Change Icon Size</h2>
+            <p>
+                Use CSS <code>font-size</code> to change the size of
+                font-based icons.
+            </p>
+
+            <pre><code>.icon-small {
+    font-size: 16px;
+}
+
+.icon-medium {
+    font-size: 28px;
+}
+
+.icon-large {
+    font-size: 48px;
+}</code></pre>
+
+            <div style="display:flex;align-items:center;gap:25px;flex-wrap:wrap;color:#2563eb;">
+                <i class="fa-solid fa-bell" style="font-size:16px;"></i>
+                <i class="fa-solid fa-bell" style="font-size:28px;"></i>
+                <i class="fa-solid fa-bell" style="font-size:48px;"></i>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>5. Change Icon Color</h2>
+            <p>
+                Use the CSS <code>color</code> property to change icon color.
+            </p>
+
+            <pre><code>.icon {
+    color: blue;
+    font-size: 30px;
+}</code></pre>
+
+            <div style="display:flex;gap:30px;flex-wrap:wrap;font-size:35px;">
+                <i class="fa-solid fa-heart" style="color:red;"></i>
+                <i class="fa-solid fa-star" style="color:orange;"></i>
+                <i class="fa-solid fa-check-circle" style="color:green;"></i>
+                <i class="fa-solid fa-circle-info" style="color:blue;"></i>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>6. Icons Inside Buttons</h2>
+            <p>
+                Icons can be placed inside buttons to make actions easier
+                to recognize.
+            </p>
+
+            <pre><code>&lt;button&gt;
+    &lt;i class="fa-solid fa-download"&gt;&lt;/i&gt;
+    Download
+&lt;/button&gt;</code></pre>
+
+            <div style="display:flex;gap:15px;flex-wrap:wrap;">
+                <button style="background:#2563eb;color:white;padding:12px 20px;border:0;border-radius:7px;">
+                    <i class="fa-solid fa-download"></i> Download
+                </button>
+
+                <button style="background:#16a34a;color:white;padding:12px 20px;border:0;border-radius:7px;">
+                    <i class="fa-solid fa-check"></i> Submit
+                </button>
+
+                <button style="background:#dc2626;color:white;padding:12px 20px;border:0;border-radius:7px;">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>7. Rotate and Transform Icons</h2>
+            <p>
+                CSS transform properties can rotate, scale and move icons.
+            </p>
+
+            <pre><code>.icon {
+    transform: rotate(45deg);
+}</code></pre>
+
+            <div style="display:flex;gap:35px;align-items:center;flex-wrap:wrap;color:#2563eb;font-size:35px;">
+                <i class="fa-solid fa-arrow-right"></i>
+                <i class="fa-solid fa-arrow-right" style="transform:rotate(45deg);"></i>
+                <i class="fa-solid fa-arrow-right" style="transform:rotate(90deg);"></i>
+                <i class="fa-solid fa-arrow-right" style="transform:scale(1.5);"></i>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>8. Hover Effects on Icons</h2>
+            <p>
+                The CSS <code>:hover</code> pseudo-class can change an
+                icon's appearance when the user moves the pointer over it.
+            </p>
+
+            <pre><code>.social-icon {
+    color: #64748b;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    color: #2563eb;
+    transform: scale(1.2);
+}</code></pre>
+
+            <div style="display:flex;gap:25px;font-size:35px;">
+                <i class="fa-brands fa-facebook social-demo" style="color:#64748b;cursor:pointer;"></i>
+                <i class="fa-brands fa-instagram social-demo" style="color:#64748b;cursor:pointer;"></i>
+                <i class="fa-brands fa-linkedin social-demo" style="color:#64748b;cursor:pointer;"></i>
+                <i class="fa-brands fa-github social-demo" style="color:#64748b;cursor:pointer;"></i>
+            </div>
+
+            <style>
+                .social-demo {
+                    transition: 0.3s;
+                }
+                .social-demo:hover {
+                    color: #2563eb !important;
+                    transform: scale(1.2);
+                }
+            </style>
+        </section>
+
+        <section class="lesson-section">
+            <h2>9. Bootstrap Icons</h2>
+            <p>
+                Bootstrap Icons is another popular icon library.
+                Add its CDN stylesheet to your HTML document.
+            </p>
+
+            <pre><code>&lt;link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"&gt;
+
+&lt;i class="bi bi-house"&gt;&lt;/i&gt;
+&lt;i class="bi bi-person"&gt;&lt;/i&gt;
+&lt;i class="bi bi-gear"&gt;&lt;/i&gt;</code></pre>
+
+            <p>
+                This lesson uses Font Awesome for its live examples.
+                Bootstrap Icons require their own stylesheet.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>10. SVG Icons</h2>
+            <p>
+                SVG icons are vector graphics that can be scaled without
+                losing image quality. You can style inline SVG using CSS.
+            </p>
+
+            <pre><code>&lt;svg width="40" height="40"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"&gt;
+    &lt;circle cx="12" cy="12" r="9"&gt;&lt;/circle&gt;
+    &lt;path d="M12 8v4l3 2"&gt;&lt;/path&gt;
+&lt;/svg&gt;</code></pre>
+
+            <svg width="60" height="60" viewBox="0 0 24 24"
+                 fill="none" stroke="#2563eb" strokeWidth="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4l3 2"/>
+            </svg>
+        </section>
+
+        <section class="lesson-section">
+            <h2>11. Accessibility for Icons</h2>
+            <p>
+                When an icon communicates an action, make sure users
+                understand its purpose. Use accessible text labels or
+                suitable accessible names.
+            </p>
+
+            <pre><code>&lt;button type="button" aria-label="Search"&gt;
+    &lt;i class="fa-solid fa-magnifying-glass"
+       aria-hidden="true"&gt;&lt;/i&gt;
+&lt;/button&gt;</code></pre>
+
+            <p>
+                Avoid using an icon alone when its meaning is unclear.
+                For important actions, visible text labels are helpful.
+            </p>
+        </section>
+
+        <section class="lesson-section">
+            <h2>12. Try It Yourself - Live CSS Editor</h2>
+            <p>
+                Change icon size, color and hover styles.
+                Click Run Code to see the result.
+            </p>
+
+            <textarea id="codeEditor" class="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+.icon {
+    font-size: 40px;
+    color: #2563eb;
+    margin: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.icon:hover {
+    color: #dc2626;
+    transform: scale(1.3);
+}
+
+button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>CSS Icons Example</h2>
+
+<i class="fa-solid fa-house icon"></i>
+<i class="fa-solid fa-heart icon"></i>
+<i class="fa-solid fa-star icon"></i>
+<i class="fa-solid fa-user icon"></i>
+
+<br>
+
+<button>
+    <i class="fa-solid fa-download"></i>
+    Download
+</button>
+
+</body>
+</html></textarea>
+
+            <button id="runBtn" class="run-btn">Run Code</button>
+
+            <h3>Output:</h3>
+            <iframe id="outputFrame" class="output-frame"
+                    title="CSS Icons Live Preview"></iframe>
+        </section>
+
+        <section class="lesson-section">
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>What icons are and why websites use them.</li>
+                <li>Popular icon libraries.</li>
+                <li>Using Font Awesome icons.</li>
+                <li>Changing icon size and color.</li>
+                <li>Adding icons to buttons.</li>
+                <li>Icon transformations and hover effects.</li>
+                <li>SVG icons and accessibility.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="fonts.html">← Previous: CSS Fonts</a>
+            <a href="links.html">Next: CSS Links →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

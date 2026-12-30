@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Learn SQL basics, databases, MySQL and your first SQL query with Incisive Programming.">
+
+<title>Introduction to SQL - Lesson 01 | Incisive Programming</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --background: #f8fafc;
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --radius: 10px;
+    --shadow: 0 4px 15px rgba(15, 23, 42, 0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* HEADER */
+
+.header {
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--navy);
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+
+.navbar {
+    width: 94%;
+    max-width: 1500px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 285px;
+    min-width: 285px;
+    height: calc(100vh - 70px);
+    position: sticky;
+    top: 70px;
+    overflow-y: auto;
+    padding: 25px 18px;
+    background: white;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar h3 {
+    font-size: 17px;
+    color: var(--navy);
+    margin: 0 0 20px 8px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 9px 12px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 13px;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+.sidebar a.active {
+    background: #dbeafe;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 17px 0;
+}
+
+/* CONTENT */
+
+.content {
+    flex: 1;
+    min-width: 0;
+    max-width: 1250px;
+    padding: 30px 45px 65px;
+}
+
+.breadcrumb {
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb a {
+    color: var(--primary);
+}
+
+.breadcrumb span {
+    margin: 0 8px;
+    color: #94a3b8;
+}
+
+.content h1 {
+    color: var(--navy);
+    font-size: 34px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.lesson-intro {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 850px;
+    margin-bottom: 25px;
+}
+
+.lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 35px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.content-section {
+    margin-bottom: 42px;
+    scroll-margin-top: 90px;
+}
+
+.content-section h2 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.content-section h3 {
+    color: var(--navy-light);
+    font-size: 18px;
+    margin: 22px 0 10px;
+}
+
+.content-section p {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.content-section ul,
+.content-section ol {
+    padding-left: 25px;
+    margin: 15px 0;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.content-section li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+.content-section strong {
+    color: var(--navy);
+}
+
+/* INFORMATION BOX */
+
+.sql-note {
+    padding: 18px 20px;
+    margin: 22px 0;
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+}
+
+.sql-note h4 {
+    color: var(--primary-dark);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.sql-note p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.success-note {
+    background: #f0fdf4;
+    border-left-color: var(--success);
+}
+
+.success-note h4 {
+    color: var(--success);
+}
+
+/* CODE BLOCK */
+
+.sql-demo {
+    overflow: hidden;
+    margin: 20px 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    background: var(--navy);
+    color: white;
+}
+
+.code-header span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.copy-btn {
+    padding: 6px 12px;
+    background: var(--navy-light);
+    border: 1px solid #475569;
+    color: white;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.copy-btn:hover {
+    background: var(--primary);
+}
+
+.content pre,
+.practice-box pre {
+    overflow-x: auto;
+    padding: 20px;
+    background: var(--navy);
+    color: #e2e8f0;
+    font: 14px/1.9 Consolas, monospace;
+}
+
+.sql-keyword {
+    color: #93c5fd;
+    font-weight: bold;
+}
+
+.sql-string {
+    color: #86efac;
+}
+
+.sql-comment {
+    color: #94a3b8;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    min-width: 450px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+}
+
+td {
+    color: var(--text);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* PRACTICE */
+
+.practice-box {
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.practice-box h3 {
+    margin-top: 0;
+}
+
+.practice-box p {
+    font-size: 14px;
+}
+
+/* QUIZ */
+
+.quiz-box {
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.quiz-box h3 {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 15px;
+    margin: 9px 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    font-size: 13px;
+    transition: .2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: var(--primary);
+}
+
+.quiz-option.correct {
+    background: #f0fdf4;
+    border-color: var(--success);
+    color: #166534;
+}
+
+.quiz-option.wrong {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.quiz-feedback {
+    display: none;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* LESSON NAVIGATION */
+
+.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 25px;
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+}
+
+.lesson-nav a {
+    display: inline-block;
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lesson-nav a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.lesson-nav .next-btn {
+    margin-left: auto;
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* FOOTER */
+
+.lesson-footer {
+    padding: 22px;
+    background: var(--navy);
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .content {
+        padding: 28px 25px 50px;
+    }
+}
+
+@media (max-width: 700px) {
+    .header {
+        height: 65px;
+    }
+
+    .navbar {
+        width: 92%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: 320px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .content {
+        padding: 25px 18px 45px;
+    }
+
+    .content h1 {
+        font-size: 28px;
+    }
+
+    .content-section h2 {
+        font-size: 21px;
+    }
+
+    .lesson-nav {
+        flex-direction: column;
+    }
+
+    .lesson-nav .next-btn {
+        margin-left: 0;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* PYTHON-STYLE SQL LESSON DESIGN */
+
+:root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --blue: #2563eb;
+    --cyan: #2563eb;
+    --purple: #1d4ed8;
+    --white: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #16a34a;
+}
+
+body {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.header {
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+}
+
+.nav-links a {
+    color: #e2e8f0;
+}
+
+.nav-links a:hover {
+    color: #60a5fa;
+}
+
+.menu-btn {
+    color: #ffffff;
+}
+
+.breadcrumb {
+    color: #64748b;
+}
+
+.breadcrumb a {
+    color: #2563eb;
+}
+
+.lesson-hero {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.lesson-label {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+
+.lesson-hero p,
+.lesson-meta {
+    color: #64748b;
+}
+
+.sidebar {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15,23,42,.07);
+}
+
+.sidebar h3 {
+    color: #0f172a;
+}
+
+.sidebar a {
+    color: #475569;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.sidebar .sidebar-divider {
+    background: #e2e8f0;
+}
+
+.content-section h2,
+.content-section h3 {
+    color: #0f172a;
+}
+
+.content-section p,
+.content-section ul,
+.content-section ol {
+    color: #475569;
+}
+
+.content-section strong {
+    color: #0f172a;
+}
+
+.info-box {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.info-box h4 {
+    color: #2563eb;
+}
+
+.success-box {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.success-box h4 {
+    color: #16a34a;
+}
+
+.table-wrapper {
+    border-color: #e2e8f0;
+}
+
+th {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+td {
+    color: #334155;
+    background: #ffffff;
+}
+
+th, td {
+    border-bottom-color: #e2e8f0;
+}
+
+.quiz-box {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15,23,42,.05);
+}
+
+.quiz-box h3 {
+    color: #0f172a;
+}
+
+.quiz-option {
+    background: #f8fafc;
+    color: #334155;
+    border-color: #e2e8f0;
+}
+
+.quiz-option:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.practice-box {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15,23,42,.05);
+}
+
+.practice-box h3 {
+    color: #0f172a;
+}
+
+.practice-box pre {
+    background: #0f172a;
+    color: #93c5fd;
+}
+
+.lesson-nav-btn {
+    background: #ffffff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+.next-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+footer {
+    background: #0f172a;
+    border-top: 1px solid #1e293b;
+}
+
+.footer-inner p {
+    color: #cbd5e1;
+}
+
+@media(max-width:700px) {
+    .nav-links {
+        background: #0f172a;
+    }
+
+    .sidebar {
+        position: static;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="navbar">
+
+        <a href="../../index.html" class="logo">
+            INCISIVE PROGRAMMING<span>.</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Open navigation"
+                aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="../../index.html">Home</a>
+            <a href="index.html">SQL Course</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+
+    </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h3>SQL Tutorial</h3>
+
+    <a href="#what-is-sql" class="active">01. What is SQL?</a>
+    <a href="#why-sql">02. Why SQL?</a>
+    <a href="#database">03. What is Database?</a>
+    <a href="#mysql">04. What is MySQL?</a>
+    <a href="#difference">05. SQL vs MySQL</a>
+    <a href="#working">06. How SQL Works</a>
+    <a href="#first-query">07. First SQL Query</a>
+    <a href="#applications">08. Real-world Applications</a>
+    <a href="#summary">09. Lesson Summary</a>
+    <a href="#practice">10. Practice</a>
+    <a href="#quiz">11. Knowledge Check</a>
+
+    <div class="sidebar-divider"></div>
+
+    <a href="index.html">← All SQL Lessons</a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span>›</span>
+        <a href="index.html">SQL</a>
+        <span>›</span>
+        Lesson 01
+    </div>
+
+    <h1>Introduction to SQL</h1>
+
+    <p class="lesson-intro">
+        Welcome to SQL! In this lesson, you will understand
+        what SQL is, why databases are important, how MySQL
+        works and how to write your first SQL query.
+    </p>
+
+    <div class="lesson-meta">
+        <span>📘 Beginner Level</span>
+        <span>⏱ 15–20 Minutes</span>
+        <span>🎯 Fundamentals</span>
+    </div>
+
+    <!-- SECTION 1 -->
+
+    <section class="content-section" id="what-is-sql">
+
+        <h2>01. What is SQL?</h2>
+
+        <p>
+            SQL stands for <strong>Structured Query Language</strong>.
+            It is a standard language used to communicate with
+            relational database management systems.
+        </p>
+
+        <p>
+            SQL allows us to create databases, store information,
+            retrieve records, update existing data and delete
+            information when necessary.
+        </p>
+
+        <div class="sql-note">
+            <h4>Remember</h4>
+            <p>
+                SQL is a language used to work with relational databases.
+                It helps us communicate with stored data through queries.
+            </p>
+        </div>
+
+        <h3>Simple Example</h3>
+
+        <p>
+            Imagine a college maintaining student information.
+            The college needs to retrieve a student's name and course.
+            SQL can request that information from a database.
+        </p>
+
+        <div class="sql-demo">
+            <div class="code-header">
+                <span>SQL QUERY</span>
+                <button class="copy-btn">Copy Code</button>
+            </div>
+
+            <pre><span class="sql-keyword">SELECT</span> student_name, course
+<span class="sql-keyword">FROM</span> students;</pre>
+        </div>
+
+        <p>
+            This query retrieves the student_name and course
+            columns from a table named students.
+        </p>
+
+    </section>
+
+    <!-- SECTION 2 -->
+
+    <section class="content-section" id="why-sql">
+
+        <h2>02. Why Do We Use SQL?</h2>
+
+        <p>
+            Modern applications store large amounts of information.
+            SQL helps developers manage and retrieve that information
+            in an organized way.
+        </p>
+
+        <ul>
+            <li>Store and organize information.</li>
+            <li>Retrieve specific records quickly.</li>
+            <li>Insert new records into tables.</li>
+            <li>Update existing information.</li>
+            <li>Delete records when required.</li>
+            <li>Connect related information from different tables.</li>
+            <li>Generate reports and analyze stored data.</li>
+        </ul>
+
+        <div class="sql-note success-note">
+            <h4>Real Example</h4>
+            <p>
+                When you log in to an application, the system may
+                retrieve your account information from a database.
+                SQL can be used for that database operation.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- SECTION 3 -->
+
+    <section class="content-section" id="database">
+
+        <h2>03. What is a Database?</h2>
+
+        <p>
+            A database is an organized collection of information
+            that can be stored, accessed and managed electronically.
+        </p>
+
+        <p>
+            Consider a student database. It may contain a table
+            that stores student information.
+        </p>
+
+        <h3>Example: Students Table</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>101</td>
+                        <td>Rahul</td>
+                        <td>21</td>
+                        <td>HTML</td>
+                    </tr>
+
+                    <tr>
+                        <td>102</td>
+                        <td>Priya</td>
+                        <td>22</td>
+                        <td>Python</td>
+                    </tr>
+
+                    <tr>
+                        <td>103</td>
+                        <td>Arjun</td>
+                        <td>20</td>
+                        <td>SQL</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Database Terminology</h3>
+
+        <ul>
+            <li><strong>Table:</strong> A structured collection of related data.</li>
+            <li><strong>Row:</strong> One complete record in a table.</li>
+            <li><strong>Column:</strong> A field describing a type of information.</li>
+            <li><strong>Record:</strong> A row containing related field values.</li>
+        </ul>
+
+    </section>
+
+    <!-- SECTION 4 -->
+
+    <section class="content-section" id="mysql">
+
+        <h2>04. What is MySQL?</h2>
+
+        <p>
+            MySQL is a relational database management system
+            (RDBMS). It stores information in related tables
+            and supports SQL for working with that information.
+        </p>
+
+        <p>
+            MySQL is commonly used in web applications,
+            business systems, content management platforms
+            and many other software projects.
+        </p>
+
+        <div class="sql-note">
+            <h4>Important</h4>
+            <p>
+                SQL is the language. MySQL is a database
+                management system that uses SQL.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- SECTION 5 -->
+
+    <section class="content-section" id="difference">
+
+        <h2>05. Difference Between SQL and MySQL</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SQL</th>
+                        <th>MySQL</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Database query language.</td>
+                        <td>Database management system.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Used to write database queries.</td>
+                        <td>Used to manage databases.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Defines how we communicate with data.</td>
+                        <td>Provides a system to store and manage data.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Used by multiple database systems.</td>
+                        <td>One specific RDBMS product.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- SECTION 6 -->
+
+    <section class="content-section" id="working">
+
+        <h2>06. How SQL Works</h2>
+
+        <p>
+            A developer writes an SQL query and sends it
+            to a database management system. The database
+            processes the request and returns the result.
+        </p>
+
+        <ol>
+            <li>Connect to a database.</li>
+            <li>Write an SQL statement.</li>
+            <li>Send the query to the database system.</li>
+            <li>The database processes the query.</li>
+            <li>The result is returned to the application or user.</li>
+        </ol>
+
+        <div class="sql-note">
+            <h4>Example Workflow</h4>
+            <p>
+                User request → SQL query → Database processing
+                → Result returned.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- SECTION 7 -->
+
+    <section class="content-section" id="first-query">
+
+        <h2>07. Your First SQL Query</h2>
+
+        <p>
+            Let's understand a simple SQL statement.
+            The SELECT statement retrieves information
+            from a database table.
+        </p>
+
+        <div class="sql-demo">
+            <div class="code-header">
+                <span>FIRST SQL QUERY</span>
+                <button class="copy-btn">Copy Code</button>
+            </div>
+
+            <pre><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> students;</pre>
+        </div>
+
+        <h3>Explanation</h3>
+
+        <ul>
+            <li><strong>SELECT:</strong> Requests information.</li>
+            <li><strong>*:</strong> Represents all columns.</li>
+            <li><strong>FROM:</strong> Specifies the source table.</li>
+            <li><strong>students:</strong> The table name.</li>
+            <li><strong>;</strong> Ends the SQL statement.</li>
+        </ul>
+
+        <div class="sql-note success-note">
+            <h4>Expected Result</h4>
+            <p>
+                If the students table contains three records,
+                the query returns all columns and all three records.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- SECTION 8 -->
+
+    <section class="content-section" id="applications">
+
+        <h2>08. Real-world Applications of SQL</h2>
+
+        <p>
+            SQL is used in many industries and software applications.
+        </p>
+
+        <ul>
+            <li><strong>Banking:</strong> Managing customer and transaction records.</li>
+            <li><strong>E-commerce:</strong> Managing products, orders and customers.</li>
+            <li><strong>Education:</strong> Managing students and examination data.</li>
+            <li><strong>Healthcare:</strong> Managing authorized patient and appointment records.</li>
+            <li><strong>Business:</strong> Generating reports and analyzing information.</li>
+            <li><strong>Web Development:</strong> Managing application data.</li>
+        </ul>
+
+    </section>
+
+    <!-- SECTION 9 -->
+
+    <section class="content-section" id="summary">
+
+        <h2>09. Lesson Summary</h2>
+
+        <p>
+            In this lesson, we introduced the fundamentals
+            of SQL and databases.
+        </p>
+
+        <ul>
+            <li>SQL means Structured Query Language.</li>
+            <li>SQL is used to communicate with relational databases.</li>
+            <li>A database stores organized information.</li>
+            <li>Tables contain rows and columns.</li>
+            <li>MySQL is a relational database management system.</li>
+            <li>SELECT retrieves information from tables.</li>
+        </ul>
+
+        <div class="sql-note success-note">
+            <h4>Lesson Completed!</h4>
+            <p>
+                You now understand the basic purpose of SQL.
+                Continue to Lesson 02 to learn more about databases.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- SECTION 10 -->
+
+    <section class="content-section" id="practice">
+
+        <h2>10. Practice Exercise</h2>
+
+        <div class="practice-box">
+
+            <h3>Your First SQL Challenge</h3>
+
+            <p>
+                Imagine that you have a table called employees.
+                It contains employee_id, employee_name and salary.
+            </p>
+
+            <p>
+                <strong>Task:</strong> Write a query to retrieve
+                all employee records.
+            </p>
+
+            <p>Hint: Use SELECT and FROM.</p>
+
+            <pre>SELECT *
+FROM employees;</pre>
+
+            <p>
+                Try writing the query yourself before looking
+                at the example above.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SECTION 11 -->
+
+    <section class="content-section" id="quiz">
+
+        <h2>11. Knowledge Check</h2>
+
+        <p>
+            Test your understanding of this lesson.
+            Select the correct answer.
+        </p>
+
+        <div class="quiz-box" id="quizBox">
+
+            <h3>Question 1: What does SQL stand for?</h3>
+
+            <button class="quiz-option" data-correct="false">
+                A. Simple Query Language
+            </button>
+
+            <button class="quiz-option" data-correct="true">
+                B. Structured Query Language
+            </button>
+
+            <button class="quiz-option" data-correct="false">
+                C. Standard Question Language
+            </button>
+
+            <button class="quiz-option" data-correct="false">
+                D. System Query Logic
+            </button>
+
+            <div class="quiz-feedback" id="quizFeedback"></div>
+
+        </div>
+
+    </section>
+
+    <!-- LESSON NAVIGATION -->
+
+    <div class="lesson-nav">
+
+        <a href="index.html">
+            ← All SQL Lessons
+        </a>
+
+        <a href="02-what-is-a-database.html" class="next-btn">
+            Next Lesson: What is a Database? →
+        </a>
+
+    </div>
+
+</main>
+</div>
+
+<!-- FOOTER -->
+
+<footer class="lesson-footer">
+    © <span id="year"></span> Incisive Programming. All rights reserved.
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function () {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+});
+
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* COPY CODE */
+
+document.querySelectorAll(".copy-btn").forEach(button => {
+
+    button.addEventListener("click", async function () {
+
+        const codeBox = button.closest(".sql-demo");
+        const code = codeBox.querySelector("pre").innerText;
+
+        try {
+            await navigator.clipboard.writeText(code);
+
+            button.textContent = "Copied!";
+
+            setTimeout(() => {
+                button.textContent = "Copy Code";
+            }, 1800);
+
+        } catch (error) {
+            button.textContent = "Copy failed";
+
+            setTimeout(() => {
+                button.textContent = "Copy Code";
+            }, 1800);
+        }
+
+    });
+
+});
+
+
+/* KNOWLEDGE CHECK */
+
+const quizOptions = document.querySelectorAll(".quiz-option");
+const quizFeedback = document.getElementById("quizFeedback");
+
+quizOptions.forEach(option => {
+
+    option.addEventListener("click", function () {
+
+        quizOptions.forEach(item => {
+
+            item.disabled = true;
+
+            if (item.dataset.correct === "true") {
+                item.classList.add("correct");
+            }
+
+        });
+
+        quizFeedback.style.display = "block";
+
+        if (option.dataset.correct === "true") {
+
+            quizFeedback.textContent =
+                "Correct! SQL stands for Structured Query Language.";
+
+            quizFeedback.style.background = "#f0fdf4";
+            quizFeedback.style.color = "#166534";
+
+        } else {
+
+            option.classList.add("wrong");
+
+            quizFeedback.textContent =
+                "Not quite. The correct answer is Structured Query Language.";
+
+            quizFeedback.style.background = "#fef2f2";
+            quizFeedback.style.color = "#991b1b";
+
+        }
+
+    });
+
+});
+
+
+/* SIDEBAR ACTIVE SECTION */
+
+const sections = document.querySelectorAll(".content-section");
+
+const sidebarLinks = document.querySelectorAll(
+    ".sidebar a[href^='#']"
+);
+
+const sectionObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            sidebarLinks.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (
+                    link.getAttribute("href") ===
+                    "#" + entry.target.id
+                ) {
+                    link.classList.add("active");
+                }
+
+            });
+
+        }
+
+    });
+
+}, {
+    rootMargin: "-20% 0px -65% 0px"
+});
+
+sections.forEach(section => {
+    sectionObserver.observe(section);
+});
+
+</script>
+
+</body>
+</html>

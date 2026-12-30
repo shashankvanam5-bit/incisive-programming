@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Strings - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Python Tutorial</h2>
+        <a href="index.html">01. Introduction to Python</a>
+        <a href="installation.html">02. Python Installation</a>
+        <a href="syntax.html">03. Python Syntax</a>
+        <a href="comments.html">04. Python Comments</a>
+        <a href="variables.html">05. Python Variables</a>
+        <a href="data-types.html">06. Python Data Types</a>
+        <a href="numbers.html">07. Python Numbers</a>
+        <a href="casting.html">08. Python Casting</a>
+        <a href="strings.html" class="active">09. Python Strings</a>
+        <a href="booleans.html">10. Python Booleans</a>
+        <a href="operators.html">11. Python Operators</a>
+        <a href="lists.html">12. Python Lists</a>
+        <a href="tuples.html">13. Python Tuples</a>
+        <a href="sets.html">14. Python Sets</a>
+        <a href="dictionaries.html">15. Python Dictionaries</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="match.html">17. Match Statement</a>
+        <a href="while-loop.html">18. While Loop</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="functions.html">20. Python Functions</a>
+        <a href="arguments.html">21. Function Arguments</a>
+        <a href="lambda.html">22. Lambda Functions</a>
+        <a href="arrays.html">23. Python Arrays</a>
+        <a href="classes.html">24. Classes and Objects</a>
+        <a href="inheritance.html">25. Python Inheritance</a>
+        <a href="iterators.html">26. Python Iterators</a>
+        <a href="modules.html">27. Python Modules</a>
+        <a href="dates.html">28. Python Dates</a>
+        <a href="file-handling.html">29. Python File Handling</a>
+        <a href="exceptions.html">30. Python Exceptions</a>
+    </aside>
+
+    <main class="content">
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="index.html">Python</a> /
+            Python Strings
+        </div>
+
+        <h1>Python Strings</h1>
+        <p>
+            Python Strings ante text data ni represent cheyadaniki
+            use chese data type. Names, messages, addresses and sentences
+            strings examples.
+        </p>
+
+        <section>
+            <h2>1. What is a String?</h2>
+            <p>
+                Characters ni single quotes or double quotes madhya
+                write chesthe string create avuthundi.
+            </p>
+
+            <pre><code>name = "Python"
+city = 'Hyderabad'
+message = "Welcome to Python"
+
+print(name)
+print(city)
+print(message)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Python
+Hyderabad
+Welcome to Python</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Multiline Strings</h2>
+            <p>
+                Multiple lines text store cheyadaniki triple quotes
+                use cheyochu.
+            </p>
+
+            <pre><code>message = """Welcome to Python.
+Learn programming step by step.
+Practice every day."""
+
+print(message)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Welcome to Python.
+Learn programming step by step.
+Practice every day.</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Strings are Arrays</h2>
+            <p>
+                Python lo string characters ni index use chesi access
+                cheyochu. Indexing 0 nunchi start avuthundi.
+            </p>
+
+            <pre><code>language = "Python"
+
+print(language[0])
+print(language[1])
+print(language[5])</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>P
+y
+n</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. String Length</h2>
+            <p>
+                <code>len()</code> function string lo enni characters
+                unnayo count chestundi.
+            </p>
+
+            <pre><code>message = "Hello Python"
+
+print(len(message))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>12</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Accessing Characters with Negative Indexing</h2>
+            <p>
+                Negative indexing use chesi string ni last nunchi
+                access cheyochu. -1 ante last character.
+            </p>
+
+            <pre><code>language = "Python"
+
+print(language[-1])
+print(language[-2])
+print(language[-3])</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>n
+o
+h</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>6. String Slicing</h2>
+            <p>
+                String lo specific portion extract cheyadaniki slicing
+                use chestham.
+            </p>
+
+            <pre><code>language = "Python Programming"
+
+print(language[0:6])
+print(language[7:18])
+print(language[:6])
+print(language[7:])</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Python
+Programming
+Python
+Programming</pre>
+            </div>
+
+            <p>Syntax: <code>string[start:end]</code></p>
+            <div class="js-note">
+                <strong>Note:</strong> Slicing lo ending index include avvadu.
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Modify Strings</h2>
+            <p>
+                Python strings immutable. Ante existing string ni direct ga
+                modify cheyalemu. String methods new string return chestayi.
+            </p>
+
+            <pre><code>text = "hello python"
+
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.capitalize())</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>HELLO PYTHON
+hello python
+Hello Python
+Hello python</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Removing Whitespace</h2>
+            <p>
+                <code>strip()</code> method string beginning and ending
+                lo unna whitespace remove chestundi.
+            </p>
+
+            <pre><code>text = "   Hello Python   "
+
+print(text.strip())
+print(text.lstrip())
+print(text.rstrip())</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Hello Python
+Hello Python   
+   Hello Python</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Replace a String</h2>
+            <p>
+                <code>replace()</code> method string lo oka text ni
+                vere text tho replace chestundi.
+            </p>
+
+            <pre><code>message = "I like Java"
+
+new_message = message.replace("Java", "Python")
+
+print(new_message)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>I like Python</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Split a String</h2>
+            <p>
+                <code>split()</code> method string ni list of strings
+                ga divide chestundi.
+            </p>
+
+            <pre><code>text = "HTML,CSS,JavaScript,Python"
+
+languages = text.split(",")
+
+print(languages)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>['HTML', 'CSS', 'JavaScript', 'Python']</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>11. Join Strings</h2>
+            <p>
+                <code>join()</code> method multiple strings ni oka
+                string ga combine chestundi.
+            </p>
+
+            <pre><code>languages = ["HTML", "CSS", "Python"]
+
+result = " - ".join(languages)
+
+print(result)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>HTML - CSS - Python</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>12. Check Text in a String</h2>
+            <p>
+                <code>in</code> and <code>not in</code> use chesi oka
+                word string lo undho ledho check cheyochu.
+            </p>
+
+            <pre><code>message = "Welcome to Python"
+
+print("Python" in message)
+print("Java" in message)
+print("Java" not in message)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>True
+False
+True</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>13. String Concatenation</h2>
+            <p>
+                Two or more strings ni <code>+</code> operator use chesi
+                combine cheyochu.
+            </p>
+
+            <pre><code>first_name = "Sai"
+last_name = "Teja"
+
+full_name = first_name + " " + last_name
+
+print(full_name)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>Sai Teja</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>14. String Formatting (f-Strings)</h2>
+            <p>
+                Variables values ni string madhyalo insert cheyadaniki
+                f-strings use chestham.
+            </p>
+
+            <pre><code>name = "Sai"
+age = 25
+
+message = f"My name is {name} and I am {age} years old."
+
+print(message)</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>My name is Sai and I am 25 years old.</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>15. Useful String Methods</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>upper()</td><td>Converts to uppercase</td></tr>
+                    <tr><td>lower()</td><td>Converts to lowercase</td></tr>
+                    <tr><td>title()</td><td>Capitalizes each word</td></tr>
+                    <tr><td>capitalize()</td><td>Capitalizes first character</td></tr>
+                    <tr><td>strip()</td><td>Removes surrounding whitespace</td></tr>
+                    <tr><td>replace()</td><td>Replaces text</td></tr>
+                    <tr><td>split()</td><td>Splits string into a list</td></tr>
+                    <tr><td>find()</td><td>Finds a substring position</td></tr>
+                    <tr><td>count()</td><td>Counts occurrences</td></tr>
+                    <tr><td>startswith()</td><td>Checks beginning text</td></tr>
+                    <tr><td>endswith()</td><td>Checks ending text</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code>text = "Python Programming"
+
+print(text.find("Pro"))
+print(text.count("m"))
+print(text.startswith("Python"))
+print(text.endswith("ing"))</code></pre>
+
+            <div class="js-demo">
+                <strong>Output:</strong>
+                <pre>7
+2
+True
+True</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>16. Practice: Python Strings</h2>
+            <p>
+                Ippudu editor lo string methods practice cheyyi.
+            </p>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span>Python Code Editor</span>
+                    <button id="runBtn">Run Code</button>
+                </div>
+
+                <textarea id="codeEditor" spellcheck="false"># Python Strings Practice
+
+name = "  incisive programming  "
+
+print("Original:", name)
+print("Uppercase:", name.upper())
+print("Lowercase:", name.lower())
+print("Title:", name.title())
+print("Clean text:", name.strip())
+
+language = "Python Programming"
+
+print("Length:", len(language))
+print("First character:", language[0])
+print("Last character:", language[-1])
+print("Sliced text:", language[0:6])
+
+print("Replace:", language.replace("Python", "Java"))
+
+first = "Hello"
+second = "World"
+
+print("Combined:", first + " " + second)
+
+student = "Sai"
+age = 25
+
+print(f"{student} is {age} years old.")</textarea>
+
+                <h3>Output</h3>
+                <pre id="pythonOutput">Python output will appear here...</pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>What You Learned</h2>
+            <ul class="learning-list">
+                <li>Creating Python strings</li>
+                <li>Single, double and triple quotes</li>
+                <li>String indexing and negative indexing</li>
+                <li>String slicing</li>
+                <li>String length and immutability</li>
+                <li>String methods</li>
+                <li>String concatenation</li>
+                <li>String formatting with f-strings</li>
+            </ul>
+        </section>
+
+        <div class="lesson-nav">
+            <a href="casting.html">← Previous: Python Casting</a>
+            <a href="booleans.html">Next: Python Booleans →</a>
+        </div>
+
+        <footer class="lesson-footer">
+            <p>© 2026 Incisive Programming. All Rights Reserved.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Strings - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html" class="active">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Strings
+    </div>
+
+    <h1>JavaScript Strings</h1>
+
+    <p>
+        A JavaScript string is a sequence of characters used to
+        represent text. Strings can contain letters, numbers,
+        symbols and spaces.
+    </p>
+
+    <section>
+        <h2>1. Creating Strings</h2>
+
+        <p>JavaScript supports three ways to create strings.</p>
+
+        <pre><code>let first = "Hello JavaScript";
+let second = 'Welcome to Programming';
+let third = `Learning JavaScript`;
+
+console.log(first);
+console.log(second);
+console.log(third);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Hello JavaScript
+Welcome to Programming
+Learning JavaScript</code></pre>
+    </section>
+
+    <section>
+        <h2>2. String Length</h2>
+
+        <p>
+            The length property returns the number of UTF-16 code units
+            in a string.
+        </p>
+
+        <pre><code>let message = "JavaScript";
+
+console.log(message.length);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>10</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Accessing String Characters</h2>
+
+        <p>
+            We can access characters using their index.
+            String indexes start from zero.
+        </p>
+
+        <pre><code>let language = "JavaScript";
+
+console.log(language[0]);
+console.log(language[1]);
+console.log(language[4]);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>J
+a
+S</code></pre>
+    </section>
+
+    <section>
+        <h2>4. String Concatenation</h2>
+
+        <p>
+            The + operator joins two or more strings.
+        </p>
+
+        <pre><code>let firstName = "Ravi";
+let lastName = "Kumar";
+
+let fullName = firstName + " " + lastName;
+
+console.log(fullName);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Ravi Kumar</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Template Literals</h2>
+
+        <p>
+            Template literals use backticks (`) and allow variables
+            and expressions to be embedded using ${}.
+        </p>
+
+        <pre><code>let name = "Ravi";
+let age = 25;
+
+let message = `My name is ${name} and I am ${age} years old.`;
+
+console.log(message);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>My name is Ravi and I am 25 years old.</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Changing Letter Case</h2>
+
+        <p>
+            toUpperCase() converts text to uppercase.
+            toLowerCase() converts text to lowercase.
+        </p>
+
+        <pre><code>let text = "JavaScript Programming";
+
+console.log(text.toUpperCase());
+console.log(text.toLowerCase());</code></pre>
+
+        <p>Output:</p>
+        <pre><code>JAVASCRIPT PROGRAMMING
+javascript programming</code></pre>
+    </section>
+
+    <section>
+        <h2>7. Removing Extra Spaces</h2>
+
+        <p>
+            trim() removes whitespace from the beginning and end
+            of a string.
+        </p>
+
+        <pre><code>let username = "   Ravi   ";
+
+console.log(username);
+console.log(username.trim());</code></pre>
+
+        <p>Output:</p>
+        <pre><code>   Ravi
+Ravi</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Finding Text in a String</h2>
+
+        <p>
+            indexOf() returns the first position of a matching string.
+            includes() checks whether a string contains specific text.
+        </p>
+
+        <pre><code>let message = "Welcome to JavaScript";
+
+console.log(message.indexOf("JavaScript"));
+console.log(message.includes("Welcome"));
+console.log(message.includes("Python"));</code></pre>
+
+        <p>Output:</p>
+        <pre><code>11
+true
+false</code></pre>
+    </section>
+
+    <section>
+        <h2>9. Extracting Parts of a String</h2>
+
+        <p>
+            slice() extracts a portion of a string without changing
+            the original string.
+        </p>
+
+        <pre><code>let language = "JavaScript";
+
+console.log(language.slice(0, 4));
+console.log(language.slice(4));
+console.log(language.slice(-6));</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Java
+Script
+Script</code></pre>
+    </section>
+
+    <section>
+        <h2>10. Replacing Text</h2>
+
+        <p>
+            replace() returns a new string with the first matching
+            occurrence replaced.
+        </p>
+
+        <pre><code>let message = "I like Java";
+
+let updated = message.replace("Java", "JavaScript");
+
+console.log(updated);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>I like JavaScript</code></pre>
+    </section>
+
+    <section>
+        <h2>11. Splitting Strings</h2>
+
+        <p>
+            split() divides a string into an array using a separator.
+        </p>
+
+        <pre><code>let courses = "HTML,CSS,JavaScript";
+
+let result = courses.split(",");
+
+console.log(result);
+console.log(result[0]);
+console.log(result[1]);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>["HTML", "CSS", "JavaScript"]
+HTML
+CSS</code></pre>
+    </section>
+
+    <section>
+        <h2>12. Checking String Start and End</h2>
+
+        <p>
+            startsWith() checks the beginning of a string.
+            endsWith() checks the ending of a string.
+        </p>
+
+        <pre><code>let website = "www.incisiveprogramming.com";
+
+console.log(website.startsWith("www"));
+console.log(website.endsWith(".com"));</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true
+true</code></pre>
+    </section>
+
+    <section>
+        <h2>13. Strings Are Immutable</h2>
+
+        <p>
+            JavaScript strings are immutable. This means individual
+            characters cannot be changed directly.
+        </p>
+
+        <pre><code>let text = "Hello";
+
+text[0] = "Y";
+
+console.log(text);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Hello</code></pre>
+
+        <div class="js-note">
+            <strong>Remember:</strong> String methods return new strings.
+            They do not modify the original string.
+        </div>
+    </section>
+
+    <section>
+        <h2>14. String Methods Summary</h2>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method / Property</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>length</td><td>Gets string length</td></tr>
+                    <tr><td>toUpperCase()</td><td>Converts to uppercase</td></tr>
+                    <tr><td>toLowerCase()</td><td>Converts to lowercase</td></tr>
+                    <tr><td>trim()</td><td>Removes surrounding whitespace</td></tr>
+                    <tr><td>indexOf()</td><td>Finds first matching position</td></tr>
+                    <tr><td>includes()</td><td>Checks whether text exists</td></tr>
+                    <tr><td>slice()</td><td>Extracts part of a string</td></tr>
+                    <tr><td>replace()</td><td>Replaces matching text</td></tr>
+                    <tr><td>split()</td><td>Splits a string into an array</td></tr>
+                    <tr><td>startsWith()</td><td>Checks the beginning</td></tr>
+                    <tr><td>endsWith()</td><td>Checks the ending</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>15. Try It Yourself</h2>
+
+        <p>Change the values and click Run Code.</p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let name = "  Vaishnavi  ";
+
+console.log("Original:", name);
+console.log("Trimmed:", name.trim());
+console.log("Uppercase:", name.toUpperCase());
+console.log("Lowercase:", name.toLowerCase());
+console.log("Length:", name.length);
+
+let course = "JavaScript Programming";
+
+console.log("Includes JavaScript:", course.includes("JavaScript"));
+console.log("Extracted:", course.slice(0, 10));
+console.log("Replaced:", course.replace("Programming", "Development"));</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>16. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>Strings represent text.</li>
+            <li>Strings can use single quotes, double quotes or backticks.</li>
+            <li>String indexes start from zero.</li>
+            <li>Template literals support variable interpolation.</li>
+            <li>String methods help search, extract and transform text.</li>
+            <li>Strings are immutable in JavaScript.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="logical.html" class="prev-btn">← Previous Lesson</a>
+        <a href="numbers.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

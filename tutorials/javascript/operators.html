@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Operators - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html" class="active">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Operators
+    </div>
+
+    <h1>JavaScript Operators</h1>
+
+    <p>
+        Operators are special symbols used to perform operations
+        on values and variables. They help us calculate numbers,
+        compare values, assign data and make decisions.
+    </p>
+
+    <section>
+        <h2>1. What Are Operators?</h2>
+
+        <p>
+            Consider this example:
+        </p>
+
+        <pre><code>let a = 10;
+let b = 5;
+
+let result = a + b;
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>15</code></pre>
+
+        <p>
+            Here, <strong>+</strong> is an operator. It adds two values.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Types of JavaScript Operators</h2>
+
+        <p>JavaScript provides several categories of operators:</p>
+
+        <ul class="learning-list">
+            <li>Arithmetic Operators</li>
+            <li>Assignment Operators</li>
+            <li>Comparison Operators</li>
+            <li>Logical Operators</li>
+            <li>String Operators</li>
+            <li>Bitwise Operators</li>
+            <li>Conditional (Ternary) Operator</li>
+            <li>Type Operators</li>
+            <li>Nullish Coalescing Operator</li>
+            <li>Optional Chaining Operator</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Arithmetic Operators</h2>
+
+        <p>Arithmetic operators perform mathematical calculations.</p>
+
+        <pre><code>let a = 20;
+let b = 10;
+
+console.log(a + b); // Addition
+console.log(a - b); // Subtraction
+console.log(a * b); // Multiplication
+console.log(a / b); // Division
+console.log(a % b); // Remainder
+console.log(a ** b); // Exponentiation</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>30
+10
+200
+2
+0
+10240000000000</code></pre>
+
+        <p>
+            We will study each arithmetic operator in detail
+            in the next lesson.
+        </p>
+    </section>
+
+    <section>
+        <h2>4. Assignment Operators</h2>
+
+        <p>
+            Assignment operators assign values to variables.
+        </p>
+
+        <pre><code>let x = 10;
+
+x += 5;
+
+console.log(x);
+
+x -= 3;
+
+console.log(x);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>15
+12</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Comparison Operators</h2>
+
+        <p>
+            Comparison operators compare two values and return
+            a Boolean result: true or false.
+        </p>
+
+        <pre><code>let a = 10;
+let b = 20;
+
+console.log(a == b);
+console.log(a === b);
+console.log(a != b);
+console.log(a > b);
+console.log(a < b);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>false
+false
+true
+false
+true</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Logical Operators</h2>
+
+        <p>
+            Logical operators combine or reverse Boolean conditions.
+        </p>
+
+        <pre><code>let age = 25;
+let hasID = true;
+
+console.log(age >= 18 && hasID);
+console.log(age >= 18 || hasID);
+console.log(!hasID);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>true
+true
+false</code></pre>
+    </section>
+
+    <section>
+        <h2>7. String Operator</h2>
+
+        <p>
+            The + operator can join two strings.
+            This operation is called concatenation.
+        </p>
+
+        <pre><code>let firstName = "Ravi";
+let lastName = "Kumar";
+
+let fullName = firstName + " " + lastName;
+
+console.log(fullName);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Ravi Kumar</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Conditional (Ternary) Operator</h2>
+
+        <p>
+            The ternary operator is a short way to choose between
+            two values based on a condition.
+        </p>
+
+        <pre><code>let age = 20;
+
+let result = age >= 18 ? "Adult" : "Minor";
+
+console.log(result);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Adult</code></pre>
+    </section>
+
+    <section>
+        <h2>9. Type Operators</h2>
+
+        <p>
+            The typeof operator checks the type of a value.
+            The instanceof operator checks whether an object
+            belongs to a particular constructor's prototype chain.
+        </p>
+
+        <pre><code>let name = "Ravi";
+let numbers = [10, 20, 30];
+
+console.log(typeof name);
+console.log(numbers instanceof Array);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>string
+true</code></pre>
+    </section>
+
+    <section>
+        <h2>10. Nullish Coalescing Operator</h2>
+
+        <p>
+            The ?? operator returns the right-hand value only when
+            the left-hand value is null or undefined.
+        </p>
+
+        <pre><code>let username = null;
+
+let displayName = username ?? "Guest";
+
+console.log(displayName);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Guest</code></pre>
+    </section>
+
+    <section>
+        <h2>11. Optional Chaining Operator</h2>
+
+        <p>
+            The ?. operator safely accesses a property.
+            If the value before ?. is null or undefined,
+            the expression returns undefined instead of throwing an error.
+        </p>
+
+        <pre><code>let user = {
+    name: "Ravi"
+};
+
+console.log(user.name);
+console.log(user.address?.city);</code></pre>
+
+        <p>Output:</p>
+
+        <pre><code>Ravi
+undefined</code></pre>
+    </section>
+
+    <section>
+        <h2>12. Try It Yourself</h2>
+
+        <p>
+            Change the values and click Run Code to experiment
+            with JavaScript operators.
+        </p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let price = 1000;
+let quantity = 3;
+
+let total = price * quantity;
+
+console.log("Price:", price);
+console.log("Quantity:", quantity);
+console.log("Total:", total);
+
+let discount = 500;
+let finalPrice = total - discount;
+
+console.log("Final Price:", finalPrice);
+
+console.log("Is final price greater than 2000?", finalPrice > 2000);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>13. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>Operators perform operations on values and variables.</li>
+            <li>Arithmetic operators perform calculations.</li>
+            <li>Assignment operators assign values.</li>
+            <li>Comparison operators return true or false.</li>
+            <li>Logical operators combine conditions.</li>
+            <li>The ternary operator provides a short conditional expression.</li>
+            <li>typeof helps identify data types.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="data-types.html" class="prev-btn">← Previous Lesson</a>
+        <a href="arithmetic.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

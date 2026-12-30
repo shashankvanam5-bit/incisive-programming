@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Loops - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html" class="active">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Loops
+        </div>
+
+        <h1>JavaScript Loops</h1>
+
+        <p>
+            JavaScript loops are used to execute a block of code repeatedly
+            as long as a specified condition is satisfied.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What are loops?</li>
+                <li>Why do we use loops?</li>
+                <li>Types of JavaScript loops</li>
+                <li>Loop conditions and iterations</li>
+                <li>Break and continue statements</li>
+                <li>Infinite loops and common mistakes</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What is a Loop?</h2>
+
+            <p>
+                A loop repeats the same block of code multiple times.
+                Instead of writing the same statement again and again,
+                we can use a loop.
+            </p>
+
+            <h3>Without a Loop</h3>
+
+            <pre><code>console.log("Hello");
+console.log("Hello");
+console.log("Hello");
+console.log("Hello");
+console.log("Hello");</code></pre>
+
+            <h3>With a Loop</h3>
+
+            <pre><code>for (let i = 1; i <= 5; i++) {
+    console.log("Hello");
+}</code></pre>
+
+            <p>
+                Both examples print Hello five times. The loop makes the
+                code shorter and easier to maintain.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. Why Do We Use Loops?</h2>
+
+            <ul class="learning-list">
+                <li>To repeat tasks automatically.</li>
+                <li>To display numbers and lists of data.</li>
+                <li>To process arrays and objects.</li>
+                <li>To reduce repeated code.</li>
+                <li>To automate calculations and operations.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Types of JavaScript Loops</h2>
+
+            <p>JavaScript provides several types of loops:</p>
+
+            <ul class="learning-list">
+                <li><strong>for loop:</strong> Repeats code a specified number of times.</li>
+                <li><strong>while loop:</strong> Repeats while a condition is true.</li>
+                <li><strong>do...while loop:</strong> Executes once before checking the condition.</li>
+                <li><strong>for...in loop:</strong> Iterates over enumerable property keys.</li>
+                <li><strong>for...of loop:</strong> Iterates over values of iterable objects.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Understanding Loop Structure</h2>
+
+            <pre><code>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}</code></pre>
+
+            <p>There are three important parts in this for loop:</p>
+
+            <ol class="learning-list">
+                <li><strong>Initialization:</strong> <code>let i = 1</code> creates the starting value.</li>
+                <li><strong>Condition:</strong> <code>i <= 5</code> checks whether the loop should continue.</li>
+                <li><strong>Update:</strong> <code>i++</code> increases the value after each iteration.</li>
+            </ol>
+
+            <p>Output:</p>
+            <div class="output-box">
+                1<br>2<br>3<br>4<br>5
+            </div>
+        </section>
+
+        <section>
+            <h2>5. What is an Iteration?</h2>
+
+            <p>
+                Each time a loop executes its code block, it is called
+                one iteration.
+            </p>
+
+            <pre><code>for (let i = 1; i <= 3; i++) {
+    console.log("Iteration:", i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                Iteration: 1<br>
+                Iteration: 2<br>
+                Iteration: 3
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Break Statement</h2>
+
+            <p>
+                The <code>break</code> statement immediately stops the loop,
+                even if the loop condition is still true.
+            </p>
+
+            <pre><code>for (let i = 1; i <= 10; i++) {
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                1<br>2<br>3<br>4
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Continue Statement</h2>
+
+            <p>
+                The <code>continue</code> statement skips the current
+                iteration and moves to the next iteration.
+            </p>
+
+            <pre><code>for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                1<br>2<br>4<br>5
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Infinite Loops</h2>
+
+            <p>
+                An infinite loop continues running because its stopping
+                condition never becomes false.
+            </p>
+
+            <pre><code>// Example of an infinite loop
+// Do not run this example.
+
+while (true) {
+    console.log("Running forever");
+}</code></pre>
+
+            <div class="js-note">
+                <strong>Important:</strong>
+                Always make sure your loop has a valid stopping condition
+                or an appropriate break statement. Infinite loops can
+                make your browser unresponsive.
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Live JavaScript Editor</h2>
+
+            <p>
+                Change the loop condition and click Run Code to see
+                the output.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">for (let i = 1; i <= 5; i++) {
+    console.log("Number:", i);
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Print numbers from 1 to 10 using a loop.</li>
+                <li>Print even numbers from 1 to 20.</li>
+                <li>Print the multiplication table of 5.</li>
+                <li>Calculate the sum of numbers from 1 to 100.</li>
+                <li>Print numbers from 10 down to 1.</li>
+                <li>Use break to stop a loop when the number reaches 7.</li>
+                <li>Use continue to skip the number 5.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>11. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Loops execute code repeatedly.</li>
+                <li>Each execution is called an iteration.</li>
+                <li>Initialization sets the starting value.</li>
+                <li>The condition decides whether the loop continues.</li>
+                <li>Update changes the loop variable.</li>
+                <li>Break stops a loop.</li>
+                <li>Continue skips the current iteration.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="switch.html" class="prev-btn">← Previous Lesson</a>
+            <a href="for-loop.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

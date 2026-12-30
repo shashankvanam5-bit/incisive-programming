@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript For Loop - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html" class="active">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / For Loop
+        </div>
+
+        <h1>JavaScript For Loop</h1>
+
+        <p>
+            The JavaScript for loop is used to repeat a block of code
+            a specific number of times. It is useful when you know
+            how many times you want to execute a task.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>For loop syntax</li>
+                <li>Initialization, condition and update</li>
+                <li>Forward and reverse counting</li>
+                <li>Even and odd numbers</li>
+                <li>Nested for loops</li>
+                <li>Break and continue in for loops</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What is a For Loop?</h2>
+
+            <p>
+                A for loop repeats code while its condition remains true.
+                It is commonly used for counting and processing collections
+                of data.
+            </p>
+
+            <pre><code>for (initialization; condition; update) {
+    // Code to execute
+}</code></pre>
+
+            <p>Example:</p>
+
+            <pre><code>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                1<br>2<br>3<br>4<br>5
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Three Parts of a For Loop</h2>
+
+            <h3>Initialization</h3>
+            <p>
+                Initialization creates the loop variable and sets its
+                starting value.
+            </p>
+            <pre><code>let i = 1;</code></pre>
+
+            <h3>Condition</h3>
+            <p>
+                The condition is checked before every iteration.
+                If it is true, the loop runs. If false, the loop stops.
+            </p>
+            <pre><code>i <= 5;</code></pre>
+
+            <h3>Update</h3>
+            <p>
+                The update changes the loop variable after each iteration.
+            </p>
+            <pre><code>i++;</code></pre>
+
+            <div class="js-note">
+                <strong>Remember:</strong>
+                Initialization runs once. The condition is checked before
+                each iteration. The update runs after each iteration.
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Print Numbers from 1 to 10</h2>
+
+            <pre><code>for (let i = 1; i <= 10; i++) {
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Reverse For Loop</h2>
+
+            <p>
+                You can decrease the loop variable to count backwards.
+            </p>
+
+            <pre><code>for (let i = 10; i >= 1; i--) {
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Print Even Numbers</h2>
+
+            <p>
+                The modulo operator (%) gives the remainder.
+                Even numbers have a remainder of zero when divided by 2.
+            </p>
+
+            <pre><code>for (let i = 1; i <= 20; i++) {
+    if (i % 2 === 0) {
+        console.log(i);
+    }
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                2, 4, 6, 8, 10, 12, 14, 16, 18, 20
+            </div>
+        </section>
+
+        <section>
+            <h2>6. Print Odd Numbers</h2>
+
+            <pre><code>for (let i = 1; i <= 20; i++) {
+    if (i % 2 !== 0) {
+        console.log(i);
+    }
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                1, 3, 5, 7, 9, 11, 13, 15, 17, 19
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Multiplication Table</h2>
+
+            <p>
+                A for loop can generate a multiplication table.
+            </p>
+
+            <pre><code>let number = 5;
+
+for (let i = 1; i <= 10; i++) {
+    console.log(number + " x " + i + " = " + (number * i));
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                5 x 1 = 5<br>
+                5 x 2 = 10<br>
+                5 x 3 = 15<br>
+                5 x 4 = 20<br>
+                5 x 5 = 25<br>
+                5 x 6 = 30<br>
+                5 x 7 = 35<br>
+                5 x 8 = 40<br>
+                5 x 9 = 45<br>
+                5 x 10 = 50
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Sum of Numbers</h2>
+
+            <p>
+                We can use a loop to calculate the sum of numbers from 1 to 10.
+            </p>
+
+            <pre><code>let sum = 0;
+
+for (let i = 1; i <= 10; i++) {
+    sum = sum + i;
+}
+
+console.log("Total:", sum);</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">Total: 55</div>
+        </section>
+
+        <section>
+            <h2>9. Nested For Loop</h2>
+
+            <p>
+                A nested for loop means one for loop is placed inside
+                another for loop.
+            </p>
+
+            <pre><code>for (let i = 1; i <= 3; i++) {
+    for (let j = 1; j <= 2; j++) {
+        console.log("i =", i, "j =", j);
+    }
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">
+                i = 1 j = 1<br>
+                i = 1 j = 2<br>
+                i = 2 j = 1<br>
+                i = 2 j = 2<br>
+                i = 3 j = 1<br>
+                i = 3 j = 2
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Break in For Loop</h2>
+
+            <p>
+                The break statement stops the loop immediately.
+            </p>
+
+            <pre><code>for (let i = 1; i <= 10; i++) {
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">1, 2, 3, 4</div>
+        </section>
+
+        <section>
+            <h2>11. Continue in For Loop</h2>
+
+            <p>
+                The continue statement skips the current iteration and
+                continues with the next one.
+            </p>
+
+            <pre><code>for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}</code></pre>
+
+            <p>Output:</p>
+
+            <div class="output-box">1, 2, 4, 5</div>
+        </section>
+
+        <section>
+            <h2>12. Live JavaScript Editor</h2>
+
+            <p>
+                Change the number or loop condition and click Run Code
+                to test the program.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">let number = 5;
+
+for (let i = 1; i <= 10; i++) {
+    console.log(number + " x " + i + " = " + (number * i));
+}</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>13. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Print numbers from 1 to 100.</li>
+                <li>Print numbers from 100 to 1.</li>
+                <li>Print even numbers from 1 to 50.</li>
+                <li>Print odd numbers from 1 to 50.</li>
+                <li>Generate the multiplication table of 7.</li>
+                <li>Calculate the sum of numbers from 1 to 100.</li>
+                <li>Print the squares of numbers from 1 to 10.</li>
+                <li>Use a nested loop to print a number triangle.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>14. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>For loops are useful when the number of repetitions is known.</li>
+                <li>Initialization runs once at the beginning.</li>
+                <li>The condition controls whether the loop continues.</li>
+                <li>The update changes the loop variable.</li>
+                <li>Break stops the loop.</li>
+                <li>Continue skips the current iteration.</li>
+                <li>Nested loops contain one loop inside another.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="loops.html" class="prev-btn">← Previous Lesson</a>
+            <a href="while-loop.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

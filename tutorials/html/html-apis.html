@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML APIs - Incisive Programming</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .api-demo {
+            background: #f8fafc;
+            border: 1px solid #dbe3ed;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .demo-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .demo-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .demo-output {
+            background: white;
+            border: 1px solid #d1d5db;
+            padding: 15px;
+            border-radius: 7px;
+            margin-top: 15px;
+            min-height: 45px;
+            overflow-wrap: anywhere;
+        }
+
+        .editor {
+            width: 100%;
+            min-height: 350px;
+            padding: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            resize: vertical;
+            box-sizing: border-box;
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .output-frame {
+            width: 100%;
+            height: 220px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: white;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .error-message {
+            color: #dc2626;
+        }
+
+        .success-message {
+            color: #15803d;
+        }
+
+        .lesson-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .lesson-footer a {
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+        }
+
+        @media (max-width: 700px) {
+            .lesson-footer {
+                flex-direction: column;
+            }
+
+            .editor {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <a href="../../index.html">Incisive Programming</a>
+    </div>
+
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="index.html">HTML Tutorial</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html" class="active">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            Home / HTML Tutorial / HTML APIs
+        </div>
+
+        <h1>HTML APIs</h1>
+
+        <p>
+            HTML APIs allow web pages to interact with browser features
+            and provide additional functionality to users.
+        </p>
+
+        <div class="info-box">
+            <strong>In this lesson:</strong>
+            You will learn about Web APIs, Geolocation API,
+            Web Storage API, Local Storage and Session Storage.
+        </div>
+
+        <!-- SECTION 1 -->
+
+        <section id="introduction">
+            <h2>1. What are HTML APIs?</h2>
+
+            <p>
+                An API (Application Programming Interface) allows
+                different software components to communicate with each other.
+            </p>
+
+            <p>
+                Web APIs are browser features that JavaScript can use
+                to interact with the browser and device.
+            </p>
+
+            <h3>Examples of Web APIs</h3>
+
+            <ul>
+                <li>Geolocation API</li>
+                <li>Web Storage API</li>
+                <li>Canvas API</li>
+                <li>Drag and Drop API</li>
+                <li>Web Workers API</li>
+                <li>History API</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 2 -->
+
+        <section id="geolocation">
+            <h2>2. HTML Geolocation API</h2>
+
+            <p>
+                The Geolocation API allows a website to request the
+                user's geographical location.
+            </p>
+
+            <p>
+                The browser asks the user for permission before
+                sharing their location.
+            </p>
+
+            <h3>Example: Get Current Location</h3>
+
+            <div class="api-demo">
+                <p>Click the button to request your current location.</p>
+
+                <button class="demo-btn" id="locationBtn">
+                    Get My Location
+                </button>
+
+                <div class="demo-output" id="locationOutput">
+                    Your location will appear here.
+                </div>
+            </div>
+
+            <h3>JavaScript Code</h3>
+
+            <pre><code>function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                console.log(position.coords.latitude);
+                console.log(position.coords.longitude);
+            }
+        );
+    } else {
+        console.log("Geolocation is not supported");
+    }
+}</code></pre>
+
+            <h3>Important Methods</h3>
+
+            <ul>
+                <li><strong>getCurrentPosition()</strong> - Gets the current location.</li>
+                <li><strong>watchPosition()</strong> - Watches location changes.</li>
+                <li><strong>clearWatch()</strong> - Stops watching location changes.</li>
+            </ul>
+
+            <div class="info-box">
+                Geolocation generally requires HTTPS or localhost.
+                The user must grant location permission.
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+
+        <section id="web-storage">
+            <h2>3. HTML Web Storage API</h2>
+
+            <p>
+                Web Storage allows websites to store data in the
+                user's browser.
+            </p>
+
+            <p>There are two main types:</p>
+
+            <ul>
+                <li><strong>Local Storage</strong> - Stores data until it is manually removed.</li>
+                <li><strong>Session Storage</strong> - Stores data for the current browser tab session.</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 4 -->
+
+        <section id="local-storage">
+            <h2>4. Local Storage</h2>
+
+            <p>
+                Local Storage stores data in the browser.
+                The data normally remains even after closing and
+                reopening the browser.
+            </p>
+
+            <h3>Local Storage Methods</h3>
+
+            <pre><code>localStorage.setItem("username", "Student");
+
+localStorage.getItem("username");
+
+localStorage.removeItem("username");
+
+localStorage.clear();</code></pre>
+
+            <h3>Try Local Storage</h3>
+
+            <div class="api-demo">
+                <label for="usernameInput">Enter your name:</label>
+
+                <input
+                    type="text"
+                    id="usernameInput"
+                    placeholder="Enter your name"
+                >
+
+                <button class="demo-btn" id="saveNameBtn">
+                    Save Name
+                </button>
+
+                <button class="demo-btn" id="showNameBtn">
+                    Show Saved Name
+                </button>
+
+                <button class="demo-btn" id="removeNameBtn">
+                    Remove Name
+                </button>
+
+                <div class="demo-output" id="storageOutput">
+                    Your saved name will appear here.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+
+        <section id="session-storage">
+            <h2>5. Session Storage</h2>
+
+            <p>
+                Session Storage stores data for a particular browser tab.
+                When that tab's session ends, its session data is cleared.
+            </p>
+
+            <h3>Session Storage Methods</h3>
+
+            <pre><code>sessionStorage.setItem("course", "HTML");
+
+sessionStorage.getItem("course");
+
+sessionStorage.removeItem("course");
+
+sessionStorage.clear();</code></pre>
+
+            <h3>Try Session Storage</h3>
+
+            <div class="api-demo">
+
+                <label for="courseInput">Enter course name:</label>
+
+                <input
+                    type="text"
+                    id="courseInput"
+                    placeholder="Example: HTML"
+                >
+
+                <button class="demo-btn" id="saveCourseBtn">
+                    Save Course
+                </button>
+
+                <button class="demo-btn" id="showCourseBtn">
+                    Show Course
+                </button>
+
+                <div class="demo-output" id="sessionOutput">
+                    Your session data will appear here.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+
+        <section id="difference">
+            <h2>6. Local Storage vs Session Storage</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Local Storage</th>
+                        <th>Session Storage</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Lifetime</td>
+                        <td>Until removed</td>
+                        <td>Current tab session</td>
+                    </tr>
+
+                    <tr>
+                        <td>Browser restart</td>
+                        <td>Data remains</td>
+                        <td>Session data is cleared when session ends</td>
+                    </tr>
+
+                    <tr>
+                        <td>Storage scope</td>
+                        <td>Same origin</td>
+                        <td>Same origin and tab</td>
+                    </tr>
+
+                    <tr>
+                        <td>JavaScript object</td>
+                        <td>localStorage</td>
+                        <td>sessionStorage</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECTION 7 -->
+
+        <section id="apis-example">
+            <h2>7. Complete Web Storage Example</h2>
+
+            <p>
+                This example saves a username in Local Storage
+                and displays the saved value.
+            </p>
+
+            <pre><code>const username = "Student";
+
+localStorage.setItem("username", username);
+
+const savedName = localStorage.getItem("username");
+
+console.log(savedName);</code></pre>
+
+        </section>
+
+        <!-- SECTION 8 -->
+
+        <section id="live-editor">
+
+            <h2>8. Live Code Editor</h2>
+
+            <p>
+                Try this simple Web Storage example.
+                Change the code and click Run Example to see the output.
+            </p>
+
+            <textarea
+                id="apiEditor"
+                class="editor"
+                spellcheck="false"
+                aria-label="JavaScript code editor"
+>const username = "Student";
+
+localStorage.setItem("username", username);
+
+const savedName = localStorage.getItem("username");
+
+document.body.innerHTML = `
+    <h2>Web Storage Example</h2>
+    <p>Saved Username: ${savedName}</p>
+`;</textarea>
+
+            <button class="demo-btn" id="runApiBtn">
+                Run Example
+            </button>
+
+            <h3>Output:</h3>
+
+            <iframe
+                id="apiOutput"
+                class="output-frame"
+                title="Live code output"
+                sandbox="allow-scripts">
+            </iframe>
+
+        </section>
+
+        <!-- SECTION 9 -->
+
+        <section id="summary">
+            <h2>9. What You Learned</h2>
+
+            <ul>
+                <li>What Web APIs are.</li>
+                <li>How Geolocation API works.</li>
+                <li>How to get the user's location with permission.</li>
+                <li>What Web Storage API does.</li>
+                <li>How to use Local Storage.</li>
+                <li>How to use Session Storage.</li>
+                <li>The difference between Local Storage and Session Storage.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="svg.html">← Previous Lesson</a>
+            <a href="best-practices.html">Next Lesson →</a>
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    // GELOCATION API
+
+    const locationBtn = document.getElementById("locationBtn");
+    const locationOutput = document.getElementById("locationOutput");
+
+    locationBtn.addEventListener("click", function () {
+
+        if (!navigator.geolocation) {
+            locationOutput.textContent =
+                "Geolocation is not supported by this browser.";
+            return;
+        }
+
+        locationOutput.textContent = "Getting your location...";
+
+        navigator.geolocation.getCurrentPosition(
+
+            function (position) {
+
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+                const accuracy = position.coords.accuracy;
+
+                locationOutput.innerHTML = `
+                    <p class="success-message">Location received successfully!</p>
+                    <p><strong>Latitude:</strong> ${latitude}</p>
+                    <p><strong>Longitude:</strong> ${longitude}</p>
+                    <p><strong>Accuracy:</strong> ${Math.round(accuracy)} meters</p>
+                `;
+            },
+
+            function (error) {
+
+                const messages = {
+                    1: "Location permission denied.",
+                    2: "Location information is unavailable.",
+                    3: "Location request timed out."
+                };
+
+                locationOutput.innerHTML =
+                    `<p class="error-message">${messages[error.code] || "Unable to get location."}</p>`;
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+        );
+    });
+
+
+    // LOCAL STORAGE DEMO
+
+    const usernameInput = document.getElementById("usernameInput");
+    const storageOutput = document.getElementById("storageOutput");
+
+    document.getElementById("saveNameBtn").addEventListener("click", function () {
+
+        const username = usernameInput.value.trim();
+
+        if (!username) {
+            storageOutput.textContent = "Please enter your name first.";
+            return;
+        }
+
+        localStorage.setItem("incisiveUsername", username);
+
+        storageOutput.textContent = "Name saved successfully!";
+    });
+
+    document.getElementById("showNameBtn").addEventListener("click", function () {
+
+        const savedName = localStorage.getItem("incisiveUsername");
+
+        storageOutput.textContent = savedName
+            ? "Saved Name: " + savedName
+            : "No saved name found.";
+    });
+
+    document.getElementById("removeNameBtn").addEventListener("click", function () {
+
+        localStorage.removeItem("incisiveUsername");
+
+        storageOutput.textContent = "Saved name removed.";
+    });
+
+
+    // SESSION STORAGE DEMO
+
+    const courseInput = document.getElementById("courseInput");
+    const sessionOutput = document.getElementById("sessionOutput");
+
+    document.getElementById("saveCourseBtn").addEventListener("click", function () {
+
+        const course = courseInput.value.trim();
+
+        if (!course) {
+            sessionOutput.textContent = "Please enter a course name.";
+            return;
+        }
+
+        sessionStorage.setItem("incisiveCourse", course);
+
+        sessionOutput.textContent = "Course saved for this tab session!";
+    });
+
+    document.getElementById("showCourseBtn").addEventListener("click", function () {
+
+        const savedCourse = sessionStorage.getItem("incisiveCourse");
+
+        sessionOutput.textContent = savedCourse
+            ? "Saved Course: " + savedCourse
+            : "No course found in this session.";
+    });
+
+
+    // LIVE CODE EDITOR
+
+const apiEditor = document.getElementById("apiEditor");
+const apiOutput = document.getElementById("apiOutput");
+const runApiBtn = document.getElementById("runApiBtn");
+
+function runApiExample() {
+    const code = apiEditor.value;
+
+    apiOutput.srcdoc = code;
+}
+
+runApiBtn.addEventListener("click", runApiExample);
+
+runApiExample();
+</script>
+
+</body>
+</html>

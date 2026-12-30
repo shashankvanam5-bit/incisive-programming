@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Tables - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="../../index.html" class="logo">Incisive Programming</a>
+    <a href="../../index.html" class="home-link">Home</a>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+    <h2>HTML Tutorial</h2>
+
+    <h4>GETTING STARTED</h4>
+    <a href="index.html">HTML Introduction</a>
+    <a href="editors.html">HTML Editors</a>
+    <a href="basic.html">HTML Basics</a>
+
+    <h4>HTML FUNDAMENTALS</h4>
+    <a href="headings.html">HTML Headings</a>
+    <a href="paragraphs.html">HTML Paragraphs</a>
+    <a href="links.html">HTML Links</a>
+    <a href="images.html">HTML Images</a>
+    <a href="buttons.html">HTML Buttons</a>
+    <a href="lists.html">HTML Lists</a>
+    <a href="elements.html">HTML Elements</a>
+    <a href="attributes.html">HTML Attributes</a>
+    <a href="formatting.html">HTML Formatting</a>
+    <a href="comments.html">HTML Comments</a>
+
+    <h4>HTML ADVANCED</h4>
+    <a href="tables.html" class="active">HTML Tables</a>
+    <a href="forms.html">HTML Forms</a>
+    <a href="semantic.html">HTML Semantic Elements</a>
+    <a href="media.html">HTML Media</a>
+    <a href="iframes.html">HTML Iframes</a>
+    <a href="entities.html">HTML Entities</a>
+    <a href="emojis.html">HTML Emojis</a>
+    <a href="charset.html">HTML Charset</a>
+    <a href="url-encoding.html">HTML URL Encoding</a>
+    <a href="responsive.html">HTML Responsive</a>
+    <a href="forms-advanced.html">HTML Advanced Forms</a>
+    <a href="input-types.html">HTML Input Types</a>
+    <a href="input-attributes.html">HTML Input Attributes</a>
+
+    <h4>HTML EXPERT</h4>
+    <a href="canvas.html">HTML Canvas</a>
+    <a href="svg.html">HTML SVG</a>
+    <a href="html-apis.html">HTML APIs</a>
+    <a href="best-practices.html">HTML SEO & Best Practices</a>
+</aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">Home / HTML Tutorial / HTML Tables</div>
+
+        <h1>HTML Tables</h1>
+        <p class="subtitle">Learn how to organize information into rows and columns using HTML tables.</p>
+
+        <div class="lesson-nav">
+            <span>Lesson 14</span>
+            <span>Beginner Level</span>
+        </div>
+
+        <section>
+            <h2>What are HTML Tables?</h2>
+            <p>HTML tables are used to display data in rows and columns.</p>
+            <p>The <code>&lt;table&gt;</code> element creates a table.</p>
+        </section>
+
+        <section>
+            <h2>Basic HTML Table</h2>
+            <p>HTML tables use the following elements:</p>
+            <ul class="learning-list">
+                <li><code>&lt;table&gt;</code> – Defines a table.</li>
+                <li><code>&lt;tr&gt;</code> – Defines a table row.</li>
+                <li><code>&lt;th&gt;</code> – Defines a header cell.</li>
+                <li><code>&lt;td&gt;</code> – Defines a data cell.</li>
+            </ul>
+
+            <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Age&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Rahul&lt;/td&gt;
+        &lt;td&gt;25&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <h3>Output</h3>
+            <div class="output-box table-example">
+                <table>
+                    <thead>
+                        <tr><th>Name</th><th>Age</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rahul</td><td>25</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Table with Multiple Rows</h2>
+            <p>You can add multiple rows using the <code>&lt;tr&gt;</code> element.</p>
+
+            <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Course&lt;/th&gt;
+        &lt;th&gt;Score&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Anil&lt;/td&gt;
+        &lt;td&gt;HTML&lt;/td&gt;
+        &lt;td&gt;90&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Priya&lt;/td&gt;
+        &lt;td&gt;CSS&lt;/td&gt;
+        &lt;td&gt;95&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <h3>Output</h3>
+            <div class="output-box table-example">
+                <table>
+                    <thead>
+                        <tr><th>Name</th><th>Course</th><th>Score</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Anil</td><td>HTML</td><td>90</td></tr>
+                        <tr><td>Priya</td><td>CSS</td><td>95</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Table Caption</h2>
+            <p>The <code>&lt;caption&gt;</code> element adds a title to a table.</p>
+
+            <pre><code>&lt;table&gt;
+    &lt;caption&gt;Student Details&lt;/caption&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Age&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Rahul&lt;/td&gt;
+        &lt;td&gt;25&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <div class="output-box table-example">
+                <table>
+                    <caption>Student Details</caption>
+                    <thead>
+                        <tr><th>Name</th><th>Age</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rahul</td><td>25</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Table Colspan</h2>
+            <p>The <code>colspan</code> attribute allows a cell to span across multiple columns.</p>
+
+            <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th colspan="2"&gt;Student Details&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Rahul&lt;/td&gt;
+        &lt;td&gt;25&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <div class="output-box table-example">
+                <table>
+                    <thead>
+                        <tr><th colspan="2">Student Details</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rahul</td><td>25</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Table Rowspan</h2>
+            <p>The <code>rowspan</code> attribute allows a cell to span across multiple rows.</p>
+
+            <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th rowspan="2"&gt;Name&lt;/th&gt;
+        &lt;td&gt;Rahul&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Priya&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <div class="output-box table-example">
+                <table>
+                    <tbody>
+                        <tr><th rowspan="2">Name</th><td>Rahul</td></tr>
+                        <tr><td>Priya</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>HTML Table Sections</h2>
+            <p>HTML provides three elements to organize table content:</p>
+            <ul class="learning-list">
+                <li><code>&lt;thead&gt;</code> – Groups header content.</li>
+                <li><code>&lt;tbody&gt;</code> – Groups body content.</li>
+                <li><code>&lt;tfoot&gt;</code> – Groups footer content.</li>
+            </ul>
+
+            <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Laptop&lt;/td&gt;&lt;td&gt;50000&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;&lt;td&gt;Total&lt;/td&gt;&lt;td&gt;50000&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>Important Points</h2>
+            <ul class="learning-list">
+                <li><code>&lt;table&gt;</code> creates a table.</li>
+                <li><code>&lt;tr&gt;</code> creates a row.</li>
+                <li><code>&lt;th&gt;</code> creates a header cell.</li>
+                <li><code>&lt;td&gt;</code> creates a data cell.</li>
+                <li><code>colspan</code> merges columns.</li>
+                <li><code>rowspan</code> merges rows.</li>
+                <li>Use <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code> to organize table content.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="comments.html" class="previous-btn">← Previous Lesson</a>
+            <a href="forms.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

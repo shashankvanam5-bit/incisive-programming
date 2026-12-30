@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creating a Database | Incisive Programming</title>
+<style>
+:root{--primary:#2563eb;--navy:#0f172a;--bg:#f8fafc;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.topbar{height:64px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:bold}.brand span{color:#60a5fa}
+.top-links{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
+.layout{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,850px);gap:28px;align-items:start}
+.sidebar,.content{background:white;border:1px solid var(--border);border-radius:10px}
+.sidebar{padding:20px;position:sticky;top:85px}
+.sidebar h3{color:var(--navy);margin-bottom:12px;font-size:15px}
+.sidebar a{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);font-size:13px;margin:3px 0}
+.sidebar a:hover,.sidebar a.active{background:#eff6ff;color:var(--primary);font-weight:bold}
+.sidebar small{display:block;color:#94a3b8}
+.content{padding:38px;min-width:0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+.breadcrumb a{color:var(--primary)}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+h1{font-size:34px;color:var(--navy);line-height:1.25;margin:14px 0}
+.subtitle{color:var(--muted);margin-bottom:25px}
+h2{font-size:23px;color:var(--navy);margin:32px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:23px;margin:12px 0}
+li{margin:7px 0}
+.info,.success,.warning{padding:16px;border-radius:7px;margin:18px 0}
+.info{background:#eff6ff;border-left:4px solid var(--primary)}
+.success{background:#f0fdf4;border-left:4px solid #16a34a}
+.warning{background:#fffbeb;border-left:4px solid #f59e0b}
+.codebox{background:#0f172a;color:#e2e8f0;padding:20px;border-radius:9px;margin:14px 0;overflow-x:auto;position:relative}
+.codebox pre{white-space:pre-wrap;font:14px Consolas,monospace;padding-top:20px}
+.copy{position:absolute;right:10px;top:8px;background:#334155;color:white;border:0;padding:5px 10px;border-radius:5px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:#f1f5f9;color:var(--navy)}
+.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:9px;padding:18px;margin:15px 0}
+.quiz label{display:block;padding:7px;cursor:pointer}
+button.submit,.nav-btn{background:var(--primary);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:35px;padding-top:22px;border-top:1px solid var(--border)}
+.nav-btn.secondary{background:#e2e8f0;color:var(--navy)}
+.footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin:15px auto}.sidebar{position:static}.content{padding:23px}h1{font-size:27px}.top-links{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../../index.html">INCISIVE <span>PROGRAMMING</span></a>
+<nav class="top-links">
+<a href="../../index.html">Home</a>
+<a href="../../pages/tutorials.html">Tutorials</a>
+<a href="index.html">SQL Course</a>
+</nav>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+<h3>SQL Course Lessons</h3>
+<a href="01-introduction-to-sql.html">01. Introduction to SQL</a>
+<a href="02-what-is-a-database.html">02. What is a Database?</a>
+<a href="03-sql-installation-setup.html">03. SQL Installation & Setup</a>
+<a href="04-sql-syntax.html">04. SQL Syntax</a>
+<a class="active" href="05-creating-a-database.html"><small>LESSON 05</small>Creating a Database</a>
+<a href="index.html">View All 30 Lessons →</a>
+</aside>
+
+<main class="content">
+<div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="index.html">SQL</a> / Lesson 05</div>
+<span class="badge">SQL BEGINNER COURSE · LESSON 05</span>
+<h1>Creating a Database</h1>
+<p class="subtitle">Learn how to create, view, select and manage databases using SQL commands.</p>
+
+<div class="info">
+<strong>Learning objectives</strong>
+<ul>
+<li>Understand the CREATE DATABASE command.</li>
+<li>Create a new database.</li>
+<li>Display available databases.</li>
+<li>Select a database for working.</li>
+<li>Understand how to delete a database safely.</li>
+</ul>
+</div>
+
+<h2 id="database">1. What is a Database?</h2>
+<p>A database is an organized collection of information. It allows us to store, retrieve, update and manage data.</p>
+<p>For example, a college database may contain student details, teacher information, courses and examination records.</p>
+
+<h2 id="create">2. CREATE DATABASE Statement</h2>
+<p>SQL uses the <code>CREATE DATABASE</code> statement to create a new database.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE college;</pre>
+</div>
+<p>Explanation:</p>
+<ul>
+<li><code>CREATE DATABASE</code> is the SQL command.</li>
+<li><code>college</code> is the name of the new database.</li>
+<li><code>;</code> marks the end of the statement.</li>
+</ul>
+<div class="success">When the command executes successfully, MySQL creates a database named college.</div>
+
+<h2 id="safe-create">3. CREATE DATABASE IF NOT EXISTS</h2>
+<p>If a database with the same name already exists, a normal CREATE DATABASE statement returns an error. We can use <code>IF NOT EXISTS</code> to avoid that error.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS college;</pre>
+</div>
+<p>This creates the database only when it does not already exist. If it exists, MySQL produces a warning instead of a duplicate-name error.</p>
+
+<h2 id="show">4. Show All Databases</h2>
+<p>Use the <code>SHOW DATABASES</code> command to display the databases available to your MySQL account.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SHOW DATABASES;</pre>
+</div>
+<p>Example output may look like this:</p>
+<div class="codebox">
+<pre>information_schema
+mysql
+performance_schema
+sys
+college</pre>
+</div>
+<p>The exact list depends on your MySQL installation and user permissions.</p>
+
+<h2 id="use">5. Select a Database Using USE</h2>
+<p>After creating a database, use the <code>USE</code> statement to select it as the current database.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>USE college;</pre>
+</div>
+<p>After selecting the database, commands that create tables or refer to unqualified table names will use the selected database.</p>
+
+<h2 id="current">6. Check the Current Database</h2>
+<p>Use the <code>DATABASE()</code> function to check which database is currently selected.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>SELECT DATABASE();</pre>
+</div>
+<p>If you have selected college, the result will be:</p>
+<div class="codebox">
+<pre>college</pre>
+</div>
+<p>If no database is selected, the function returns NULL.</p>
+
+<h2 id="complete">7. Complete Example</h2>
+<p>Let's create a database and select it using a few SQL commands.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>-- Create a database
+CREATE DATABASE IF NOT EXISTS school;
+
+-- Display all databases
+SHOW DATABASES;
+
+-- Select the database
+USE school;
+
+-- Check the selected database
+SELECT DATABASE();</pre>
+</div>
+<p>Execute these commands one by one in MySQL Workbench.</p>
+
+<h2 id="drop">8. Delete a Database Using DROP DATABASE</h2>
+<p>The <code>DROP DATABASE</code> statement permanently deletes a database and all the tables and data inside it.</p>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>DROP DATABASE college;</pre>
+</div>
+<div class="warning">
+<strong>Important:</strong> DROP DATABASE is destructive. It permanently removes the database and its contents. Always verify the database name and take a backup before running this command.
+</div>
+
+<h3>Safer syntax when the database may not exist</h3>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>DROP DATABASE IF EXISTS college;</pre>
+</div>
+
+<h2 id="naming">9. Database Naming Best Practices</h2>
+<ul>
+<li>Use meaningful names such as <code>college</code>, <code>library</code> and <code>shopping_app</code>.</li>
+<li>Avoid spaces in database names.</li>
+<li>Use lowercase names consistently.</li>
+<li>Avoid unnecessary special characters.</li>
+<li>Do not use reserved SQL keywords as database names.</li>
+<li>Follow a consistent naming convention across projects.</li>
+</ul>
+
+<h2 id="errors">10. Common Errors</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Error or issue</th><th>Possible reason</th><th>What to do</th></tr>
+<tr><td>Database exists</td><td>The name is already used.</td><td>Use IF NOT EXISTS or choose another name.</td></tr>
+<tr><td>Access denied</td><td>Your account lacks permission.</td><td>Check your MySQL account privileges.</td></tr>
+<tr><td>Unknown database</td><td>The database does not exist or the name is incorrect.</td><td>Run SHOW DATABASES and verify the name.</td></tr>
+<tr><td>No database selected</td><td>You have not selected a database.</td><td>Run USE database_name;</td></tr>
+</table>
+</div>
+
+<h2 id="summary">11. Lesson Summary</h2>
+<ul>
+<li><code>CREATE DATABASE</code> creates a database.</li>
+<li><code>IF NOT EXISTS</code> avoids an error when the database already exists.</li>
+<li><code>SHOW DATABASES</code> displays available databases.</li>
+<li><code>USE</code> selects a database.</li>
+<li><code>SELECT DATABASE()</code> checks the current database.</li>
+<li><code>DROP DATABASE</code> deletes a database and its contents.</li>
+</ul>
+
+<h2 id="practice">12. Practice Exercise</h2>
+<p>Try completing these tasks in MySQL Workbench:</p>
+<ol>
+<li>Create a database named <code>company</code>.</li>
+<li>Display all available databases.</li>
+<li>Select the company database.</li>
+<li>Check the currently selected database.</li>
+<li>Create another database named <code>library</code>.</li>
+</ol>
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy</button>
+<pre>CREATE DATABASE IF NOT EXISTS company;
+
+SHOW DATABASES;
+
+USE company;
+
+SELECT DATABASE();
+
+CREATE DATABASE IF NOT EXISTS library;</pre>
+</div>
+
+<h2 id="quiz">13. Knowledge Check</h2>
+<div class="quiz">
+<p><strong>1. Which command creates a new database?</strong></p>
+<label><input type="radio" name="q1" value="a"> CREATE TABLE</label>
+<label><input type="radio" name="q1" value="b"> CREATE DATABASE</label>
+<label><input type="radio" name="q1" value="c"> SELECT DATABASE</label>
+</div>
+<div class="quiz">
+<p><strong>2. Which command selects a database?</strong></p>
+<label><input type="radio" name="q2" value="a"> USE</label>
+<label><input type="radio" name="q2" value="b"> SHOW</label>
+<label><input type="radio" name="q2" value="c"> DROP</label>
+</div>
+<div class="quiz">
+<p><strong>3. Which command permanently deletes a database?</strong></p>
+<label><input type="radio" name="q3" value="a"> DELETE DATABASE</label>
+<label><input type="radio" name="q3" value="b"> REMOVE DATABASE</label>
+<label><input type="radio" name="q3" value="c"> DROP DATABASE</label>
+</div>
+<button class="submit" onclick="checkQuiz()">Submit Answers</button>
+<p id="quizResult"></p>
+
+<div class="lesson-nav">
+<a class="nav-btn secondary" href="04-sql-syntax.html">← Previous Lesson</a>
+<a class="nav-btn" href="index.html">All SQL Lessons →</a>
+</div>
+</main>
+</div>
+
+<footer class="footer">© 2026 Incisive Programming. Learn. Practice. Build.</footer>
+
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+  button.innerText="Copied!";
+  setTimeout(()=>button.innerText="Copy",1500);
+ }).catch(()=>{button.innerText="Copy failed";});
+}
+function checkQuiz(){
+ const answers={q1:"b",q2:"a",q3:"c"};
+ let score=0,answered=0;
+ Object.keys(answers).forEach(q=>{
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===answers[q])score++;}
+ });
+ const result=document.getElementById("quizResult");
+ if(answered!==3){
+  result.style.color="#d97706";
+  result.innerText="Please answer all 3 questions.";
+  return;
+ }
+ result.style.color=score===3?"#16a34a":"#dc2626";
+ result.innerText="Your score: "+score+"/3 "+(score===3?"Excellent work!":"Keep practicing and try again!");
+}
+</script>
+</body>
+</html>

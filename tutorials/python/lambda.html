@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Lambda Functions - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html" class="active">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Lambda Functions
+    </div>
+
+    <h1>Python Lambda Functions</h1>
+
+    <p>
+        A lambda function is a small anonymous function.
+        It can accept any number of arguments but contains only one expression.
+        Lambda functions are useful for short operations.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> Lambda functions are defined using the
+        <code>lambda</code> keyword and return the result of their expression
+        automatically.
+    </div>
+
+    <h2>1. What is a Lambda Function?</h2>
+
+    <p>
+        A normal function is created using <code>def</code>.
+        A lambda function is created using <code>lambda</code>.
+    </p>
+
+    <pre class="code-block"><code># Normal function
+def add(a, b):
+    return a + b
+
+# Lambda function
+add_numbers = lambda a, b: a + b
+
+print(add(10, 20))
+print(add_numbers(10, 20))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>30
+30</code></pre>
+
+    <h2>2. Lambda Function Syntax</h2>
+
+    <pre class="code-block"><code>lambda arguments: expression</code></pre>
+
+    <ul class="learning-list">
+        <li><strong>lambda:</strong> Keyword used to create a lambda function.</li>
+        <li><strong>arguments:</strong> Inputs accepted by the function.</li>
+        <li><strong>expression:</strong> Single expression whose result is returned.</li>
+    </ul>
+
+    <h2>3. Lambda with One Argument</h2>
+
+    <pre class="code-block"><code>square = lambda number: number * number
+
+print(square(5))
+print(square(8))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>25
+64</code></pre>
+
+    <h2>4. Lambda with Multiple Arguments</h2>
+
+    <p>A lambda function can accept multiple arguments.</p>
+
+    <pre class="code-block"><code>add = lambda a, b: a + b
+
+print(add(10, 20))
+print(add(50, 30))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>30
+80</code></pre>
+
+    <h2>5. Lambda with Three Arguments</h2>
+
+    <pre class="code-block"><code>multiply = lambda a, b, c: a * b * c
+
+print(multiply(2, 3, 4))</code></pre>
+
+    <p><strong>Output:</strong> 24</p>
+
+    <h2>6. Lambda with If Else</h2>
+
+    <p>
+        You can use a conditional expression inside a lambda function.
+    </p>
+
+    <pre class="code-block"><code>check = lambda number: "Even" if number % 2 == 0 else "Odd"
+
+print(check(10))
+print(check(7))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>Even
+Odd</code></pre>
+
+    <h2>7. Lambda with map()</h2>
+
+    <p>
+        The map() function applies a function to every item in an iterable.
+    </p>
+
+    <pre class="code-block"><code>numbers = [1, 2, 3, 4, 5]
+
+squares = map(lambda x: x * x, numbers)
+
+print(list(squares))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>[1, 4, 9, 16, 25]</code></pre>
+
+    <h2>8. Lambda with filter()</h2>
+
+    <p>
+        The filter() function selects items for which a condition is True.
+    </p>
+
+    <pre class="code-block"><code>numbers = [1, 2, 3, 4, 5, 6]
+
+even_numbers = filter(lambda x: x % 2 == 0, numbers)
+
+print(list(even_numbers))</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>[2, 4, 6]</code></pre>
+
+    <h2>9. Lambda with sorted()</h2>
+
+    <p>
+        You can use lambda with the key parameter of sorted()
+        to customize sorting.
+    </p>
+
+    <pre class="code-block"><code>students = [
+    ("Ravi", 85),
+    ("Priya", 95),
+    ("Arun", 75)
+]
+
+result = sorted(students, key=lambda student: student[1])
+
+print(result)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>[('Arun', 75), ('Ravi', 85), ('Priya', 95)]</code></pre>
+
+    <h2>10. Lambda vs Normal Function</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Lambda Function</th>
+                <th>Normal Function</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Uses the lambda keyword.</td>
+                <td>Uses the def keyword.</td>
+            </tr>
+            <tr>
+                <td>Contains one expression.</td>
+                <td>Can contain multiple statements.</td>
+            </tr>
+            <tr>
+                <td>Returns the expression result automatically.</td>
+                <td>Uses return when a result needs to be sent back.</td>
+            </tr>
+            <tr>
+                <td>Usually used for short operations.</td>
+                <td>Suitable for larger reusable logic.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>11. Try It Yourself</h2>
+
+    <p>
+        Create a lambda function to calculate the cube of a number.
+        Change the number and run the program.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">cube = lambda number: number ** 3
+
+print("Cube of 3:", cube(3))
+print("Cube of 5:", cube(5))</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>12. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Lambda functions are anonymous functions.</li>
+        <li>Use the lambda keyword to create them.</li>
+        <li>They can accept multiple arguments.</li>
+        <li>They contain a single expression.</li>
+        <li>The expression result is returned automatically.</li>
+        <li>They are useful with map(), filter() and sorted().</li>
+        <li>Use normal functions for complex logic.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="arguments.html">← Previous: Function Arguments</a>
+        <a href="arrays.html">Next: Python Arrays →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Objects - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>JavaScript Tutorial</h2>
+        <a href="index.html">01. Introduction</a>
+        <a href="editors.html">02. JavaScript Editors</a>
+        <a href="syntax.html">03. JavaScript Syntax</a>
+        <a href="statements.html">04. JavaScript Statements</a>
+        <a href="variables.html">05. JavaScript Variables</a>
+        <a href="let-const-var.html">06. Let, Const and Var</a>
+        <a href="data-types.html">07. Data Types</a>
+        <a href="operators.html">08. JavaScript Operators</a>
+        <a href="arithmetic.html">09. Arithmetic Operators</a>
+        <a href="assignment.html">10. Assignment Operators</a>
+        <a href="comparison.html">11. Comparison Operators</a>
+        <a href="logical.html">12. Logical Operators</a>
+        <a href="strings.html">13. JavaScript Strings</a>
+        <a href="numbers.html">14. JavaScript Numbers</a>
+        <a href="booleans.html">15. JavaScript Booleans</a>
+        <a href="conditions.html">16. If Else Conditions</a>
+        <a href="switch.html">17. Switch Statement</a>
+        <a href="loops.html">18. JavaScript Loops</a>
+        <a href="for-loop.html">19. For Loop</a>
+        <a href="while-loop.html">20. While Loop</a>
+        <a href="functions.html">21. JavaScript Functions</a>
+        <a href="parameters.html">22. Function Parameters</a>
+        <a href="objects.html" class="active">23. JavaScript Objects</a>
+        <a href="arrays.html">24. JavaScript Arrays</a>
+        <a href="array-methods.html">25. Array Methods</a>
+        <a href="events.html">26. JavaScript Events</a>
+        <a href="dom.html">27. HTML DOM</a>
+        <a href="dom-elements.html">28. DOM Elements</a>
+        <a href="validation.html">29. Form Validation</a>
+        <a href="best-practices.html">30. Best Practices</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a href="../../index.html">Home</a> /
+            <a href="../../pages/tutorials.html">Tutorials</a> /
+            JavaScript / Objects
+        </div>
+
+        <h1>JavaScript Objects</h1>
+
+        <p>
+            JavaScript objects are collections of related data and functionality.
+            They store information as key-value pairs called properties and
+            can also contain functions called methods.
+        </p>
+
+        <div class="js-note">
+            <strong>What will you learn?</strong>
+            <ul>
+                <li>What are JavaScript objects?</li>
+                <li>Object properties and values</li>
+                <li>Accessing and modifying properties</li>
+                <li>Adding and deleting properties</li>
+                <li>Object methods and this keyword</li>
+                <li>Nested objects and object destructuring</li>
+                <li>Object.keys(), values() and entries()</li>
+            </ul>
+        </div>
+
+        <section>
+            <h2>1. What is a JavaScript Object?</h2>
+
+            <p>
+                An object represents a real-world entity using properties
+                and values.
+            </p>
+
+            <p>For example, a student can have:</p>
+
+            <ul class="learning-list">
+                <li>Name</li>
+                <li>Age</li>
+                <li>Course</li>
+                <li>Email</li>
+            </ul>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22,
+    course: "JavaScript",
+    email: "ravi@example.com"
+};
+
+console.log(student);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                { name: "Ravi", age: 22, course: "JavaScript", email: "ravi@example.com" }
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Object Syntax</h2>
+
+            <pre><code>const objectName = {
+    property1: value1,
+    property2: value2,
+    property3: value3
+};</code></pre>
+
+            <p>Important parts:</p>
+
+            <ul class="learning-list">
+                <li><strong>Object name:</strong> Variable used to store the object.</li>
+                <li><strong>Property:</strong> Name of the data field.</li>
+                <li><strong>Value:</strong> Data assigned to a property.</li>
+                <li><strong>Comma:</strong> Separates properties.</li>
+                <li><strong>Curly braces:</strong> Define the object.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Accessing Object Properties</h2>
+
+            <p>
+                You can access properties using dot notation or bracket notation.
+            </p>
+
+            <h3>Dot Notation</h3>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+console.log(student.name);
+console.log(student.age);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Ravi<br>
+                22
+            </div>
+
+            <h3>Bracket Notation</h3>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+console.log(student["name"]);
+console.log(student["age"]);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Ravi<br>
+                22
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Adding Object Properties</h2>
+
+            <p>
+                You can add new properties to an existing object.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+student.course = "JavaScript";
+student.city = "Hyderabad";
+
+console.log(student);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                name: Ravi<br>
+                age: 22<br>
+                course: JavaScript<br>
+                city: Hyderabad
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Updating Object Properties</h2>
+
+            <p>
+                Assign a new value to an existing property to update it.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+student.age = 23;
+
+console.log(student.age);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">23</div>
+        </section>
+
+        <section>
+            <h2>6. Deleting Object Properties</h2>
+
+            <p>
+                Use the delete operator to remove a property from an object.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22,
+    course: "JavaScript"
+};
+
+delete student.age;
+
+console.log(student);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                { name: "Ravi", course: "JavaScript" }
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Object Methods</h2>
+
+            <p>
+                A function stored as an object property is called a method.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+
+    greet: function() {
+        console.log("Hello " + this.name);
+    }
+};
+
+student.greet();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">Hello Ravi</div>
+        </section>
+
+        <section>
+            <h2>8. Understanding the this Keyword</h2>
+
+            <p>
+                In a regular method call, <code>this</code> refers to
+                the object before the dot that called the method.
+            </p>
+
+            <pre><code>const employee = {
+    name: "Arun",
+    salary: 50000,
+
+    showDetails: function() {
+        console.log(this.name);
+        console.log(this.salary);
+    }
+};
+
+employee.showDetails();</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Arun<br>
+                50000
+            </div>
+        </section>
+
+        <section>
+            <h2>9. Nested Objects</h2>
+
+            <p>
+                An object can contain another object as one of its properties.
+            </p>
+
+            <pre><code>const employee = {
+    name: "Ravi",
+    department: {
+        name: "Development",
+        location: "Hyderabad"
+    }
+};
+
+console.log(employee.name);
+console.log(employee.department.name);
+console.log(employee.department.location);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Ravi<br>
+                Development<br>
+                Hyderabad
+            </div>
+        </section>
+
+        <section>
+            <h2>10. Object Destructuring</h2>
+
+            <p>
+                Destructuring allows you to extract properties from an object
+                into separate variables.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22,
+    course: "JavaScript"
+};
+
+const { name, age, course } = student;
+
+console.log(name);
+console.log(age);
+console.log(course);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                Ravi<br>
+                22<br>
+                JavaScript
+            </div>
+        </section>
+
+        <section>
+            <h2>11. Object.keys()</h2>
+
+            <p>
+                Object.keys() returns an array containing the object's
+                property names.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22,
+    course: "JavaScript"
+};
+
+console.log(Object.keys(student));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["name", "age", "course"]</div>
+        </section>
+
+        <section>
+            <h2>12. Object.values()</h2>
+
+            <p>
+                Object.values() returns an array containing the object's values.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22,
+    course: "JavaScript"
+};
+
+console.log(Object.values(student));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">["Ravi", 22, "JavaScript"]</div>
+        </section>
+
+        <section>
+            <h2>13. Object.entries()</h2>
+
+            <p>
+                Object.entries() returns an array of key-value pairs.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+console.log(Object.entries(student));</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                [["name", "Ravi"], ["age", 22]]
+            </div>
+        </section>
+
+        <section>
+            <h2>14. Checking Properties in an Object</h2>
+
+            <p>
+                The <code>in</code> operator checks whether a property
+                exists in an object or its prototype chain.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+console.log("name" in student);
+console.log("course" in student);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                true<br>
+                false
+            </div>
+        </section>
+
+        <section>
+            <h2>15. Object Spread Operator</h2>
+
+            <p>
+                The spread operator (...) can copy enumerable properties
+                from one object into another.
+            </p>
+
+            <pre><code>const student = {
+    name: "Ravi",
+    age: 22
+};
+
+const updatedStudent = {
+    ...student,
+    course: "JavaScript"
+};
+
+console.log(updatedStudent);</code></pre>
+
+            <p>Output:</p>
+            <div class="output-box">
+                { name: "Ravi", age: 22, course: "JavaScript" }
+            </div>
+
+            <div class="js-note">
+                <strong>Important:</strong>
+                Object spread creates a shallow copy. Nested objects
+                are still shared references unless copied separately.
+            </div>
+        </section>
+
+        <section>
+            <h2>16. Live JavaScript Editor</h2>
+
+            <p>
+                Change the student details and click Run Code to test
+                JavaScript objects.
+            </p>
+
+            <div class="editor-container">
+                <textarea id="codeEditor" spellcheck="false">const student = {
+    name: "Ravi",
+    age: 22,
+    course: "JavaScript",
+
+    greet: function() {
+        console.log("Hello " + this.name);
+    }
+};
+
+console.log("Name:", student.name);
+console.log("Age:", student.age);
+console.log("Course:", student.course);
+
+student.greet();
+
+student.city = "Hyderabad";
+console.log("City:", student.city);</textarea>
+
+                <button id="runBtn" type="button">Run Code</button>
+
+                <h3>Output</h3>
+
+                <iframe
+                    id="outputFrame"
+                    title="JavaScript code output"
+                    sandbox="allow-scripts">
+                </iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>17. Practice Exercises</h2>
+
+            <ol class="learning-list">
+                <li>Create a student object with name, age and course.</li>
+                <li>Access all properties using dot notation.</li>
+                <li>Add a new city property to the student object.</li>
+                <li>Update the student's age.</li>
+                <li>Delete one property from an object.</li>
+                <li>Create an employee object with a method.</li>
+                <li>Create a nested object for company details.</li>
+                <li>Use Object.keys() and Object.values().</li>
+                <li>Extract properties using destructuring.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>18. Key Points to Remember</h2>
+
+            <ul class="learning-list">
+                <li>Objects store data as key-value pairs.</li>
+                <li>Properties represent object data.</li>
+                <li>Methods are functions stored in objects.</li>
+                <li>Use dot or bracket notation to access properties.</li>
+                <li>Use this to refer to the calling object in regular methods.</li>
+                <li>Nested objects contain other objects.</li>
+                <li>Destructuring extracts object properties.</li>
+                <li>Object.keys(), values() and entries() return arrays.</li>
+            </ul>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="parameters.html" class="prev-btn">← Previous Lesson</a>
+            <a href="arrays.html" class="next-btn">Next Lesson →</a>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

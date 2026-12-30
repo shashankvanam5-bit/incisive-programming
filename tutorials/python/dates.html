@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Dates - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Incisive Programming</a>
+        <nav>
+            <a href="../../index.html">Home</a>
+            <a href="../../pages/tutorials.html">Tutorials</a>
+            <a href="../../pages/exercises.html">Exercises</a>
+            <a href="../../pages/quizzes.html">Quizzes</a>
+            <a href="../../pages/references.html">References</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>Python Tutorial</h2>
+    <a href="index.html">01. Introduction to Python</a>
+    <a href="installation.html">02. Python Installation</a>
+    <a href="syntax.html">03. Python Syntax</a>
+    <a href="comments.html">04. Python Comments</a>
+    <a href="variables.html">05. Python Variables</a>
+    <a href="data-types.html">06. Python Data Types</a>
+    <a href="numbers.html">07. Python Numbers</a>
+    <a href="casting.html">08. Python Casting</a>
+    <a href="strings.html">09. Python Strings</a>
+    <a href="booleans.html">10. Python Booleans</a>
+    <a href="operators.html">11. Python Operators</a>
+    <a href="lists.html">12. Python Lists</a>
+    <a href="tuples.html">13. Python Tuples</a>
+    <a href="sets.html">14. Python Sets</a>
+    <a href="dictionaries.html">15. Python Dictionaries</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="match.html">17. Match Statement</a>
+    <a href="while-loop.html">18. While Loop</a>
+    <a href="for-loop.html">19. For Loop</a>
+    <a href="functions.html">20. Python Functions</a>
+    <a href="arguments.html">21. Function Arguments</a>
+    <a href="lambda.html">22. Lambda Functions</a>
+    <a href="arrays.html">23. Python Arrays</a>
+    <a href="classes.html">24. Classes and Objects</a>
+    <a href="inheritance.html">25. Inheritance</a>
+    <a href="iterators.html">26. Python Iterators</a>
+    <a href="modules.html">27. Python Modules</a>
+    <a href="dates.html" class="active">28. Python Dates</a>
+    <a href="file-handling.html">29. File Handling</a>
+    <a href="exceptions.html">30. Python Exceptions</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../../pages/tutorials.html">Tutorials</a> /
+        <a href="index.html">Python</a> /
+        Python Dates
+    </div>
+
+    <h1>Python Dates</h1>
+
+    <p>
+        Python provides the datetime module to work with dates and times.
+        You can create dates, display the current date, format dates,
+        compare dates and perform date calculations.
+    </p>
+
+    <div class="js-note">
+        <strong>Remember:</strong> Import the datetime module before
+        using its date and time classes.
+    </div>
+
+    <h2>1. Importing the datetime Module</h2>
+
+    <pre class="code-block"><code>import datetime
+
+print("Datetime module imported")</code></pre>
+
+    <h2>2. Displaying the Current Date</h2>
+
+    <p>Use date.today() to get the current local date.</p>
+
+    <pre class="code-block"><code>import datetime
+
+today = datetime.date.today()
+
+print(today)</code></pre>
+
+    <p><strong>Example output:</strong></p>
+    <pre class="code-block"><code>2026-12-24</code></pre>
+
+    <p>The actual output depends on the date when you run the program.</p>
+
+    <h2>3. Creating a Specific Date</h2>
+
+    <p>
+        Use date(year, month, day) to create a date object.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+my_date = datetime.date(2026, 12, 24)
+
+print(my_date)</code></pre>
+
+    <p><strong>Output:</strong> 2026-12-24</p>
+
+    <h2>4. Getting Year, Month and Day</h2>
+
+    <p>
+        You can access individual parts of a date using
+        year, month and day attributes.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+today = datetime.date.today()
+
+print("Year:", today.year)
+print("Month:", today.month)
+print("Day:", today.day)</code></pre>
+
+    <h2>5. Working with Time</h2>
+
+    <p>
+        Use datetime.time() to create a time object.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+my_time = datetime.time(14, 30, 45)
+
+print(my_time)
+print("Hour:", my_time.hour)
+print("Minute:", my_time.minute)
+print("Second:", my_time.second)</code></pre>
+
+    <p><strong>Output:</strong></p>
+    <pre class="code-block"><code>14:30:45
+Hour: 14
+Minute: 30
+Second: 45</code></pre>
+
+    <h2>6. Current Date and Time</h2>
+
+    <p>
+        Use datetime.now() to get the current local date and time.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+current = datetime.datetime.now()
+
+print(current)</code></pre>
+
+    <h2>7. Formatting Dates with strftime()</h2>
+
+    <p>
+        The strftime() method converts a date or time into a formatted string.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+today = datetime.date.today()
+
+print(today.strftime("%d-%m-%Y"))
+print(today.strftime("%B"))
+print(today.strftime("%A"))</code></pre>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Format</th>
+                <th>Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>%Y</td><td>Four-digit year</td></tr>
+            <tr><td>%y</td><td>Two-digit year</td></tr>
+            <tr><td>%m</td><td>Month number</td></tr>
+            <tr><td>%B</td><td>Full month name</td></tr>
+            <tr><td>%b</td><td>Abbreviated month name</td></tr>
+            <tr><td>%d</td><td>Day of the month</td></tr>
+            <tr><td>%A</td><td>Full weekday name</td></tr>
+            <tr><td>%a</td><td>Abbreviated weekday name</td></tr>
+            <tr><td>%H</td><td>Hour in 24-hour format</td></tr>
+            <tr><td>%M</td><td>Minute</td></tr>
+            <tr><td>%S</td><td>Second</td></tr>
+        </tbody>
+    </table>
+
+    <h2>8. Converting Strings into Dates with strptime()</h2>
+
+    <p>
+        The strptime() method converts a formatted string into a datetime object.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+date_string = "24-12-2026"
+
+my_date = datetime.datetime.strptime(
+    date_string,
+    "%d-%m-%Y"
+)
+
+print(my_date.date())</code></pre>
+
+    <p><strong>Output:</strong> 2026-12-24</p>
+
+    <h2>9. Date Calculations with timedelta</h2>
+
+    <p>
+        Use timedelta to add or subtract a duration from a date or datetime.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+today = datetime.date.today()
+
+tomorrow = today + datetime.timedelta(days=1)
+yesterday = today - datetime.timedelta(days=1)
+
+print("Today:", today)
+print("Tomorrow:", tomorrow)
+print("Yesterday:", yesterday)</code></pre>
+
+    <h2>10. Comparing Dates</h2>
+
+    <p>
+        You can compare date objects using comparison operators.
+    </p>
+
+    <pre class="code-block"><code>import datetime
+
+date1 = datetime.date(2026, 12, 24)
+date2 = datetime.date(2026, 12, 25)
+
+if date1 < date2:
+    print("Date 1 is earlier")
+else:
+    print("Date 2 is earlier or equal")</code></pre>
+
+    <p><strong>Output:</strong> Date 1 is earlier</p>
+
+    <h2>11. Try It Yourself</h2>
+
+    <p>
+        Create a date object, format it, and calculate the date
+        seven days later.
+    </p>
+
+    <div class="editor-container">
+        <div class="editor-header">
+            <span>Python Code Editor</span>
+            <button id="runBtn">Run Code</button>
+        </div>
+
+        <textarea id="codeEditor" spellcheck="false">import datetime
+
+today = datetime.date.today()
+
+next_week = today + datetime.timedelta(days=7)
+
+print("Today:", today)
+print("Formatted Date:", today.strftime("%d-%m-%Y"))
+print("After 7 Days:", next_week)</textarea>
+
+        <h3>Output</h3>
+        <pre id="pythonOutput">Click Run Code to see the output.</pre>
+    </div>
+
+    <h2>12. Important Points to Remember</h2>
+
+    <ul class="learning-list">
+        <li>Use the datetime module to work with dates and times.</li>
+        <li>Use date.today() to get the current date.</li>
+        <li>Use datetime.now() to get the current local date and time.</li>
+        <li>Use strftime() to format dates.</li>
+        <li>Use strptime() to parse date strings.</li>
+        <li>Use timedelta for date calculations.</li>
+        <li>You can compare date objects using comparison operators.</li>
+    </ul>
+
+    <div class="lesson-nav">
+        <a href="modules.html">← Previous: Python Modules</a>
+        <a href="file-handling.html">Next: File Handling →</a>
+    </div>
+
+    <footer class="lesson-footer">
+        <p>© 2026 Incisive Programming. Learn, Practice and Grow.</p>
+    </footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

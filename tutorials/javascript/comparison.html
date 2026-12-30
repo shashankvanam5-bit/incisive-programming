@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Comparison Operators - Incisive Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Incisive Programming</div>
+    <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/tutorials.html">Tutorials</a>
+        <a href="../../pages/exercises.html">Exercises</a>
+        <a href="../../pages/quizzes.html">Quizzes</a>
+        <a href="../../pages/references.html">References</a>
+    </nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>JavaScript Tutorial</h2>
+    <a href="index.html">01. Introduction</a>
+    <a href="editors.html">02. JavaScript Editors</a>
+    <a href="syntax.html">03. JavaScript Syntax</a>
+    <a href="statements.html">04. JavaScript Statements</a>
+    <a href="variables.html">05. JavaScript Variables</a>
+    <a href="let-const-var.html">06. Let, Const and Var</a>
+    <a href="data-types.html">07. Data Types</a>
+    <a href="operators.html">08. Operators</a>
+    <a href="arithmetic.html">09. Arithmetic Operators</a>
+    <a href="assignment.html">10. Assignment Operators</a>
+    <a href="comparison.html" class="active">11. Comparison Operators</a>
+    <a href="logical.html">12. Logical Operators</a>
+    <a href="strings.html">13. JavaScript Strings</a>
+    <a href="numbers.html">14. JavaScript Numbers</a>
+    <a href="booleans.html">15. JavaScript Booleans</a>
+    <a href="conditions.html">16. If Else Conditions</a>
+    <a href="switch.html">17. Switch Statement</a>
+    <a href="loops.html">18. JavaScript Loops</a>
+    <a href="break-continue.html">19. Break and Continue</a>
+    <a href="functions.html">20. JavaScript Functions</a>
+    <a href="parameters.html">21. Function Parameters</a>
+    <a href="arrow-functions.html">22. Arrow Functions</a>
+    <a href="arrays.html">23. JavaScript Arrays</a>
+    <a href="array-methods.html">24. Array Methods</a>
+    <a href="objects.html">25. JavaScript Objects</a>
+    <a href="object-methods.html">26. Object Methods</a>
+    <a href="events.html">27. JavaScript Events</a>
+    <a href="dom.html">28. JavaScript DOM</a>
+    <a href="dom-manipulation.html">29. DOM Manipulation</a>
+    <a href="best-practices.html">30. Best Practices</a>
+</aside>
+
+<main class="content">
+
+    <div class="breadcrumb">
+        <a href="../../index.html">Home</a> /
+        <a href="../tutorials.html">Tutorials</a> /
+        JavaScript / Comparison Operators
+    </div>
+
+    <h1>JavaScript Comparison Operators</h1>
+
+    <p>
+        Comparison operators compare two values and return a Boolean
+        result: either true or false. They are commonly used in
+        conditional statements and loops.
+    </p>
+
+    <section>
+        <h2>1. Equal to (==)</h2>
+
+        <p>
+            The == operator compares two values after performing
+            type conversion when necessary.
+        </p>
+
+        <pre><code>let a = 10;
+let b = "10";
+
+console.log(a == b);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+
+        <div class="js-note">
+            <strong>Remember:</strong> == checks equality after
+            possible type conversion.
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Strict Equal to (===)</h2>
+
+        <p>
+            The === operator compares both value and data type.
+            It does not perform type conversion.
+        </p>
+
+        <pre><code>let a = 10;
+let b = "10";
+
+console.log(a === b);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>false</code></pre>
+    </section>
+
+    <section>
+        <h2>3. Not Equal to (!=)</h2>
+
+        <p>
+            The != operator checks whether two values are not equal,
+            allowing type conversion when necessary.
+        </p>
+
+        <pre><code>let a = 10;
+let b = 20;
+
+console.log(a != b);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+    </section>
+
+    <section>
+        <h2>4. Strict Not Equal to (!==)</h2>
+
+        <p>
+            The !== operator checks whether the values or their
+            data types are different.
+        </p>
+
+        <pre><code>let a = 10;
+let b = "10";
+
+console.log(a !== b);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+    </section>
+
+    <section>
+        <h2>5. Greater Than (&gt;)</h2>
+
+        <p>
+            The greater-than operator checks whether the left value
+            is greater than the right value.
+        </p>
+
+        <pre><code>let a = 50;
+let b = 20;
+
+console.log(a > b);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+    </section>
+
+    <section>
+        <h2>6. Less Than (&lt;)</h2>
+
+        <p>
+            The less-than operator checks whether the left value
+            is smaller than the right value.
+        </p>
+
+        <pre><code>let a = 10;
+let b = 30;
+
+console.log(a < b);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+    </section>
+
+    <section>
+        <h2>7. Greater Than or Equal to (&gt;=)</h2>
+
+        <p>
+            Checks whether the left value is greater than
+            or equal to the right value.
+        </p>
+
+        <pre><code>let age = 18;
+
+console.log(age >= 18);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+    </section>
+
+    <section>
+        <h2>8. Less Than or Equal to (&lt;=)</h2>
+
+        <p>
+            Checks whether the left value is less than
+            or equal to the right value.
+        </p>
+
+        <pre><code>let marks = 35;
+
+console.log(marks <= 35);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>true</code></pre>
+    </section>
+
+    <section>
+        <h2>9. Comparison Operators Summary</h2>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Name</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>==</td><td>Equal to</td><td>10 == "10"</td><td>true</td></tr>
+                    <tr><td>===</td><td>Strict equal</td><td>10 === "10"</td><td>false</td></tr>
+                    <tr><td>!=</td><td>Not equal</td><td>10 != 20</td><td>true</td></tr>
+                    <tr><td>!==</td><td>Strict not equal</td><td>10 !== "10"</td><td>true</td></tr>
+                    <tr><td>&gt;</td><td>Greater than</td><td>20 &gt; 10</td><td>true</td></tr>
+                    <tr><td>&lt;</td><td>Less than</td><td>10 &lt; 20</td><td>true</td></tr>
+                    <tr><td>&gt;=</td><td>Greater or equal</td><td>20 &gt;= 20</td><td>true</td></tr>
+                    <tr><td>&lt;=</td><td>Less or equal</td><td>10 &lt;= 20</td><td>true</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>10. Real-World Example</h2>
+
+        <p>
+            Suppose a student needs at least 35 marks to pass an exam.
+        </p>
+
+        <pre><code>let studentMarks = 75;
+
+let passed = studentMarks >= 35;
+
+console.log("Student Passed:", passed);</code></pre>
+
+        <p>Output:</p>
+        <pre><code>Student Passed: true</code></pre>
+    </section>
+
+    <section>
+        <h2>11. Try It Yourself</h2>
+
+        <p>
+            Change the values and click Run Code to test comparison operators.
+        </p>
+
+        <div class="editor-container">
+            <textarea id="codeEditor" spellcheck="false">let age = 22;
+let requiredAge = 18;
+
+console.log("Equal:", age == requiredAge);
+console.log("Strict Equal:", age === requiredAge);
+console.log("Not Equal:", age != requiredAge);
+console.log("Greater Than:", age > requiredAge);
+console.log("Less Than:", age < requiredAge);
+console.log("Greater or Equal:", age >= requiredAge);
+console.log("Less or Equal:", age <= requiredAge);
+
+let marks = 85;
+console.log("Passed:", marks >= 35);</textarea>
+
+            <button id="runBtn" type="button">Run Code</button>
+
+            <iframe
+                id="outputFrame"
+                title="JavaScript output"
+                sandbox="allow-scripts">
+            </iframe>
+        </div>
+    </section>
+
+    <section>
+        <h2>12. Key Points</h2>
+
+        <ul class="learning-list">
+            <li>Comparison operators compare two values.</li>
+            <li>Comparison results are Boolean values.</li>
+            <li>== compares values with possible type conversion.</li>
+            <li>=== compares both value and data type.</li>
+            <li>!= and !== check inequality.</li>
+            <li>&gt; and &lt; compare numerical or other comparable values.</li>
+            <li>Use === and !== in most everyday comparisons.</li>
+        </ul>
+    </section>
+
+    <div class="lesson-footer">
+        <a href="assignment.html" class="prev-btn">← Previous Lesson</a>
+        <a href="logical.html" class="next-btn">Next Lesson →</a>
+    </div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
